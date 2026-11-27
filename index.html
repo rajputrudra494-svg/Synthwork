@@ -19,7 +19,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Sans:wght@400..700&family=Instrument+Serif:ital@0;1&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=61">
+  <link rel="stylesheet" href="styles.css?v=71">
 
   <!-- Intro motion is opt-in: without JS (or with reduced motion) everything is simply visible. -->
   <script>
@@ -210,10 +210,10 @@
       </div>
 
       <dl class="wrap stats intro" style="--d:6">
-        <div><dt>Live websites</dt><dd><span class="count" data-to="13">13</span></dd></div>
-        <div><dt>Services, one studio</dt><dd><span class="count" data-to="6">6</span></dd></div>
-        <div><dt>Templates used</dt><dd><span class="count" data-to="0">0</span></dd></div>
-        <div><dt>Support after launch</dt><dd>Always</dd></div>
+        <div class="f-ice"><dt>Live websites</dt><dd><span class="count" data-to="13">13</span></dd></div>
+        <div class="f-sky"><dt>Services, one studio</dt><dd><span class="count" data-to="6">6</span></dd></div>
+        <div class="f-slate"><dt>Templates used</dt><dd><span class="count" data-to="0">0</span></dd></div>
+        <div class="f-deep"><dt>Support after launch</dt><dd>Always</dd></div>
       </dl>
     </section>
 
@@ -250,7 +250,7 @@
         </div>
 
         <ul class="bento" id="bento">
-          <li class="card svc svc-web" data-reveal>
+          <li class="card svc svc-web f-frost" data-reveal>
             <div class="svc-top"><svg class="svc-ico" aria-hidden="true"><use href="#i-web" /></svg><span class="num">01</span></div>
             <h3>Web Development</h3>
             <p>Custom-built websites and web applications designed to perform. Clean code, responsive design, fast load
@@ -261,31 +261,31 @@
                 <span class="mb-row"><b></b><b></b><b></b></span></div>
             </div>
           </li>
-          <li class="card svc" data-reveal style="--d:1">
+          <li class="card svc f-sky" data-reveal style="--d:1">
             <div class="svc-top"><svg class="svc-ico" aria-hidden="true"><use href="#i-design" /></svg><span class="num">02</span></div>
             <h3>Graphic Design</h3>
             <p>Visual identity, brand collateral, social media graphics, and print materials that communicate your brand's
               story clearly.</p>
           </li>
-          <li class="card svc" data-reveal>
+          <li class="card svc f-steel" data-reveal>
             <div class="svc-top"><svg class="svc-ico" aria-hidden="true"><use href="#i-video" /></svg><span class="num">03</span></div>
             <h3>Video Production</h3>
             <p>Professional video editing, motion graphics, and content creation that captures attention and tells your
               story effectively.</p>
           </li>
-          <li class="card svc svc-ai" data-reveal style="--d:1">
+          <li class="card svc svc-ai f-teal" data-reveal style="--d:1">
             <div class="svc-top"><svg class="svc-ico" aria-hidden="true"><use href="#i-ai" /></svg><span class="num">04</span></div>
             <h3>AI Automation</h3>
             <p>Streamline your workflow with intelligent automation using n8n, AI agents, and custom integrations that save
               time and reduce manual work.</p>
           </li>
-          <li class="card svc" data-reveal style="--d:2">
+          <li class="card svc f-ice" data-reveal style="--d:2">
             <div class="svc-top"><svg class="svc-ico" aria-hidden="true"><use href="#i-care" /></svg><span class="num">05</span></div>
             <h3>Website Maintenance</h3>
             <p>Keep your site running smoothly with regular updates, security patches, performance optimization, and
               content management support.</p>
           </li>
-          <li class="card svc svc-brand" data-reveal>
+          <li class="card svc svc-brand f-deep" data-reveal>
             <div class="svc-top"><svg class="svc-ico" aria-hidden="true"><use href="#i-brand" /></svg><span class="num">06</span></div>
             <div class="svc-brand-body">
               <div>
@@ -387,20 +387,20 @@
         </div>
 
         <dl class="why">
-          <div class="card why-card" data-reveal>
+          <div class="card why-card f-frost" data-reveal>
             <dt><span class="num">A</span>Dedicated attention</dt>
             <dd>We take on a limited number of projects so each one gets the focused, thoughtful work it deserves.</dd>
           </div>
-          <div class="card why-card" data-reveal style="--d:1">
+          <div class="card why-card f-slate" data-reveal style="--d:1">
             <dt><span class="num">B</span>Built to last</dt>
             <dd>Clean, maintainable code and timeless design choices that won't need a complete overhaul in six months.</dd>
           </div>
-          <div class="card why-card" data-reveal style="--d:2">
+          <div class="card why-card f-deep" data-reveal style="--d:2">
             <dt><span class="num">C</span>Custom solutions</dt>
             <dd>No cookie-cutter templates. Every project is designed and developed from scratch to match your specific
               needs and goals.</dd>
           </div>
-          <div class="card why-card" data-reveal style="--d:3">
+          <div class="card why-card f-sky" data-reveal style="--d:3">
             <dt><span class="num">D</span>Ongoing support</dt>
             <dd>We don't disappear after delivery. Post-launch support, maintenance, and updates are part of how we work.
             </dd>
@@ -421,13 +421,13 @@
         </div>
 
         <div class="tels">
-          <a class="card tel" href="tel:+919426733661" data-reveal>
+          <a class="card tel f-ice" href="tel:+919426733661" data-reveal>
             <span class="tel-ico"><svg class="i" aria-hidden="true"><use href="#i-phone" /></svg></span>
             <span class="tel-num">+91 94267 33661</span>
             <span class="tel-note">Tap to call. We pick up any time.</span>
             <svg class="tel-arrow" aria-hidden="true"><use href="#arrow" /></svg>
           </a>
-          <a class="card tel" href="tel:+919898062917" data-reveal style="--d:1">
+          <a class="card tel f-sky" href="tel:+919898062917" data-reveal style="--d:1">
             <span class="tel-ico"><svg class="i" aria-hidden="true"><use href="#i-phone" /></svg></span>
             <span class="tel-num">+91 98980 62917</span>
             <span class="tel-note">Line busy? Try this one.</span>

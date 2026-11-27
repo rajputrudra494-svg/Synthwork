@@ -10,7 +10,10 @@ A static, front-end-only site: plain HTML, CSS and JavaScript with no build step
 
 **Deep-water blue, boldly laid out.** One blue family built from the reference colours (`#011425`, `#1F4959`,
 `#5C7C89`, `#242424`, `#FFFFFF`) and extended into shades and tints — abyss, deep, teal, steel, slate, sky, ice,
-frost, mist — with a light touch of gradient between neighbouring steps. No other hues. Colour-blocked chapters, giant mixed type
+frost, mist — with a light touch of gradient between neighbouring steps. No other hues. The whole range is on
+show: each chapter sits on its own step (mist hero, deep statement, frost services, sky process, ice about, abyss
+contact), and cards and tiles use solid fills from across the scale (`.f-frost` … `.f-deep`), each setting its own
+readable text colour. Colour-blocked chapters, giant mixed type
 (heavy condensed grotesk + a serif italic), hard outlines with offset shadows, stickers and tape. The loudness lives
 in colour, scale and layering; the motion stays calm — one ease-out curve, one travel distance, each element
 reveals once. No WebGL, no custom cursor, no scroll hijacking.
@@ -59,6 +62,7 @@ and Instrument Sans (body), all from Google Fonts.
   `assets/work/` as `name.webp` and set `img: 'name'`. The project index, its filter counts and the client tape update
   themselves. A brand-new `tag` also needs a filter group in `GROUP_OF` in `js/main.js` (otherwise it lands in "Brands").
 - **Change phone numbers or email:** search `index.html` for `tel:` and `mailto:`, and update `CONTACT` in `js/main.js`.
+- **Card colours:** add one of `f-frost`, `f-ice`, `f-sky`, `f-slate`, `f-steel`, `f-teal`, `f-deep` to a card or tile.
 - **Colours and fonts:** the blue scale (`--c-abyss` … `--c-mist`), the gradients (`--g-ocean`, `--g-arch`…) and the light theme are at the top of `styles.css`;
   the dark theme overrides the same tokens in the `[data-theme="dark"]` block just below.
 - **Motion:** `--ease`, `--rise`, `--stagger` and `--dur-slow` in `styles.css`. The loader's timing is `MIN`, `MAX`
