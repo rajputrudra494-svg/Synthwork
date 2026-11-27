@@ -7,7 +7,7 @@
   <title>Synthworks — Websites, Design, Video &amp; AI Automation</title>
   <meta name="description"
     content="Synthworks is a small digital studio building custom websites, brand design, video and AI automation. Get a call and start with us.">
-  <meta name="theme-color" content="#fff4e0">
+  <meta name="theme-color" content="#f2f6f7">
   <meta property="og:title" content="Synthworks — Impossible to ignore">
   <meta property="og:description"
     content="Custom websites, brand design, video and AI automation — built from scratch. Get a call and start with us.">
@@ -19,7 +19,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Sans:wght@400..700&family=Instrument+Serif:ital@0;1&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=32">
+  <link rel="stylesheet" href="styles.css?v=61">
 
   <!-- Intro motion is opt-in: without JS (or with reduced motion) everything is simply visible. -->
   <script>
@@ -31,7 +31,7 @@
     } catch (e) { document.documentElement.dataset.theme = 'light'; }
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
       document.documentElement.classList.add('motion');
-      // the fast-cut intro plays once per visit (add ?intro to the URL to see it again)
+      // the short intro plays once per visit (add ?intro to the URL to see it again)
       try {
         if (!sessionStorage.getItem('sw-intro') || /[?&]intro/.test(location.search)) document.documentElement.classList.add('loading');
       } catch (e) { /* storage blocked: skip the intro */ }
@@ -119,19 +119,20 @@
   </svg>
 
   <a class="skip" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"></div>
 
   <!-- ============ LOADER: thirteen real sites, cut fast ============ -->
-  <div class="loader" id="loader">
-    <div class="loader-art" aria-hidden="true">
-      <p class="loader-word" id="loaderWord">Synthworks</p>
-      <div class="loader-stack" id="loaderStack"></div>
-      <div class="loader-foot">
-        <span class="loader-brand"><svg class="mark"><use href="#mark" /></svg>Synthworks</span>
-        <span class="loader-name" id="loaderName">Pouring the good stuff</span>
-        <span class="loader-count"><b id="loaderCount">00</b>%</span>
-      </div>
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-ripples"><i></i><i></i><i></i></div>
+    <div class="loader-inner">
+      <svg class="loader-mark" viewBox="0 0 64 64" fill="none">
+        <path class="lm lm-a" d="M44 20A12 12 0 1 0 32 32" stroke-width="10" />
+        <path class="lm lm-b" d="M32 32A12 12 0 1 1 20 44" stroke-width="10" />
+      </svg>
+      <p class="loader-word"><span style="--i:0">S</span><span style="--i:1">Y</span><span style="--i:2">N</span><span style="--i:3">T</span><span style="--i:4">H</span><span style="--i:5">W</span><span style="--i:6">O</span><span style="--i:7">R</span><span style="--i:8">K</span><span style="--i:9">S</span></p>
+      <p class="loader-roll"><span class="roll-track"><span>Websites</span><span>Brand design</span><span>Video</span><span>AI automation</span><span>Built from scratch</span></span></p>
+      <div class="loader-meter"><div class="loader-bar"><span id="loaderBar"></span></div><span class="loader-pct"><b id="loaderPct">0</b>%</span></div>
     </div>
-    <button class="loader-skip" id="loaderSkip" type="button">Skip intro</button>
   </div>
 
   <!-- top bar: scrolls away with the page -->
@@ -311,10 +312,16 @@
             <h2 class="h-xl" id="workTitle" data-reveal>Proof, <em>not promises</em></h2>
           </div>
           <p class="sec-lede" data-reveal>Thirteen websites we've built for cafes, restaurants and brands. Every one is
-            live. Open them.</p>
+            live. Pick one and open it.</p>
         </div>
 
-        <div class="work-grid" id="workList"></div>
+        <div class="work-filters" id="workFilters" role="group" aria-label="Filter projects by type"></div>
+        <ol class="wl" id="workList"></ol>
+        <p class="sr-only" aria-live="polite" id="workStatus"></p>
+        <a class="card work-cta" href="#contact" data-reveal>
+          <span><small>Next up</small><strong>Your site <em>goes here.</em></strong></span>
+          <span class="btn btn-lg">Get a call <svg class="i" aria-hidden="true"><use href="#arrow" /></svg></span>
+        </a>
         <noscript>
           <p class="sec-lede">Enable JavaScript to browse the project gallery, or email synthworks1303@gmail.com for
             samples.</p>
@@ -335,24 +342,24 @@
 
         <ol class="steps" id="steps">
           <li class="steps-rail" aria-hidden="true"><span id="stepsFill"></span></li>
-          <li class="step" data-reveal>
+          <li class="step" data-reveal="right">
             <span class="step-num" aria-hidden="true">1</span>
             <h3>Get a call</h3>
             <p>Tell us what you're building. It's a free, no-obligation conversation about your goals — we listen first.</p>
           </li>
-          <li class="step" data-reveal>
+          <li class="step" data-reveal="right">
             <span class="step-num" aria-hidden="true">2</span>
             <h3>We map it out</h3>
             <p>We work out what your business actually needs, then plan exactly that — scope, look and timeline, in plain
               language.</p>
           </li>
-          <li class="step" data-reveal>
+          <li class="step" data-reveal="right">
             <span class="step-num" aria-hidden="true">3</span>
             <h3>We build it</h3>
             <p>Designed and developed from scratch, no templates. You talk directly to the people doing the work, the whole
               way through.</p>
           </li>
-          <li class="step" data-reveal>
+          <li class="step" data-reveal="right">
             <span class="step-num" aria-hidden="true">4</span>
             <h3>Launch, then stay</h3>
             <p>We don't disappear after delivery. Post-launch support, maintenance and updates are part of how we work.</p>
@@ -484,7 +491,7 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=32" defer></script>
+  <script src="js/main.js?v=60" defer></script>
 </body>
 
 </html>
