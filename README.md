@@ -13,7 +13,7 @@ A static, front-end-only site: plain HTML, CSS and JavaScript with no build step
 in colour, scale and layering; the motion stays calm — one ease-out curve, one travel distance, each element
 reveals once. No WebGL, no custom cursor, no scroll hijacking.
 
-- **Loader** — the 13 client sites are dealt onto a stack about nine a second, with the client name, their tag
+- **Loader** — the 13 client sites are dealt onto a stack about eight a second, with the client name, their tag
   and a 0–100 counter, then the curtain lifts into the hero. It plays once per visit (`?intro` replays it), has a
   Skip button (Esc or a click also skip), never runs with reduced motion, and is ordered darkest → brightest so
   the fast cuts never strobe.
@@ -37,7 +37,8 @@ reveals once. No WebGL, no custom cursor, no scroll hijacking.
 | --- | --- |
 | `index.html` | The whole site (single page, sections linked from the nav) |
 | `styles.css` | All styling. Colour, type and motion tokens are at the top |
-| `js/main.js` | Portfolio data, reveals, scroll states, menu and contact helpers (no libraries) |
+| `js/main.js` | Portfolio data, loader, theme toggle, reveals, scroll states (dock, word fill, process rail) and contact helpers (no libraries) |
+| `.claude/launch.json` | Local preview servers (not tracked by git) |
 | `assets/work/` | Portfolio screenshots (16:10, `.webp`) |
 | `assets/logo-mark.svg`, `assets/logo-mark-dark.svg`, `favicon.svg` | Logo |
 | `portfolio.html`, `contact.html` | Redirects so old links keep working |
@@ -48,9 +49,16 @@ and Instrument Sans (body), all from Google Fonts.
 ## Editing
 
 - **Add or remove a project:** edit the `WORK` list at the top of `js/main.js`. Put a 16:10 screenshot in
-  `assets/work/` as `name.webp` and set `img: 'name'`. The marquee updates itself.
+  `assets/work/` as `name.webp` and set `img: 'name'`. The work grid and the client tape update themselves.
+  **Also add the image name to `LOADER_ORDER`** in `js/main.js`, or the project won't appear in the loader. Keep that
+  list ordered darkest to brightest so the fast cuts don't strobe: slot a dark screenshot near the start and a bright
+  one near the end.
 - **Change phone numbers or email:** search `index.html` for `tel:` and `mailto:`, and update `CONTACT` in `js/main.js`.
-- **Colours, fonts, motion:** the variables at the top of `styles.css` (`--ease`, `--rise`, `--stagger`, `--dur-slow`).
+- **Colours and fonts:** the palette (`--c-tomato`, `--c-lime`…) and the light theme are at the top of `styles.css`;
+  the dark theme overrides the same tokens in the `[data-theme="dark"]` block just below.
+- **Motion:** `--ease`, `--rise`, `--stagger` and `--dur-slow` in `styles.css`. The loader's pace is `BEAT`, `HOLD`
+  and `LIFT` in `runLoader()` in `js/main.js`.
+- **The services tape** (the second marquee band) is a short list in `renderMarquee()` in `js/main.js`.
 - **After changing CSS or JS**, bump the `?v=` number on the `styles.css` and `js/main.js` links in `index.html`.
 
 ## Performance and accessibility
@@ -58,8 +66,11 @@ and Instrument Sans (body), all from Google Fonts.
 - Everything animates `transform`/`opacity` only; one passive scroll listener does cheap class toggles in a single rAF.
 - Content is never hidden without JS: reveal states only apply when the head script adds `html.motion`.
 - `prefers-reduced-motion` removes travel, the marquee, the word fill and the intro; everything is shown in place.
-- Pointer effects (spotlight, hovers) only run on `(hover: hover) and (pointer: fine)`.
-- Skip link, visible focus, an Escape-closable mobile menu that returns focus, and `prefers-reduced-transparency` support.
+- Hover effects only run on `(hover: hover) and (pointer: fine)`; touch gets the same content without them.
+- The theme is set in a head script before first paint, so there's no light-to-dark flash on load.
+- The loader has a 6-second failsafe, preloads only ~650 KB of screenshots, and never hides the page from no-JS visitors.
+- Skip link, visible focus, a labelled theme button (`aria-pressed`), `aria-current` on the active dock link, and
+  `prefers-reduced-transparency` support.
 
 ## Run locally
 
@@ -67,4 +78,5 @@ and Instrument Sans (body), all from Google Fonts.
 python -m http.server 5178
 ```
 
-Then open http://localhost:5178
+Then open http://localhost:5178 (add `?intro` to replay the loader). If that port is busy, use any other port,
+for example `python -m http.server 5180`.
