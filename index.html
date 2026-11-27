@@ -7,7 +7,7 @@
   <title>Synthworks — Websites, Design, Video &amp; AI Automation</title>
   <meta name="description"
     content="Synthworks is a small digital studio building custom websites, brand design, video and AI automation. Get a call and start with us.">
-  <meta name="theme-color" content="#000000">
+  <meta name="theme-color" content="#fff4e0">
   <meta property="og:title" content="Synthworks — Impossible to ignore">
   <meta property="og:description"
     content="Custom websites, brand design, video and AI automation — built from scratch. Get a call and start with us.">
@@ -16,23 +16,30 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Sans:wght@400..700&family=Instrument+Serif:ital@0;1&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=16">
-  <noscript>
-    <style>
-      .loader { display: none }
-    </style>
-  </noscript>
+  <link rel="stylesheet" href="styles.css?v=32">
 
-  <script type="importmap">
-    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js" } }
+  <!-- Intro motion is opt-in: without JS (or with reduced motion) everything is simply visible. -->
+  <script>
+    document.documentElement.classList.add('js');
+    // theme: saved choice, else the device setting (set before paint so there is no flash)
+    try {
+      var t = localStorage.getItem('sw-theme');
+      document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    } catch (e) { document.documentElement.dataset.theme = 'light'; }
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('motion');
+      // the fast-cut intro plays once per visit (add ?intro to the URL to see it again)
+      try {
+        if (!sessionStorage.getItem('sw-intro') || /[?&]intro/.test(location.search)) document.documentElement.classList.add('loading');
+      } catch (e) { /* storage blocked: skip the intro */ }
+    }
   </script>
 </head>
 
-<body class="is-loading">
+<body>
 
   <!-- Logo mark + icons, reused with <use href="#..."> -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -44,285 +51,393 @@
       stroke-linejoin="round">
       <path d="M7 17 17 7M8 7h9v9" />
     </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+      stroke-linejoin="round">
+      <path d="m5 12.5 4.5 4.5L19 7.5" />
+    </symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path
+        d="M5 4h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 6.1 6.1l1.4-2.3L20 15.5V19a1 1 0 0 1-1 1A15 15 0 0 1 4 5a1 1 0 0 1 1-1Z" />
+    </symbol>
+    <symbol id="i-web" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+      stroke-linejoin="round">
+      <rect x="3" y="4.5" width="18" height="15" rx="2.5" />
+      <path d="M3 9h18M6.5 6.8h.01M9 6.8h.01M9.5 13l-2 2 2 2M14.5 13l2 2-2 2" />
+    </symbol>
+    <symbol id="i-design" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.9 1.4-2l-.4-1a1.5 1.5 0 0 1 1.4-2H17a4 4 0 0 0 4-4c0-5-4-9-9-9Z" />
+      <circle cx="7.5" cy="11" r="1" />
+      <circle cx="10.5" cy="7" r="1" />
+      <circle cx="15" cy="7.5" r="1" />
+    </symbol>
+    <symbol id="i-video" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+      stroke-linejoin="round">
+      <rect x="3" y="5.5" width="13" height="13" rx="2.5" />
+      <path d="m16 10 5-3v10l-5-3" />
+      <path d="m8.5 9.5 3.5 2.5-3.5 2.5Z" />
+    </symbol>
+    <symbol id="i-ai" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+      stroke-linejoin="round">
+      <circle cx="5.5" cy="6" r="2.5" />
+      <circle cx="18.5" cy="12" r="2.5" />
+      <circle cx="5.5" cy="18" r="2.5" />
+      <path d="M8 6h3a3 3 0 0 1 3 3v0a3 3 0 0 0 3 3M8 18h3a3 3 0 0 0 3-3v0a3 3 0 0 1 3-3" />
+    </symbol>
+    <symbol id="i-care" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+      stroke-linejoin="round">
+      <path d="M12 3 4.5 6v5.5c0 4.4 3.1 8.2 7.5 9.5 4.4-1.3 7.5-5.1 7.5-9.5V6Z" />
+      <path d="m8.8 12 2.2 2.2 4.2-4.4" />
+    </symbol>
+    <symbol id="i-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3.5 14.4 9l5.6.6-4.2 3.8 1.2 5.6L12 16.2 7 19l1.2-5.6L4 9.6 9.6 9Z" />
+    </symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+      <rect x="3.5" y="3.5" width="7" height="7" rx="2" /><rect x="13.5" y="3.5" width="7" height="7" rx="3.5" />
+      <rect x="3.5" y="13.5" width="7" height="7" rx="3.5" /><rect x="13.5" y="13.5" width="7" height="7" rx="2" />
+    </symbol>
+    <symbol id="i-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+      stroke-linejoin="round">
+      <rect x="3" y="4" width="18" height="16" rx="3" /><circle cx="9" cy="9.5" r="1.8" /><path d="m4 18 5.5-5.5 4 4 2.5-2.5L21 19" />
+    </symbol>
+    <symbol id="i-steps" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+      stroke-linejoin="round">
+      <circle cx="6" cy="6" r="2.5" /><circle cx="18" cy="18" r="2.5" /><path d="M8.5 6H15a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h6.5" />
+    </symbol>
+    <symbol id="i-smile" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+      stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9" /><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0M9 9.5h.01M15 9.5h.01" />
+    </symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <circle cx="12" cy="12" r="4" /><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4" />
+    </symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+      <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" />
+    </symbol>
   </svg>
 
-  <!-- ============ LOADER: three channels of light lock into one mark ============ -->
-  <div class="loader" id="loader" aria-hidden="true">
-    <div class="loader-mark">
-      <svg viewBox="0 0 64 64" fill="none" class="lm lm-a"><path d="M44 20A12 12 0 1 0 32 32M32 32A12 12 0 1 1 20 44" stroke-width="10" /></svg>
-      <svg viewBox="0 0 64 64" fill="none" class="lm lm-b"><path d="M44 20A12 12 0 1 0 32 32M32 32A12 12 0 1 1 20 44" stroke-width="10" /></svg>
-      <svg viewBox="0 0 64 64" fill="none" class="lm lm-c"><path d="M44 20A12 12 0 1 0 32 32M32 32A12 12 0 1 1 20 44" stroke-width="10" /></svg>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- ============ LOADER: thirteen real sites, cut fast ============ -->
+  <div class="loader" id="loader">
+    <div class="loader-art" aria-hidden="true">
+      <p class="loader-word" id="loaderWord">Synthworks</p>
+      <div class="loader-stack" id="loaderStack"></div>
+      <div class="loader-foot">
+        <span class="loader-brand"><svg class="mark"><use href="#mark" /></svg>Synthworks</span>
+        <span class="loader-name" id="loaderName">Pouring the good stuff</span>
+        <span class="loader-count"><b id="loaderCount">00</b>%</span>
+      </div>
     </div>
-    <p class="loader-line"><span id="loaderWord">Tuning in</span> <b id="loaderPct">0</b>%</p>
+    <button class="loader-skip" id="loaderSkip" type="button">Skip intro</button>
   </div>
 
-  <!-- The stage: one WebGL canvas behind the whole page -->
-  <canvas class="stage" id="stage" aria-hidden="true"></canvas>
-
-  <div class="cursor" id="cursor" aria-hidden="true"><span></span><b></b></div>
-  <canvas class="trail" id="trail" aria-hidden="true"></canvas>
-
-  <!-- ============ NAV ============ -->
-  <header class="nav" id="nav">
+  <!-- top bar: scrolls away with the page -->
+  <header class="topbar">
     <a class="brand" href="#top" aria-label="Synthworks — back to top">
       <svg class="mark" aria-hidden="true"><use href="#mark" /></svg>
       <span class="brand-word">Synthworks</span>
     </a>
-    <nav class="nav-links" aria-label="Primary">
-      <a href="#services">Services</a>
-      <a href="#work">Work</a>
-      <a href="#process">Process</a>
-      <a href="#about">About</a>
-    </nav>
-    <div class="nav-right">
-      <a class="btn btn-primary nav-cta" href="#contact">Get a call</a>
-      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">
-        <span class="menu-btn-label">Menu</span>
-      </button>
-    </div>
+    <a class="topbar-tel" href="tel:+919426733661"><svg class="i" aria-hidden="true"><use href="#i-phone" /></svg>
+      <span>+91 94267 33661</span></a>
   </header>
 
-  <div class="menu" id="menu" aria-hidden="true">
-    <nav class="menu-links" aria-label="Mobile">
-      <a href="#services">Services</a>
-      <a href="#work">Work</a>
-      <a href="#process">Process</a>
-      <a href="#about">About</a>
-      <a href="#contact">Get a call</a>
-    </nav>
-    <div class="menu-foot">
-      <a href="tel:+919426733661">+91 94267 33661</a>
-      <a href="tel:+919898062917">+91 98980 62917</a>
-      <a href="mailto:synthworks1303@gmail.com">synthworks1303@gmail.com</a>
-    </div>
-  </div>
+  <!-- ============ NAV: a dock at the bottom of the screen ============ -->
+  <nav class="dock" id="dock" aria-label="Primary">
+    <a class="dock-brand" href="#top" aria-label="Back to top"><svg class="mark" aria-hidden="true"><use href="#mark" /></svg></a>
+    <a class="dock-link" href="#services"><svg class="i" aria-hidden="true"><use href="#i-grid" /></svg><span>Services</span></a>
+    <a class="dock-link" href="#work"><svg class="i" aria-hidden="true"><use href="#i-image" /></svg><span>Work</span></a>
+    <a class="dock-link" href="#process"><svg class="i" aria-hidden="true"><use href="#i-steps" /></svg><span>Process</span></a>
+    <a class="dock-link" href="#about"><svg class="i" aria-hidden="true"><use href="#i-smile" /></svg><span>About</span></a>
+    <button class="dock-theme" id="themeToggle" type="button" aria-label="Switch to dark mode">
+      <svg class="i i-sun" aria-hidden="true"><use href="#i-sun" /></svg>
+      <svg class="i i-moon" aria-hidden="true"><use href="#i-moon" /></svg>
+    </button>
+    <a class="dock-cta" href="#contact"><svg class="i" aria-hidden="true"><use href="#i-phone" /></svg><span>Get a call</span></a>
+  </nav>
 
-  <!-- Call button that follows you on phones -->
-  <a class="callbar" id="callbar" href="#contact">Get a call</a>
-
-  <main id="top">
+  <main id="main">
 
     <!-- ============ HERO ============ -->
-    <section class="hero" id="hero">
-      <p class="hero-kicker">Websites, design, video and AI automation — built from scratch by one small studio.</p>
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="pill hero-pill intro" style="--d:0">
+            <span class="dot" aria-hidden="true"></span>
+            <span>Taking new projects · <time class="ist">—</time> in India</span>
+          </p>
 
-      <h1 class="hero-title" aria-label="Impossible to ignore">
-        <span class="ht-line" data-wave aria-hidden="true">Impossible</span>
-        <span class="ht-line ht-line-2" data-wave aria-hidden="true">to ignore</span>
-      </h1>
+          <h1 class="hero-title" aria-label="Impossible to ignore.">
+            <span class="line" aria-hidden="true"><span class="intro-line" style="--d:1">Impossible</span></span>
+            <span class="line" aria-hidden="true"><span class="intro-line" style="--d:2">to <em>ignore.</em></span></span>
+          </h1>
 
-      <div class="hero-foot">
-        <p class="hero-lede">Everyone else online is noise. We build the signal: one studio, every piece made to fit
-          the others.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary btn-lg" href="#contact">Get a call</a>
-          <a class="btn btn-line btn-lg" href="#work">See 13 live sites</a>
+          <p class="hero-lede intro" style="--d:4">Websites, design, video and AI automation — built from scratch by one
+            small studio. Everyone else online is noise. We build the signal: every piece made to fit the others.</p>
+
+          <div class="hero-actions intro" style="--d:5">
+            <a class="btn btn-ink btn-lg" href="#contact">Get a call
+              <svg class="i" aria-hidden="true"><use href="#arrow" /></svg></a>
+            <a class="btn btn-line btn-lg" href="#work">See 13 live sites</a>
+          </div>
+        </div>
+
+        <!-- Three real client sites, stacked like prints on a desk -->
+        <div class="hero-stack" aria-hidden="true">
+          <figure class="print print-1"><img src="assets/work/maybac-cafe.webp" alt="" width="1120" height="700"
+              fetchpriority="high"></figure>
+          <figure class="print print-2"><img src="assets/work/the-cakesmith.webp" alt="" width="1120" height="700"></figure>
+          <figure class="print print-3"><img src="assets/work/ks-antarvan.webp" alt="" width="1120" height="700"></figure>
+          <div class="sticker sticker-spin">
+            <svg class="spin-text" viewBox="0 0 120 120">
+              <defs><path id="ring" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0" /></defs>
+              <text><textPath href="#ring" textLength="272">13 LIVE SITES ✦ ZERO TEMPLATES ✦ </textPath></text>
+            </svg>
+            <svg class="spin-mark" viewBox="0 0 64 64" fill="none"><use href="#mark" /></svg>
+          </div>
+          <div class="sticker sticker-star"><span>100%<br>custom</span></div>
+          <div class="hero-badge">
+            <svg class="badge-mark" viewBox="0 0 64 64" fill="none">
+              <path class="draw" d="M44 20A12 12 0 1 0 32 32" stroke-width="10" />
+              <path class="draw draw-2" d="M32 32A12 12 0 1 1 20 44" stroke-width="10" />
+            </svg>
+            <span>Made from scratch.<br>Never a template.</span>
+          </div>
         </div>
       </div>
-      <p class="hero-hint" aria-hidden="true">Move through the signal</p>
+
+      <dl class="wrap stats intro" style="--d:6">
+        <div><dt>Live websites</dt><dd><span class="count" data-to="13">13</span></dd></div>
+        <div><dt>Services, one studio</dt><dd><span class="count" data-to="6">6</span></dd></div>
+        <div><dt>Templates used</dt><dd><span class="count" data-to="0">0</span></dd></div>
+        <div><dt>Support after launch</dt><dd>Always</dd></div>
+      </dl>
     </section>
 
-    <!-- ============ PROBLEM: a sea of identical pages ============ -->
-    <section class="problem" id="problem" aria-label="The problem with looking like everyone else">
-      <div class="problem-sticky">
-        <div class="beat">
-          <h2 class="h-xl">Most brands look the same online.</h2>
-        </div>
-        <div class="beat">
-          <h2 class="h-xl">Same template. Same forgettable homepage.</h2>
-          <p>People scroll past in seconds. If your website, your visuals and your videos look like everyone else's,
-            you're paying to be invisible.</p>
-        </div>
-        <div class="beat">
-          <h2 class="h-xl reg" data-text="Nothing we make comes off a shelf.">Nothing we make comes off a shelf.</h2>
-          <p>Synthworks was founded on a simple belief: every brand deserves a digital presence that truly represents
-            its value.</p>
+    <!-- every client, on a slow loop (pauses on hover) -->
+    <div class="tapes" aria-hidden="true">
+      <div class="marquee tape tape-a"><div class="marquee-track" id="marquee"></div></div>
+      <div class="marquee tape tape-b"><div class="marquee-track marquee-rev" id="marquee2"></div></div>
+    </div>
+
+    <!-- ============ PROBLEM ============ -->
+    <section class="problem" id="problem" aria-labelledby="problemTitle">
+      <div class="wrap problem-grid">
+        <p class="eyebrow" data-reveal>The problem</p>
+        <div>
+          <h2 class="sr-only" id="problemTitle">Most brands look the same online.</h2>
+          <p class="statement" id="statement">Most brands look the same online. Same template. Same forgettable
+            homepage. People scroll past in seconds. If your website, your visuals and your videos look like everyone
+            else's, you're paying to be invisible.</p>
+          <p class="statement-answer" data-reveal><em>Nothing we make comes off a shelf.</em></p>
+          <p class="statement-note" data-reveal>Synthworks was founded on a simple belief: every brand deserves a digital
+            presence that truly represents its value.</p>
         </div>
       </div>
     </section>
 
-    <!-- ============ SERVICES: six partials, one signal ============ -->
-    <section class="services" id="services">
-      <div class="sec-head">
-        <h2 class="h-xl reg" data-text="Six ways to get you seen">Six ways to get you seen</h2>
-        <p class="sec-lede">Your brand shouldn't need five different freelancers. One studio. Every piece made to fit
-          the others.</p>
-      </div>
-
-      <div class="svc-body">
-        <div class="svc-scope-wrap" aria-hidden="true">
-          <div class="svc-scope" id="scope"></div>
-          <p class="scope-note"><span id="scopeCount">Six services</span>, one signal.</p>
+    <!-- ============ SERVICES ============ -->
+    <section class="services" id="services" aria-labelledby="servicesTitle">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow" data-reveal>Services</p>
+          <h2 class="h-xl" id="servicesTitle" data-reveal>Six ways to <em>get you seen</em></h2>
+          <p class="sec-lede" data-reveal>Your brand shouldn't need five different freelancers. One studio. Every piece
+            made to fit the others.</p>
         </div>
 
-        <ul class="svc-list" id="svcList">
-          <li><button class="svc" type="button" data-svc="0" aria-pressed="false">
-              <span class="svc-name">Web Development</span>
-              <span class="svc-desc">Custom-built websites and web applications designed to perform. Clean code,
-                responsive design, fast load times — built to last.</span>
-            </button></li>
-          <li><button class="svc" type="button" data-svc="1" aria-pressed="false">
-              <span class="svc-name">Graphic Design</span>
-              <span class="svc-desc">Visual identity, brand collateral, social media graphics, and print materials that
-                communicate your brand's story clearly.</span>
-            </button></li>
-          <li><button class="svc" type="button" data-svc="2" aria-pressed="false">
-              <span class="svc-name">Video Production</span>
-              <span class="svc-desc">Professional video editing, motion graphics, and content creation that captures
-                attention and tells your story effectively.</span>
-            </button></li>
-          <li><button class="svc" type="button" data-svc="3" aria-pressed="false">
-              <span class="svc-name">AI Automation</span>
-              <span class="svc-desc">Streamline your workflow with intelligent automation using n8n, AI agents, and
-                custom integrations that save time and reduce manual work.</span>
-            </button></li>
-          <li><button class="svc" type="button" data-svc="4" aria-pressed="false">
-              <span class="svc-name">Website Maintenance</span>
-              <span class="svc-desc">Keep your site running smoothly with regular updates, security patches,
-                performance optimization, and content management support.</span>
-            </button></li>
-          <li><button class="svc" type="button" data-svc="5" aria-pressed="false">
-              <span class="svc-name">Branding</span>
-              <span class="svc-desc">Logo design, brand strategy, and visual identity systems that give your business a
-                cohesive, professional presence across every touchpoint.</span>
-            </button></li>
+        <ul class="bento" id="bento">
+          <li class="card svc svc-web" data-reveal>
+            <div class="svc-top"><svg class="svc-ico" aria-hidden="true"><use href="#i-web" /></svg><span class="num">01</span></div>
+            <h3>Web Development</h3>
+            <p>Custom-built websites and web applications designed to perform. Clean code, responsive design, fast load
+              times — built to last.</p>
+            <div class="mini-browser" aria-hidden="true">
+              <div class="mb-bar"><i></i><i></i><i></i></div>
+              <div class="mb-body"><span class="mb-h"></span><span class="mb-l"></span><span class="mb-l s"></span>
+                <span class="mb-row"><b></b><b></b><b></b></span></div>
+            </div>
+          </li>
+          <li class="card svc" data-reveal style="--d:1">
+            <div class="svc-top"><svg class="svc-ico" aria-hidden="true"><use href="#i-design" /></svg><span class="num">02</span></div>
+            <h3>Graphic Design</h3>
+            <p>Visual identity, brand collateral, social media graphics, and print materials that communicate your brand's
+              story clearly.</p>
+          </li>
+          <li class="card svc" data-reveal>
+            <div class="svc-top"><svg class="svc-ico" aria-hidden="true"><use href="#i-video" /></svg><span class="num">03</span></div>
+            <h3>Video Production</h3>
+            <p>Professional video editing, motion graphics, and content creation that captures attention and tells your
+              story effectively.</p>
+          </li>
+          <li class="card svc svc-ai" data-reveal style="--d:1">
+            <div class="svc-top"><svg class="svc-ico" aria-hidden="true"><use href="#i-ai" /></svg><span class="num">04</span></div>
+            <h3>AI Automation</h3>
+            <p>Streamline your workflow with intelligent automation using n8n, AI agents, and custom integrations that save
+              time and reduce manual work.</p>
+          </li>
+          <li class="card svc" data-reveal style="--d:2">
+            <div class="svc-top"><svg class="svc-ico" aria-hidden="true"><use href="#i-care" /></svg><span class="num">05</span></div>
+            <h3>Website Maintenance</h3>
+            <p>Keep your site running smoothly with regular updates, security patches, performance optimization, and
+              content management support.</p>
+          </li>
+          <li class="card svc svc-brand" data-reveal>
+            <div class="svc-top"><svg class="svc-ico" aria-hidden="true"><use href="#i-brand" /></svg><span class="num">06</span></div>
+            <div class="svc-brand-body">
+              <div>
+                <h3>Branding</h3>
+                <p>Logo design, brand strategy, and visual identity systems that give your business a cohesive,
+                  professional presence across every touchpoint.</p>
+              </div>
+              <div class="swatches" aria-hidden="true">
+                <span class="sw sw-1">Aa</span><span class="sw sw-2"></span><span class="sw sw-3"></span><span
+                  class="sw sw-4"></span>
+              </div>
+            </div>
+          </li>
         </ul>
       </div>
     </section>
 
     <!-- ============ WORK ============ -->
-    <section class="work" id="work">
-      <div class="sec-head">
-        <h2 class="h-xl reg" data-text="Proof, not promises">Proof, not promises</h2>
-        <p class="sec-lede">Thirteen websites we've built for cafes, restaurants and brands. Every one is live. Open
-          them.</p>
-      </div>
-
-      <div class="work-list" id="workList"></div>
-      <noscript>
-        <p class="sec-lede">Enable JavaScript to browse the project gallery, or email synthworks1303@gmail.com for
-          samples.</p>
-      </noscript>
-
-      <a class="work-next" href="#contact" data-cursor="Call">
-        <span class="work-next-small">Next up</span>
-        <span class="work-next-big">Your site goes here</span>
-        <span class="tlink">Get a call <svg class="i" aria-hidden="true"><use href="#arrow" /></svg></span>
-      </a>
-
-      <!-- every client, on a loop that speeds up and reverses with your scroll -->
-      <div class="names" id="names" aria-hidden="true"></div>
-    </section>
-
-    <!-- ============ PROCESS (paper) ============ -->
-    <section class="process" id="process" data-theme="paper">
-      <div class="process-pin">
-        <svg class="pline" id="pline" aria-hidden="true" preserveAspectRatio="none">
-          <path class="pline-c pline-c1" fill="none" />
-          <path class="pline-c pline-c2" fill="none" />
-          <path class="pline-c pline-c3" fill="none" />
-        </svg>
-        <div class="process-track" id="processTrack">
-          <div class="pstep pstep-intro">
-            <h2 class="h-xl">From first call to live</h2>
-            <p>Four moves. No mystery, no jargon, no disappearing act.</p>
+    <section class="work" id="work" aria-labelledby="workTitle">
+      <div class="wrap">
+        <div class="sec-head sec-head-row">
+          <div>
+            <p class="eyebrow" data-reveal>Selected work</p>
+            <h2 class="h-xl" id="workTitle" data-reveal>Proof, <em>not promises</em></h2>
           </div>
-          <article class="pstep">
-            <span class="pnum" aria-hidden="true">1</span>
-            <h3 class="h-lg">Get a call</h3>
-            <p>Tell us what you're building. It's a free, no-obligation conversation about your goals — we listen
-              first.</p>
-          </article>
-          <article class="pstep">
-            <span class="pnum" aria-hidden="true">2</span>
-            <h3 class="h-lg">We map it out</h3>
-            <p>We work out what your business actually needs, then plan exactly that — scope, look and timeline, in
-              plain language.</p>
-          </article>
-          <article class="pstep">
-            <span class="pnum" aria-hidden="true">3</span>
-            <h3 class="h-lg">We build it</h3>
-            <p>Designed and developed from scratch, no templates. You talk directly to the people doing the work, the
-              whole way through.</p>
-          </article>
-          <article class="pstep">
-            <span class="pnum" aria-hidden="true">4</span>
-            <h3 class="h-lg">Launch, then stay</h3>
-            <p>We don't disappear after delivery. Post-launch support, maintenance and updates are part of how we
-              work.</p>
-            <a class="btn btn-ink" href="#contact">Start with step one</a>
-          </article>
+          <p class="sec-lede" data-reveal>Thirteen websites we've built for cafes, restaurants and brands. Every one is
+            live. Open them.</p>
         </div>
+
+        <div class="work-grid" id="workList"></div>
+        <noscript>
+          <p class="sec-lede">Enable JavaScript to browse the project gallery, or email synthworks1303@gmail.com for
+            samples.</p>
+        </noscript>
       </div>
     </section>
 
-    <!-- ============ ABOUT (paper) ============ -->
-    <section class="about" id="about" data-theme="paper">
-      <h2 class="h-xl about-title">Small on purpose</h2>
+    <!-- ============ PROCESS ============ -->
+    <section class="process" id="process" aria-labelledby="processTitle">
+      <div class="wrap process-grid">
+        <div class="process-head">
+          <p class="eyebrow" data-reveal>Process</p>
+          <h2 class="h-xl" id="processTitle" data-reveal>From first call <em>to live</em></h2>
+          <p class="sec-lede" data-reveal>Four moves. No mystery, no jargon, no disappearing act.</p>
+          <a class="btn btn-ink" href="#contact" data-reveal>Start with step one
+            <svg class="i" aria-hidden="true"><use href="#arrow" /></svg></a>
+        </div>
 
-      <p class="manifesto" id="manifesto">We're not about churning out cookie-cutter solutions. Every project we take
-        on gets our full creative attention. Whether it's a website, a brand identity, a video, or an automated
-        workflow, we focus on understanding what your business actually needs, then building exactly that.</p>
+        <ol class="steps" id="steps">
+          <li class="steps-rail" aria-hidden="true"><span id="stepsFill"></span></li>
+          <li class="step" data-reveal>
+            <span class="step-num" aria-hidden="true">1</span>
+            <h3>Get a call</h3>
+            <p>Tell us what you're building. It's a free, no-obligation conversation about your goals — we listen first.</p>
+          </li>
+          <li class="step" data-reveal>
+            <span class="step-num" aria-hidden="true">2</span>
+            <h3>We map it out</h3>
+            <p>We work out what your business actually needs, then plan exactly that — scope, look and timeline, in plain
+              language.</p>
+          </li>
+          <li class="step" data-reveal>
+            <span class="step-num" aria-hidden="true">3</span>
+            <h3>We build it</h3>
+            <p>Designed and developed from scratch, no templates. You talk directly to the people doing the work, the whole
+              way through.</p>
+          </li>
+          <li class="step" data-reveal>
+            <span class="step-num" aria-hidden="true">4</span>
+            <h3>Launch, then stay</h3>
+            <p>We don't disappear after delivery. Post-launch support, maintenance and updates are part of how we work.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
 
-      <div class="about-cols">
-        <ul class="values">
-          <li>Honest, direct communication</li>
-          <li>Custom solutions, not templates</li>
-          <li>Ongoing support after launch</li>
-        </ul>
+    <!-- ============ ABOUT ============ -->
+    <section class="about" id="about" aria-labelledby="aboutTitle">
+      <div class="wrap">
+        <div class="about-top">
+          <div>
+            <p class="eyebrow" data-reveal>About</p>
+            <h2 class="h-xl" id="aboutTitle" data-reveal>Small <em>on purpose</em></h2>
+            <ul class="values" data-reveal>
+              <li><svg class="i" aria-hidden="true"><use href="#i-check" /></svg>Honest, direct communication</li>
+              <li><svg class="i" aria-hidden="true"><use href="#i-check" /></svg>Custom solutions, not templates</li>
+              <li><svg class="i" aria-hidden="true"><use href="#i-check" /></svg>Ongoing support after launch</li>
+            </ul>
+          </div>
+          <p class="manifesto" data-reveal>We're not about churning out cookie-cutter solutions. Every project we take on
+            gets our full creative attention. Whether it's a website, a brand identity, a video, or an automated workflow,
+            we focus on understanding what your business actually needs, then building exactly that.</p>
+        </div>
 
         <dl class="why">
-          <div class="why-row">
-            <dt>Dedicated attention</dt>
+          <div class="card why-card" data-reveal>
+            <dt><span class="num">A</span>Dedicated attention</dt>
             <dd>We take on a limited number of projects so each one gets the focused, thoughtful work it deserves.</dd>
           </div>
-          <div class="why-row">
-            <dt>Built to last</dt>
-            <dd>Clean, maintainable code and timeless design choices that won't need a complete overhaul in six
-              months.</dd>
+          <div class="card why-card" data-reveal style="--d:1">
+            <dt><span class="num">B</span>Built to last</dt>
+            <dd>Clean, maintainable code and timeless design choices that won't need a complete overhaul in six months.</dd>
           </div>
-          <div class="why-row">
-            <dt>Custom solutions</dt>
-            <dd>No cookie-cutter templates. Every project is designed and developed from scratch to match your
-              specific needs and goals.</dd>
+          <div class="card why-card" data-reveal style="--d:2">
+            <dt><span class="num">C</span>Custom solutions</dt>
+            <dd>No cookie-cutter templates. Every project is designed and developed from scratch to match your specific
+              needs and goals.</dd>
           </div>
-          <div class="why-row">
-            <dt>Ongoing support</dt>
-            <dd>We don't disappear after delivery. Post-launch support, maintenance, and updates are part of how we
-              work.</dd>
+          <div class="card why-card" data-reveal style="--d:3">
+            <dt><span class="num">D</span>Ongoing support</dt>
+            <dd>We don't disappear after delivery. Post-launch support, maintenance, and updates are part of how we work.
+            </dd>
           </div>
         </dl>
       </div>
     </section>
 
-    <!-- ============ CONTACT: the signal rings ============ -->
-    <section class="contact" id="contact">
-      <div class="contact-head">
-        <h2 class="h-xxl reg" data-text="Get a call.">Get a call.</h2>
-        <p class="contact-sub">Start with us.</p>
-      </div>
-      <p class="contact-lede">Tell us what you're building and we'll talk it through. No forms, no waiting rooms —
-        call either number, any time.</p>
-      <p class="clock">It's <time id="ist">—</time> in India right now. We pick up.</p>
+    <!-- ============ CONTACT (ink chapter) ============ -->
+    <section class="contact" id="contact" aria-labelledby="contactTitle">
+      <div class="wrap">
+        <div class="contact-head">
+          <p class="pill pill-dark" data-reveal><span class="dot" aria-hidden="true"></span><span>It's <time class="ist">—</time>
+            in India right now. We pick up.</span></p>
+          <h2 class="h-xxl" id="contactTitle" data-reveal>Get a <em>call.</em></h2>
+          <p class="contact-lede" data-reveal>Start with us. Tell us what you're building and we'll talk it through. No
+            forms, no waiting rooms — call either number, any time.</p>
+        </div>
 
-      <div class="tels" id="tels">
-        <a class="tel" href="tel:+919426733661" data-cursor="Call">
-          <span class="tel-num">+91 94267 33661</span>
-          <span class="tel-note">Tap to call. We pick up any time.</span>
-        </a>
-        <a class="tel" href="tel:+919898062917" data-cursor="Call">
-          <span class="tel-num">+91 98980 62917</span>
-          <span class="tel-note">Line busy? Try this one.</span>
-        </a>
-      </div>
+        <div class="tels">
+          <a class="card tel" href="tel:+919426733661" data-reveal>
+            <span class="tel-ico"><svg class="i" aria-hidden="true"><use href="#i-phone" /></svg></span>
+            <span class="tel-num">+91 94267 33661</span>
+            <span class="tel-note">Tap to call. We pick up any time.</span>
+            <svg class="tel-arrow" aria-hidden="true"><use href="#arrow" /></svg>
+          </a>
+          <a class="card tel" href="tel:+919898062917" data-reveal style="--d:1">
+            <span class="tel-ico"><svg class="i" aria-hidden="true"><use href="#i-phone" /></svg></span>
+            <span class="tel-num">+91 98980 62917</span>
+            <span class="tel-note">Line busy? Try this one.</span>
+            <svg class="tel-arrow" aria-hidden="true"><use href="#arrow" /></svg>
+          </a>
+        </div>
 
-      <div class="mail">
-        <a class="mail-addr" href="mailto:synthworks1303@gmail.com">synthworks1303<wbr>@gmail.com</a>
-        <div class="mail-actions">
-          <button class="chip" id="copyEmail" type="button" data-copy="synthworks1303@gmail.com">Copy address</button>
-          <a class="chip" href="mailto:synthworks1303@gmail.com">Write to us</a>
-          <a class="chip" id="callBack" href="mailto:synthworks1303@gmail.com">Ask us to call you</a>
-          <a class="chip" href="https://github.com/rajputrudra494-svg" target="_blank" rel="noopener">GitHub</a>
+        <div class="mail" data-reveal>
+          <a class="mail-addr" href="mailto:synthworks1303@gmail.com">synthworks1303<wbr>@gmail.com</a>
+          <div class="mail-actions">
+            <button class="chip" id="copyEmail" type="button" data-copy="synthworks1303@gmail.com">
+              <span class="chip-label">Copy address</span></button>
+            <a class="chip" href="mailto:synthworks1303@gmail.com">Write to us</a>
+            <a class="chip" id="callBack" href="mailto:synthworks1303@gmail.com">Ask us to call you</a>
+            <a class="chip" href="https://github.com/rajputrudra494-svg" target="_blank" rel="noopener">GitHub</a>
+          </div>
+          <p class="sr-only" role="status" id="copyStatus"></p>
         </div>
       </div>
     </section>
@@ -330,44 +445,46 @@
 
   <!-- ============ FOOTER ============ -->
   <footer class="footer">
-    <div class="names cta-loop" id="ctaLoop" aria-hidden="true"></div>
-    <div class="footer-cols">
-      <div>
-        <h3>Services</h3>
-        <a href="#services">Web Development</a>
-        <a href="#services">Graphic Design</a>
-        <a href="#services">Video Production</a>
-        <a href="#services">AI Automation</a>
-        <a href="#services">Website Maintenance</a>
-        <a href="#services">Branding</a>
+    <div class="wrap">
+      <div class="footer-cols">
+        <div class="footer-brand">
+          <svg class="mark" aria-hidden="true"><use href="#mark" /></svg>
+          <p>A small digital studio building websites, design, video and AI automation — from scratch.</p>
+        </div>
+        <div>
+          <h3>Services</h3>
+          <a href="#services">Web Development</a>
+          <a href="#services">Graphic Design</a>
+          <a href="#services">Video Production</a>
+          <a href="#services">AI Automation</a>
+          <a href="#services">Website Maintenance</a>
+          <a href="#services">Branding</a>
+        </div>
+        <div>
+          <h3>Studio</h3>
+          <a href="#about">About us</a>
+          <a href="#work">Our work</a>
+          <a href="#process">Process</a>
+          <a href="#contact">Get a call</a>
+        </div>
+        <div>
+          <h3>Reach us</h3>
+          <a href="tel:+919426733661">+91 94267 33661</a>
+          <a href="tel:+919898062917">+91 98980 62917</a>
+          <a href="mailto:synthworks1303@gmail.com">synthworks1303@gmail.com</a>
+          <a href="https://github.com/rajputrudra494-svg" target="_blank" rel="noopener">GitHub</a>
+        </div>
       </div>
-      <div>
-        <h3>Studio</h3>
-        <a href="#about">About us</a>
-        <a href="#work">Our work</a>
-        <a href="#process">Process</a>
-        <a href="#contact">Get a call</a>
+      <p class="footer-word" aria-hidden="true" data-reveal><span>S</span><span>y</span><span>n</span><span>t</span><span>h</span><span>w</span><span>o</span><span>r</span><span>k</span><span>s</span></p>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Synthworks. All rights reserved.</span>
+        <span>Developed by Rudra</span>
+        <a href="#top">Back to top ↑</a>
       </div>
-      <div>
-        <h3>Reach us</h3>
-        <a href="tel:+919426733661">+91 94267 33661</a>
-        <a href="tel:+919898062917">+91 98980 62917</a>
-        <a href="mailto:synthworks1303@gmail.com">synthworks1303@gmail.com</a>
-        <a href="https://github.com/rajputrudra494-svg" target="_blank" rel="noopener">GitHub</a>
-      </div>
-    </div>
-    <p class="footer-word" id="footerWord" aria-hidden="true" data-wave>Synthworks</p>
-    <div class="footer-bottom">
-      <span>&copy; 2026 Synthworks. All rights reserved.</span>
-      <span>Developed by Rudra</span>
-      <a href="#top">Back to top</a>
     </div>
   </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js" defer></script>
-  <script type="module" src="js/main.js?v=16"></script>
+  <script src="js/main.js?v=32" defer></script>
 </body>
 
 </html>
