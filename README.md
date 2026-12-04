@@ -41,39 +41,76 @@ reveals once. No WebGL, no custom cursor, no scroll hijacking.
 - **About**, then **Contact** in ink: tap-to-call cards, copy-email, the call-back email and India time, and a
   footer wordmark with every letter in its own shade of blue.
 
+## Pages
+
+Built to the website audit (clarity, proof, conversion, SEO):
+
+| URL | What it is |
+| --- | --- |
+| `/` | Home: clear headline + "Impossible to ignore" brand line, 8 services, 4 case studies, all 13 sites, packages, process + what to expect, team, FAQ, enquiry form |
+| `/services/` | All services, packages, what to expect, FAQ |
+| `/services/<slug>/` | One page per service: the problem, who it's for, deliverables, related work, timeline, pricing guidance, FAQ, enquiry button |
+| `/work/` | Case studies + every live site with filters |
+| `/work/<slug>/` | One case study per featured project: requirement, solution, what we built, services, live link |
+| `/contact/` | The enquiry form (`?service=seo` pre-selects a service) |
+| `404.html`, `sitemap.xml`, `robots.txt` | Generated |
+
+One primary call to action everywhere: **Book a free consultation**.
+
+## How it's built
+
+Still plain HTML, CSS and JS served as-is by Vercel — but the content lives in one place and a small Python script
+writes the pages:
+
+- `tools/content.py` — services, packages, case studies, the 13-site index, FAQ, team, testimonials, form settings.
+- `tools/build.py` — writes every page above and refreshes the generated blocks inside `index.html`
+  (everything between `<!-- build:NAME -->` and `<!-- /build:NAME -->`; don't edit inside those by hand).
+
+After editing content, run:
+
+```bash
+python tools/build.py
+```
+
+and commit the output. No dependencies beyond Python 3.
+
+## Editing
+
+- **Services, packages, case studies, FAQ, team:** edit `tools/content.py`, then run the build.
+- **Testimonials:** add genuine client quotes (with permission) to `TESTIMONIALS` in `tools/content.py`. The section stays hidden while the list is empty. Attach one to a case study with `'case': '<slug>'`.
+- **Add a project:** add it to `WORK` in `tools/content.py` and put a 16:10 screenshot in `assets/work/` as `name.webp`.
+  To make it a case study, add an entry to `CASES` and set `'case': '<slug>'` on the `WORK` item.
+- **Enquiry form delivery:** by default the form validates, shows a confirmation and hands the written-out enquiry to
+  WhatsApp or email in one tap (no backend needed). To receive submissions straight to your inbox, create a free
+  access key at web3forms.com (or a Formspree form) and fill in `FORM` in `tools/content.py`, then rebuild.
+- **Phone, WhatsApp, email:** `CONTACT` in `tools/content.py` (also `tel:` in the hand-written parts of `index.html`).
+- **Google Search Console:** paste the HTML-tag verification code into `SITE['gsc_verification']`, rebuild, deploy, verify,
+  then submit `https://synthwork.vercel.app/sitemap.xml`. If the site moves to its own domain, change `SITE['url']`.
+- **Analytics:** turn on Web Analytics in the Vercel dashboard and set `SITE['vercel_analytics'] = True`. CTA clicks
+  (`data-track`), form starts, invalid attempts and submissions are sent as events (and to `window.dataLayer` if you
+  add Google Tag Manager).
+- **Colours and fonts:** the blue scale and themes are at the top of `styles.css`.
+- **After changing CSS or JS**, bump `SITE['asset_v']` in `tools/content.py` and rebuild (it updates every `?v=`).
+
 ## Files
 
 | File | What it is |
 | --- | --- |
-| `index.html` | The whole site (single page, sections linked from the nav) |
+| `index.html` | Home page (hand-written, with generated blocks) |
+| `services/`, `work/`, `contact/`, `404.html` | Generated pages |
 | `styles.css` | All styling. Colour, type and motion tokens are at the top |
-| `js/main.js` | Portfolio data, loader, theme toggle, reveals, scroll states (dock, word fill, process rail) and contact helpers (no libraries) |
-| `.claude/launch.json` | Local preview servers (not tracked by git) |
+| `js/main.js` | Loader, theme, reveals, scroll states, work filters, enquiry form, tracking hooks (no libraries) |
+| `tools/` | Content and the page generator |
+| `vercel.json` | Trailing-slash URLs and cache headers |
 | `assets/work/` | Portfolio screenshots (16:10, `.webp`) |
-| `assets/logo-mark.svg`, `assets/logo-mark-dark.svg`, `favicon.svg` | Logo |
 | `portfolio.html`, `contact.html` | Redirects so old links keep working |
-
-There are no third-party scripts. The fonts are Bricolage Grotesque (display), Instrument Serif (the italic accent)
-and Instrument Sans (body), all from Google Fonts.
-
-## Editing
-
-- **Add or remove a project:** edit the `WORK` list at the top of `js/main.js`. Put a 16:10 screenshot in
-  `assets/work/` as `name.webp` and set `img: 'name'`. The project index, its filter counts and the client tape update
-  themselves. A brand-new `tag` also needs a filter group in `GROUP_OF` in `js/main.js` (otherwise it lands in "Brands").
-- **Change phone numbers or email:** search `index.html` for `tel:` and `mailto:`, and update `CONTACT` in `js/main.js`.
-- **Card colours:** add one of `f-frost`, `f-ice`, `f-sky`, `f-slate`, `f-steel`, `f-teal`, `f-deep` to a card or tile.
-- **Colours and fonts:** the blue scale (`--c-abyss` … `--c-mist`), the gradients (`--g-ocean`, `--g-arch`…) and the light theme are at the top of `styles.css`;
-  the dark theme overrides the same tokens in the `[data-theme="dark"]` block just below.
-- **Motion:** `--ease`, `--rise`, `--stagger` and `--dur-slow` in `styles.css`. The loader's timing is `MIN`, `MAX`
-  and `LIFT` in `runLoader()` in `js/main.js`.
-- **The services tape** (the second marquee band) is a short list in `renderMarquee()` in `js/main.js`.
-- **After changing CSS or JS**, bump the `?v=` number on the `styles.css` and `js/main.js` links in `index.html`.
 
 ## Performance and accessibility
 
 - Everything animates `transform`/`opacity` only; one passive scroll listener does cheap class toggles in a single rAF.
-- Content is never hidden without JS: reveal states only apply when the head script adds `html.motion`.
+- Content is never hidden without JS: reveal states only apply when the head script adds `html.motion`, and if
+  `main.js` fails to load the head script removes it again after 3.5 s. The project list, FAQ (`<details>`) and form
+  are plain HTML.
 - `prefers-reduced-motion` removes travel, the marquee, the word fill and the intro; everything is shown in place.
 - Hover effects only run on `(hover: hover) and (pointer: fine)`; touch gets the same content without them.
 - The theme is set in a head script before first paint, so there's no light-to-dark flash on load.

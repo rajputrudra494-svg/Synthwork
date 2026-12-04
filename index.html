@@ -1,25 +1,30 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Synthworks — Websites, Design, Video &amp; AI Automation</title>
+  <title>Synthworks — Website Development, SEO &amp; Digital Services for Businesses</title>
   <meta name="description"
-    content="Synthworks is a small digital studio building custom websites, brand design, video and AI automation. Get a call and start with us.">
-  <meta name="theme-color" content="#f2f6f7">
-  <meta property="og:title" content="Synthworks — Impossible to ignore">
+    content="Synthworks helps businesses grow online through custom website development, SEO, brand creatives and tailored digital solutions. Book a free consultation.">
+  <link rel="canonical" href="https://synthwork.vercel.app/">
+  <meta name="theme-color" content="#f6f2ea">
+  <meta property="og:site_name" content="Synthworks">
+  <meta property="og:title" content="Synthworks — Build a stronger digital presence. Win more business.">
   <meta property="og:description"
-    content="Custom websites, brand design, video and AI automation — built from scratch. Get a call and start with us.">
+    content="Custom websites, SEO, brand creatives and tailored digital solutions for growing businesses. Book a free consultation.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://synthwork.vercel.app/">
+  <meta property="og:image" content="https://synthwork.vercel.app/assets/work/maybac-cafe.webp">
+  <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
     href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Sans:wght@400..700&family=Instrument+Serif:ital@0;1&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=71">
+  <link rel="stylesheet" href="/styles.css?v=82">
 
   <!-- Intro motion is opt-in: without JS (or with reduced motion) everything is simply visible. -->
   <script>
@@ -33,95 +38,56 @@
       document.documentElement.classList.add('motion');
       // the short intro plays once per visit (add ?intro to the URL to see it again)
       try {
-        if (!sessionStorage.getItem('sw-intro') || /[?&]intro/.test(location.search)) document.documentElement.classList.add('loading');
+        if (!sessionStorage.getItem('sw-intro') || /[?&]intro/.test(location.search)) document.documentElement.classList.add('loading');
       } catch (e) { /* storage blocked: skip the intro */ }
     }
+    // if main.js never arrives, show everything rather than leave content hidden behind the intro
+    setTimeout(function () { if (!window.swReady) document.documentElement.classList.remove('motion', 'loading'); }, 3500);
   </script>
+<!-- build:meta -->
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Synthworks", "url": "https://synthwork.vercel.app/", "logo": "https://synthwork.vercel.app/favicon.svg", "image": "https://synthwork.vercel.app/assets/work/maybac-cafe.webp", "description": "Synthworks helps businesses grow online through custom website development, SEO, brand creatives and tailored digital solutions.", "email": "synthworks1303@gmail.com", "telephone": "+919426733661", "areaServed": {"@type": "Country", "name": "India"}, "sameAs": ["https://github.com/rajputrudra494-svg"], "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Services", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Website Development", "url": "https://synthwork.vercel.app/services/website-development/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Search Engine Optimisation (SEO)", "url": "https://synthwork.vercel.app/services/seo/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Meta Ads Management", "url": "https://synthwork.vercel.app/services/meta-ads/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Graphic Design & Social Media Creatives", "url": "https://synthwork.vercel.app/services/graphic-design/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Branding", "url": "https://synthwork.vercel.app/services/branding/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Video Production", "url": "https://synthwork.vercel.app/services/video-production/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "AI Automation", "url": "https://synthwork.vercel.app/services/ai-automation/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Website Maintenance", "url": "https://synthwork.vercel.app/services/website-maintenance/"}}]}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Synthworks", "url": "https://synthwork.vercel.app/"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does a website cost?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the number of pages, the features you need (bookings, menus, ordering) and how much content we create. After a free consultation you get a fixed, written quote — and if you share your budget in the enquiry form, we will suggest what fits it."}}, {"@type": "Question", "name": "How long does it take?", "acceptedAnswer": {"@type": "Answer", "text": "Most small-business websites take 2–5 weeks from an approved plan to launch. Branding, SEO and automation projects have their own timelines, shown on each service page and confirmed in your quote."}}, {"@type": "Question", "name": "Do you use templates?", "acceptedAnswer": {"@type": "Answer", "text": "No. Every website and design is made from scratch for your business. That is why our sites do not look like everyone else’s."}}, {"@type": "Question", "name": "Will my website work on phones?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We design mobile-first and test every site on phones, tablets and desktops before launch."}}, {"@type": "Question", "name": "Do you help with Google and SEO?", "acceptedAnswer": {"@type": "Answer", "text": "Every website we build includes on-page SEO basics: page titles, descriptions, headings, image alt text and a sitemap. Ongoing SEO — audits, optimisation and reporting — is a separate service."}}, {"@type": "Question", "name": "What happens after launch?", "acceptedAnswer": {"@type": "Answer", "text": "Every website includes a support period for fixes after launch. After that you can choose a monthly maintenance plan for updates, security and content changes."}}, {"@type": "Question", "name": "Do you only work with businesses in Surat?", "acceptedAnswer": {"@type": "Answer", "text": "Most of our clients are in Surat and Mumbai, but we work remotely with businesses across India — calls, WhatsApp and video meetings work just as well."}}, {"@type": "Question", "name": "What do you need from me to get started?", "acceptedAnswer": {"@type": "Answer", "text": "Just a short conversation about your business and goals. If you have a logo, photos or websites you like, bring them — but you do not need anything ready to book the consultation."}}]}</script>
+<!-- /build:meta -->
 </head>
 
 <body>
 
-  <!-- Logo mark + icons, reused with <use href="#..."> -->
+<!-- build:sprite -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="mark" viewBox="0 0 64 64" fill="none">
       <path class="mk-a" d="M44 20A12 12 0 1 0 32 32" stroke-width="10" />
       <path class="mk-b" d="M32 32A12 12 0 1 1 20 44" stroke-width="10" />
     </symbol>
-    <symbol id="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-      stroke-linejoin="round">
-      <path d="M7 17 17 7M8 7h9v9" />
-    </symbol>
-    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
-      stroke-linejoin="round">
-      <path d="m5 12.5 4.5 4.5L19 7.5" />
-    </symbol>
-    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-      stroke-linecap="round" stroke-linejoin="round">
-      <path
-        d="M5 4h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 6.1 6.1l1.4-2.3L20 15.5V19a1 1 0 0 1-1 1A15 15 0 0 1 4 5a1 1 0 0 1 1-1Z" />
-    </symbol>
-    <symbol id="i-web" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
-      stroke-linejoin="round">
-      <rect x="3" y="4.5" width="18" height="15" rx="2.5" />
-      <path d="M3 9h18M6.5 6.8h.01M9 6.8h.01M9.5 13l-2 2 2 2M14.5 13l2 2-2 2" />
-    </symbol>
-    <symbol id="i-design" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
-      stroke-linecap="round" stroke-linejoin="round">
-      <path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.9 1.4-2l-.4-1a1.5 1.5 0 0 1 1.4-2H17a4 4 0 0 0 4-4c0-5-4-9-9-9Z" />
-      <circle cx="7.5" cy="11" r="1" />
-      <circle cx="10.5" cy="7" r="1" />
-      <circle cx="15" cy="7.5" r="1" />
-    </symbol>
-    <symbol id="i-video" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
-      stroke-linejoin="round">
-      <rect x="3" y="5.5" width="13" height="13" rx="2.5" />
-      <path d="m16 10 5-3v10l-5-3" />
-      <path d="m8.5 9.5 3.5 2.5-3.5 2.5Z" />
-    </symbol>
-    <symbol id="i-ai" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
-      stroke-linejoin="round">
-      <circle cx="5.5" cy="6" r="2.5" />
-      <circle cx="18.5" cy="12" r="2.5" />
-      <circle cx="5.5" cy="18" r="2.5" />
-      <path d="M8 6h3a3 3 0 0 1 3 3v0a3 3 0 0 0 3 3M8 18h3a3 3 0 0 0 3-3v0a3 3 0 0 1 3-3" />
-    </symbol>
-    <symbol id="i-care" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
-      stroke-linejoin="round">
-      <path d="M12 3 4.5 6v5.5c0 4.4 3.1 8.2 7.5 9.5 4.4-1.3 7.5-5.1 7.5-9.5V6Z" />
-      <path d="m8.8 12 2.2 2.2 4.2-4.4" />
-    </symbol>
-    <symbol id="i-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
-      stroke-linecap="round" stroke-linejoin="round">
-      <path d="M12 3.5 14.4 9l5.6.6-4.2 3.8 1.2 5.6L12 16.2 7 19l1.2-5.6L4 9.6 9.6 9Z" />
-    </symbol>
-    <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
-      <rect x="3.5" y="3.5" width="7" height="7" rx="2" /><rect x="13.5" y="3.5" width="7" height="7" rx="3.5" />
-      <rect x="3.5" y="13.5" width="7" height="7" rx="3.5" /><rect x="13.5" y="13.5" width="7" height="7" rx="2" />
-    </symbol>
-    <symbol id="i-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-      stroke-linejoin="round">
-      <rect x="3" y="4" width="18" height="16" rx="3" /><circle cx="9" cy="9.5" r="1.8" /><path d="m4 18 5.5-5.5 4 4 2.5-2.5L21 19" />
-    </symbol>
-    <symbol id="i-steps" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-      stroke-linejoin="round">
-      <circle cx="6" cy="6" r="2.5" /><circle cx="18" cy="18" r="2.5" /><path d="M8.5 6H15a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h6.5" />
-    </symbol>
-    <symbol id="i-smile" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-      stroke-linejoin="round">
-      <circle cx="12" cy="12" r="9" /><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0M9 9.5h.01M15 9.5h.01" />
-    </symbol>
-    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-      <circle cx="12" cy="12" r="4" /><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4" />
-    </symbol>
-    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
-      <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" />
-    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9" /></symbol>
+    <symbol id="i-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4" /></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" /></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 7l10 10M17 7 7 17" /></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 6.1 6.1l1.4-2.3L20 15.5V19a1 1 0 0 1-1 1A15 15 0 0 1 4 5a1 1 0 0 1 1-1Z" /></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 19.5 5.6 16A8 8 0 1 1 8.4 18.6Z" /><path d="M9.2 8.6c.2-.4.5-.4.8-.4h.5c.2 0 .4.1.5.4l.6 1.5c.1.2 0 .4-.1.6l-.5.6c.6 1.1 1.5 2 2.7 2.6l.6-.6c.2-.2.4-.2.6-.1l1.5.7c.3.1.4.3.4.5v.4c0 .4-.2.8-.6 1-.8.4-1.9.4-3.4-.3a8 8 0 0 1-3.8-3.9c-.6-1.4-.5-2.4 0-3Z" /></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5" /><path d="m4 7 8 6 8-6" /></symbol>
+    <symbol id="i-web" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2.5" /><path d="M3 9h18M6.5 6.8h.01M9 6.8h.01M9.5 13l-2 2 2 2M14.5 13l2 2-2 2" /></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m20 20-4.8-4.8M7.5 12l2-2.2 1.8 1.6L13.8 8.5" /></symbol>
+    <symbol id="i-ads" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4a1 1 0 0 0 1 1h2l6 4V5L7 9H5a1 1 0 0 0-1 1Z" /><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11" /></symbol>
+    <symbol id="i-design" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.9 1.4-2l-.4-1a1.5 1.5 0 0 1 1.4-2H17a4 4 0 0 0 4-4c0-5-4-9-9-9Z" /><circle cx="7.5" cy="11" r="1" /><circle cx="10.5" cy="7" r="1" /><circle cx="15" cy="7.5" r="1" /></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="13" height="13" rx="2.5" /><path d="m16 10 5-3v10l-5-3" /><path d="m8.5 9.5 3.5 2.5-3.5 2.5Z" /></symbol>
+    <symbol id="i-ai" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="6" r="2.5" /><circle cx="18.5" cy="12" r="2.5" /><circle cx="5.5" cy="18" r="2.5" /><path d="M8 6h3a3 3 0 0 1 3 3v0a3 3 0 0 0 3 3M8 18h3a3 3 0 0 0 3-3v0a3 3 0 0 1 3-3" /></symbol>
+    <symbol id="i-care" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.4 3.1 8.2 7.5 9.5 4.4-1.3 7.5-5.1 7.5-9.5V6Z" /><path d="m8.8 12 2.2 2.2 4.2-4.4" /></symbol>
+    <symbol id="i-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 14.4 9l5.6.6-4.2 3.8 1.2 5.6L12 16.2 7 19l1.2-5.6L4 9.6 9.6 9Z" /></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="2" /><rect x="13.5" y="3.5" width="7" height="7" rx="3.5" /><rect x="3.5" y="13.5" width="7" height="7" rx="3.5" /><rect x="13.5" y="13.5" width="7" height="7" rx="2" /></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3" /><circle cx="9" cy="9.5" r="1.8" /><path d="m4 18 5.5-5.5 4 4 2.5-2.5L21 19" /></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3a1.5 1.5 0 0 1 0 2.1l-6.1 6.1a1.5 1.5 0 0 1-2.1 0Z" /><circle cx="8" cy="8" r="1.4" /></symbol>
+    <symbol id="i-smile" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0M9 9.5h.01M15 9.5h.01" /></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4" /></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" /></symbol>
   </svg>
+<!-- /build:sprite -->
 
   <a class="skip" href="#main">Skip to content</a>
   <div class="progress" aria-hidden="true"></div>
 
-  <!-- ============ LOADER: thirteen real sites, cut fast ============ -->
+  <!-- ============ LOADER (first visit only) ============ -->
   <div class="loader" id="loader" aria-hidden="true">
     <div class="loader-ripples"><i></i><i></i><i></i></div>
     <div class="loader-inner">
@@ -130,34 +96,36 @@
         <path class="lm lm-b" d="M32 32A12 12 0 1 1 20 44" stroke-width="10" />
       </svg>
       <p class="loader-word"><span style="--i:0">S</span><span style="--i:1">Y</span><span style="--i:2">N</span><span style="--i:3">T</span><span style="--i:4">H</span><span style="--i:5">W</span><span style="--i:6">O</span><span style="--i:7">R</span><span style="--i:8">K</span><span style="--i:9">S</span></p>
-      <p class="loader-roll"><span class="roll-track"><span>Websites</span><span>Brand design</span><span>Video</span><span>AI automation</span><span>Built from scratch</span></span></p>
+      <p class="loader-roll"><span class="roll-track"><span>Websites</span><span>SEO</span><span>Brand creatives</span><span>AI automation</span><span>Impossible to ignore</span></span></p>
       <div class="loader-meter"><div class="loader-bar"><span id="loaderBar"></span></div><span class="loader-pct"><b id="loaderPct">0</b>%</span></div>
     </div>
   </div>
 
-  <!-- top bar: scrolls away with the page -->
+<!-- build:topbar -->
   <header class="topbar">
-    <a class="brand" href="#top" aria-label="Synthworks — back to top">
+    <a class="brand" href="/" aria-label="Synthworks — home">
       <svg class="mark" aria-hidden="true"><use href="#mark" /></svg>
       <span class="brand-word">Synthworks</span>
     </a>
-    <a class="topbar-tel" href="tel:+919426733661"><svg class="i" aria-hidden="true"><use href="#i-phone" /></svg>
+    <a class="topbar-tel" href="tel:+919426733661" data-track="call_topbar"><svg class="i" aria-hidden="true"><use href="#i-phone" /></svg>
       <span>+91 94267 33661</span></a>
   </header>
+<!-- /build:topbar -->
 
-  <!-- ============ NAV: a dock at the bottom of the screen ============ -->
+<!-- build:dock -->
   <nav class="dock" id="dock" aria-label="Primary">
     <a class="dock-brand" href="#top" aria-label="Back to top"><svg class="mark" aria-hidden="true"><use href="#mark" /></svg></a>
     <a class="dock-link" href="#services"><svg class="i" aria-hidden="true"><use href="#i-grid" /></svg><span>Services</span></a>
     <a class="dock-link" href="#work"><svg class="i" aria-hidden="true"><use href="#i-image" /></svg><span>Work</span></a>
-    <a class="dock-link" href="#process"><svg class="i" aria-hidden="true"><use href="#i-steps" /></svg><span>Process</span></a>
+    <a class="dock-link" href="#packages"><svg class="i" aria-hidden="true"><use href="#i-tag" /></svg><span>Packages</span></a>
     <a class="dock-link" href="#about"><svg class="i" aria-hidden="true"><use href="#i-smile" /></svg><span>About</span></a>
     <button class="dock-theme" id="themeToggle" type="button" aria-label="Switch to dark mode">
       <svg class="i i-sun" aria-hidden="true"><use href="#i-sun" /></svg>
       <svg class="i i-moon" aria-hidden="true"><use href="#i-moon" /></svg>
     </button>
-    <a class="dock-cta" href="#contact"><svg class="i" aria-hidden="true"><use href="#i-phone" /></svg><span>Get a call</span></a>
+    <a class="dock-cta" href="#contact" data-track="cta_dock"><svg class="i" aria-hidden="true"><use href="#i-phone" /></svg><span>Book a free consultation</span></a>
   </nav>
+<!-- /build:dock -->
 
   <main id="main">
 
@@ -170,27 +138,39 @@
             <span>Taking new projects · <time class="ist">—</time> in India</span>
           </p>
 
-          <h1 class="hero-title" aria-label="Impossible to ignore.">
-            <span class="line" aria-hidden="true"><span class="intro-line" style="--d:1">Impossible</span></span>
-            <span class="line" aria-hidden="true"><span class="intro-line" style="--d:2">to <em>ignore.</em></span></span>
+          <p class="hero-kicker intro" style="--d:1"><span>Synthworks</span> <em>Impossible to ignore.</em></p>
+
+          <h1 class="hero-title" aria-label="Build a stronger digital presence. Win more business.">
+            <span class="line" aria-hidden="true"><span class="intro-line" style="--d:1">Build a stronger</span></span>
+            <span class="line" aria-hidden="true"><span class="intro-line" style="--d:2">digital presence.</span></span>
+            <span class="line" aria-hidden="true"><span class="intro-line" style="--d:3">Win more <em>business.</em></span></span>
           </h1>
 
-          <p class="hero-lede intro" style="--d:4">Websites, design, video and AI automation — built from scratch by one
-            small studio. Everyone else online is noise. We build the signal: every piece made to fit the others.</p>
+          <p class="hero-lede intro" style="--d:4">Synthworks helps businesses grow online through custom website
+            development, SEO, brand creatives and tailored digital solutions.</p>
 
-          <div class="hero-actions intro" style="--d:5">
-            <a class="btn btn-ink btn-lg" href="#contact">Get a call
+          <p class="hero-for intro" style="--d:4">For cafés, restaurants, local services and growing brands that want
+            to be found, trusted and chosen online.</p>
+
+          <ul class="hero-expect intro" style="--d:5" aria-label="What you can expect">
+            <li><svg class="i" aria-hidden="true"><use href="#i-check" /></svg>Built from scratch, never a template</li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check" /></svg>A fixed, written quote before we start</li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check" /></svg>Support after launch</li>
+          </ul>
+
+          <div class="hero-actions intro" style="--d:6">
+            <a class="btn btn-ink btn-lg" href="#contact" data-track="cta_hero">Book a free consultation
               <svg class="i" aria-hidden="true"><use href="#arrow" /></svg></a>
-            <a class="btn btn-line btn-lg" href="#work">See 13 live sites</a>
+            <a class="btn btn-line btn-lg" href="#work" data-track="cta_hero_work">Explore our work</a>
           </div>
         </div>
 
         <!-- Three real client sites, stacked like prints on a desk -->
         <div class="hero-stack" aria-hidden="true">
-          <figure class="print print-1"><img src="assets/work/maybac-cafe.webp" alt="" width="1120" height="700"
+          <figure class="print print-1"><img src="/assets/work/maybac-cafe.webp" alt="" width="1120" height="700"
               fetchpriority="high"></figure>
-          <figure class="print print-2"><img src="assets/work/the-cakesmith.webp" alt="" width="1120" height="700"></figure>
-          <figure class="print print-3"><img src="assets/work/ks-antarvan.webp" alt="" width="1120" height="700"></figure>
+          <figure class="print print-2"><img src="/assets/work/the-cakesmith.webp" alt="" width="1120" height="700"></figure>
+          <figure class="print print-3"><img src="/assets/work/ks-antarvan.webp" alt="" width="1120" height="700"></figure>
           <div class="sticker sticker-spin">
             <svg class="spin-text" viewBox="0 0 120 120">
               <defs><path id="ring" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0" /></defs>
@@ -209,18 +189,26 @@
         </div>
       </div>
 
-      <dl class="wrap stats intro" style="--d:6">
+      <dl class="wrap stats intro" style="--d:7">
         <div class="f-ice"><dt>Live websites</dt><dd><span class="count" data-to="13">13</span></dd></div>
-        <div class="f-sky"><dt>Services, one studio</dt><dd><span class="count" data-to="6">6</span></dd></div>
+        <div class="f-sky"><dt>Services, one studio</dt><dd><span class="count" data-to="8">8</span></dd></div>
         <div class="f-slate"><dt>Templates used</dt><dd><span class="count" data-to="0">0</span></dd></div>
         <div class="f-deep"><dt>Support after launch</dt><dd>Always</dd></div>
       </dl>
     </section>
 
-    <!-- every client, on a slow loop (pauses on hover) -->
+    <!-- clients and services, on a slow loop (pauses on hover) -->
     <div class="tapes" aria-hidden="true">
-      <div class="marquee tape tape-a"><div class="marquee-track" id="marquee"></div></div>
-      <div class="marquee tape tape-b"><div class="marquee-track marquee-rev" id="marquee2"></div></div>
+      <div class="marquee tape tape-a"><div class="marquee-track">
+<!-- build:tape-a -->
+        <div class="marquee-group"><span class="marquee-item">Engine Cafe <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path class="mk-a" d="M44 20A12 12 0 1 0 32 32" stroke-width="10"/><path class="mk-b" d="M32 32A12 12 0 1 1 20 44" stroke-width="10"/></svg></span><span class="marquee-item">Cup2Eat <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path class="mk-a" d="M44 20A12 12 0 1 0 32 32" stroke-width="10"/><path class="mk-b" d="M32 32A12 12 0 1 1 20 44" stroke-width="10"/></svg></span><span class="marquee-item">Dumb <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path class="mk-a" d="M44 20A12 12 0 1 0 32 32" stroke-width="10"/><path class="mk-b" d="M32 32A12 12 0 1 1 20 44" stroke-width="10"/></svg></span><span class="marquee-item">Maybac <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path class="mk-a" d="M44 20A12 12 0 1 0 32 32" stroke-width="10"/><path class="mk-b" d="M32 32A12 12 0 1 1 20 44" stroke-width="10"/></svg></span><span class="marquee-item">Oscar Pizza <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path class="mk-a" d="M44 20A12 12 0 1 0 32 32" stroke-width="10"/><path class="mk-b" d="M32 32A12 12 0 1 1 20 44" stroke-width="10"/></svg></span><span class="marquee-item">The Cakesmith <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path class="mk-a" d="M44 20A12 12 0 1 0 32 32" stroke-width="10"/><path class="mk-b" d="M32 32A12 12 0 1 1 20 44" stroke-width="10"/></svg></span><span class="marquee-item">Sukoon <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path class="mk-a" d="M44 20A12 12 0 1 0 32 32" stroke-width="10"/><path class="mk-b" d="M32 32A12 12 0 1 1 20 44" stroke-width="10"/></svg></span><span class="marquee-item">P&#x27;S Delicacies <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path class="mk-a" d="M44 20A12 12 0 1 0 32 32" stroke-width="10"/><path class="mk-b" d="M32 32A12 12 0 1 1 20 44" stroke-width="10"/></svg></span><span class="marquee-item">Nini&#x27;s Kitchen <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path class="mk-a" d="M44 20A12 12 0 1 0 32 32" stroke-width="10"/><path class="mk-b" d="M32 32A12 12 0 1 1 20 44" stroke-width="10"/></svg></span><span class="marquee-item">GreenLands <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path class="mk-a" d="M44 20A12 12 0 1 0 32 32" stroke-width="10"/><path class="mk-b" d="M32 32A12 12 0 1 1 20 44" stroke-width="10"/></svg></span><span class="marquee-item">K&#x27;s Antarvan <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path class="mk-a" d="M44 20A12 12 0 1 0 32 32" stroke-width="10"/><path class="mk-b" d="M32 32A12 12 0 1 1 20 44" stroke-width="10"/></svg></span><span class="marquee-item">3 Story <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path class="mk-a" d="M44 20A12 12 0 1 0 32 32" stroke-width="10"/><path class="mk-b" d="M32 32A12 12 0 1 1 20 44" stroke-width="10"/></svg></span><span class="marquee-item">Café Beats Arena <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path class="mk-a" d="M44 20A12 12 0 1 0 32 32" stroke-width="10"/><path class="mk-b" d="M32 32A12 12 0 1 1 20 44" stroke-width="10"/></svg></span></div><div class="marquee-group" aria-hidden="true"><span class="marquee-item">Engine Cafe <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path class="mk-a" d="M44 20A12 12 0 1 0 32 32" stroke-width="10"/><path class="mk-b" d="M32 32A12 12 0 1 1 20 44" stroke-width="10"/></svg></span><span class="marquee-item">Cup2Eat <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path class="mk-a" d="M44 20A12 12 0 1 0 32 32" stroke-width="10"/><path class="mk-b" d="M32 32A12 12 0 1 1 20 44" stroke-width="10"/></svg></span><span class="marquee-item">Dumb <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path class="mk-a" d="M44 20A12 12 0 1 0 32 32" stroke-width="10"/><path class="mk-b" d="M32 32A12 12 0 1 1 20 44" stroke-width="10"/></svg></span><span class="marquee-item">Maybac <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path class="mk-a" d="M44 20A12 12 0 1 0 32 32" stroke-width="10"/><path class="mk-b" d="M32 32A12 12 0 1 1 20 44" stroke-width="10"/></svg></span><span class="marquee-item">Oscar Pizza <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path class="mk-a" d="M44 20A12 12 0 1 0 32 32" stroke-width="10"/><path class="mk-b" d="M32 32A12 12 0 1 1 20 44" stroke-width="10"/></svg></span><span class="marquee-item">The Cakesmith <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path class="mk-a" d="M44 20A12 12 0 1 0 32 32" stroke-width="10"/><path class="mk-b" d="M32 32A12 12 0 1 1 20 44" stroke-width="10"/></svg></span><span class="marquee-item">Sukoon <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path class="mk-a" d="M44 20A12 12 0 1 0 32 32" stroke-width="10"/><path class="mk-b" d="M32 32A12 12 0 1 1 20 44" stroke-width="10"/></svg></span><span class="marquee-item">P&#x27;S Delicacies <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path class="mk-a" d="M44 20A12 12 0 1 0 32 32" stroke-width="10"/><path class="mk-b" d="M32 32A12 12 0 1 1 20 44" stroke-width="10"/></svg></span><span class="marquee-item">Nini&#x27;s Kitchen <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path class="mk-a" d="M44 20A12 12 0 1 0 32 32" stroke-width="10"/><path class="mk-b" d="M32 32A12 12 0 1 1 20 44" stroke-width="10"/></svg></span><span class="marquee-item">GreenLands <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path class="mk-a" d="M44 20A12 12 0 1 0 32 32" stroke-width="10"/><path class="mk-b" d="M32 32A12 12 0 1 1 20 44" stroke-width="10"/></svg></span><span class="marquee-item">K&#x27;s Antarvan <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path class="mk-a" d="M44 20A12 12 0 1 0 32 32" stroke-width="10"/><path class="mk-b" d="M32 32A12 12 0 1 1 20 44" stroke-width="10"/></svg></span><span class="marquee-item">3 Story <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path class="mk-a" d="M44 20A12 12 0 1 0 32 32" stroke-width="10"/><path class="mk-b" d="M32 32A12 12 0 1 1 20 44" stroke-width="10"/></svg></span><span class="marquee-item">Café Beats Arena <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path class="mk-a" d="M44 20A12 12 0 1 0 32 32" stroke-width="10"/><path class="mk-b" d="M32 32A12 12 0 1 1 20 44" stroke-width="10"/></svg></span></div>
+<!-- /build:tape-a -->
+      </div></div>
+      <div class="marquee tape tape-b"><div class="marquee-track marquee-rev">
+<!-- build:tape-b -->
+        <div class="marquee-group"><span class="marquee-item">Website Development <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path class="mk-a" d="M44 20A12 12 0 1 0 32 32" stroke-width="10"/><path class="mk-b" d="M32 32A12 12 0 1 1 20 44" stroke-width="10"/></svg></span><span class="marquee-item">SEO <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path class="mk-a" d="M44 20A12 12 0 1 0 32 32" stroke-width="10"/><path class="mk-b" d="M32 32A12 12 0 1 1 20 44" stroke-width="10"/></svg></span><span class="marquee-item">Meta Ads Management <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path class="mk-a" d="M44 20A12 12 0 1 0 32 32" stroke-width="10"/><path class="mk-b" d="M32 32A12 12 0 1 1 20 44" stroke-width="10"/></svg></span><span class="marquee-item">Graphic Design <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path class="mk-a" d="M44 20A12 12 0 1 0 32 32" stroke-width="10"/><path class="mk-b" d="M32 32A12 12 0 1 1 20 44" stroke-width="10"/></svg></span><span class="marquee-item">Branding <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path class="mk-a" d="M44 20A12 12 0 1 0 32 32" stroke-width="10"/><path class="mk-b" d="M32 32A12 12 0 1 1 20 44" stroke-width="10"/></svg></span><span class="marquee-item">Video Production <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path class="mk-a" d="M44 20A12 12 0 1 0 32 32" stroke-width="10"/><path class="mk-b" d="M32 32A12 12 0 1 1 20 44" stroke-width="10"/></svg></span><span class="marquee-item">AI Automation <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path class="mk-a" d="M44 20A12 12 0 1 0 32 32" stroke-width="10"/><path class="mk-b" d="M32 32A12 12 0 1 1 20 44" stroke-width="10"/></svg></span><span class="marquee-item">Website Maintenance <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path class="mk-a" d="M44 20A12 12 0 1 0 32 32" stroke-width="10"/><path class="mk-b" d="M32 32A12 12 0 1 1 20 44" stroke-width="10"/></svg></span></div><div class="marquee-group" aria-hidden="true"><span class="marquee-item">Website Development <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path class="mk-a" d="M44 20A12 12 0 1 0 32 32" stroke-width="10"/><path class="mk-b" d="M32 32A12 12 0 1 1 20 44" stroke-width="10"/></svg></span><span class="marquee-item">SEO <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path class="mk-a" d="M44 20A12 12 0 1 0 32 32" stroke-width="10"/><path class="mk-b" d="M32 32A12 12 0 1 1 20 44" stroke-width="10"/></svg></span><span class="marquee-item">Meta Ads Management <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path class="mk-a" d="M44 20A12 12 0 1 0 32 32" stroke-width="10"/><path class="mk-b" d="M32 32A12 12 0 1 1 20 44" stroke-width="10"/></svg></span><span class="marquee-item">Graphic Design <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path class="mk-a" d="M44 20A12 12 0 1 0 32 32" stroke-width="10"/><path class="mk-b" d="M32 32A12 12 0 1 1 20 44" stroke-width="10"/></svg></span><span class="marquee-item">Branding <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path class="mk-a" d="M44 20A12 12 0 1 0 32 32" stroke-width="10"/><path class="mk-b" d="M32 32A12 12 0 1 1 20 44" stroke-width="10"/></svg></span><span class="marquee-item">Video Production <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path class="mk-a" d="M44 20A12 12 0 1 0 32 32" stroke-width="10"/><path class="mk-b" d="M32 32A12 12 0 1 1 20 44" stroke-width="10"/></svg></span><span class="marquee-item">AI Automation <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path class="mk-a" d="M44 20A12 12 0 1 0 32 32" stroke-width="10"/><path class="mk-b" d="M32 32A12 12 0 1 1 20 44" stroke-width="10"/></svg></span><span class="marquee-item">Website Maintenance <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path class="mk-a" d="M44 20A12 12 0 1 0 32 32" stroke-width="10"/><path class="mk-b" d="M32 32A12 12 0 1 1 20 44" stroke-width="10"/></svg></span></div>
+<!-- /build:tape-b -->
+      </div></div>
     </div>
 
     <!-- ============ PROBLEM ============ -->
@@ -228,13 +216,13 @@
       <div class="wrap problem-grid">
         <p class="eyebrow" data-reveal>The problem</p>
         <div>
-          <h2 class="sr-only" id="problemTitle">Most brands look the same online.</h2>
-          <p class="statement" id="statement">Most brands look the same online. Same template. Same forgettable
-            homepage. People scroll past in seconds. If your website, your visuals and your videos look like everyone
-            else's, you're paying to be invisible.</p>
+          <h2 class="sr-only" id="problemTitle">Most businesses look the same online.</h2>
+          <p class="statement" id="statement">Most businesses look the same online. Same template. Same forgettable
+            homepage. Customers scroll past in seconds — and call someone else. If your website, your visuals and your
+            videos look like everyone else's, you're paying to be invisible.</p>
           <p class="statement-answer" data-reveal><em>Nothing we make comes off a shelf.</em></p>
-          <p class="statement-note" data-reveal>Synthworks was founded on a simple belief: every brand deserves a digital
-            presence that truly represents its value.</p>
+          <p class="statement-note" data-reveal>Synthworks was founded on a simple belief: every business deserves a
+            digital presence that truly represents its value — and brings in customers.</p>
         </div>
       </div>
     </section>
@@ -242,63 +230,110 @@
     <!-- ============ SERVICES ============ -->
     <section class="services" id="services" aria-labelledby="servicesTitle">
       <div class="wrap">
-        <div class="sec-head">
-          <p class="eyebrow" data-reveal>Services</p>
-          <h2 class="h-xl" id="servicesTitle" data-reveal>Six ways to <em>get you seen</em></h2>
-          <p class="sec-lede" data-reveal>Your brand shouldn't need five different freelancers. One studio. Every piece
-            made to fit the others.</p>
+        <div class="sec-head sec-head-row">
+          <div>
+            <p class="eyebrow" data-reveal>Services</p>
+            <h2 class="h-xl" id="servicesTitle" data-reveal>Eight ways to <em>get you seen</em></h2>
+          </div>
+          <p class="sec-lede" data-reveal>Your business shouldn't need five different freelancers. Pick a service to see
+            what's included, how long it takes and how pricing works.</p>
         </div>
 
         <ul class="bento" id="bento">
-          <li class="card svc svc-web f-frost" data-reveal>
-            <div class="svc-top"><svg class="svc-ico" aria-hidden="true"><use href="#i-web" /></svg><span class="num">01</span></div>
-            <h3>Web Development</h3>
-            <p>Custom-built websites and web applications designed to perform. Clean code, responsive design, fast load
-              times — built to last.</p>
+<!-- build:services -->
+        <li class="svc-cell" style="--span:6; --d:0" data-reveal>
+          <a class="card svc f-frost svc-web" href="/services/website-development/">
+            <span class="svc-top"><svg class="svc-ico" aria-hidden="true"><use href="#i-web" /></svg><span class="num">01</span></span>
+            <span class="svc-text">
+              <h3>Website Development</h3>
+              <span class="svc-desc">Custom websites that load fast, work on every phone and turn visitors into calls, bookings and orders.</span>
+              <span class="svc-for"><b>Best for</b> Cafés, restaurants, local services and brands</span>
+              <span class="svc-more">Explore Website Development <svg class="i" aria-hidden="true"><use href="#arrow" /></svg></span>
+            </span>
             <div class="mini-browser" aria-hidden="true">
               <div class="mb-bar"><i></i><i></i><i></i></div>
-              <div class="mb-body"><span class="mb-h"></span><span class="mb-l"></span><span class="mb-l s"></span>
-                <span class="mb-row"><b></b><b></b><b></b></span></div>
+              <div class="mb-body"><span class="mb-h"></span><span class="mb-l"></span><span class="mb-l s"></span><span class="mb-row"><b></b><b></b><b></b></span></div>
             </div>
-          </li>
-          <li class="card svc f-sky" data-reveal style="--d:1">
-            <div class="svc-top"><svg class="svc-ico" aria-hidden="true"><use href="#i-design" /></svg><span class="num">02</span></div>
-            <h3>Graphic Design</h3>
-            <p>Visual identity, brand collateral, social media graphics, and print materials that communicate your brand's
-              story clearly.</p>
-          </li>
-          <li class="card svc f-steel" data-reveal>
-            <div class="svc-top"><svg class="svc-ico" aria-hidden="true"><use href="#i-video" /></svg><span class="num">03</span></div>
-            <h3>Video Production</h3>
-            <p>Professional video editing, motion graphics, and content creation that captures attention and tells your
-              story effectively.</p>
-          </li>
-          <li class="card svc svc-ai f-teal" data-reveal style="--d:1">
-            <div class="svc-top"><svg class="svc-ico" aria-hidden="true"><use href="#i-ai" /></svg><span class="num">04</span></div>
-            <h3>AI Automation</h3>
-            <p>Streamline your workflow with intelligent automation using n8n, AI agents, and custom integrations that save
-              time and reduce manual work.</p>
-          </li>
-          <li class="card svc f-ice" data-reveal style="--d:2">
-            <div class="svc-top"><svg class="svc-ico" aria-hidden="true"><use href="#i-care" /></svg><span class="num">05</span></div>
-            <h3>Website Maintenance</h3>
-            <p>Keep your site running smoothly with regular updates, security patches, performance optimization, and
-              content management support.</p>
-          </li>
-          <li class="card svc svc-brand f-deep" data-reveal>
-            <div class="svc-top"><svg class="svc-ico" aria-hidden="true"><use href="#i-brand" /></svg><span class="num">06</span></div>
-            <div class="svc-brand-body">
-              <div>
-                <h3>Branding</h3>
-                <p>Logo design, brand strategy, and visual identity systems that give your business a cohesive,
-                  professional presence across every touchpoint.</p>
-              </div>
-              <div class="swatches" aria-hidden="true">
-                <span class="sw sw-1">Aa</span><span class="sw sw-2"></span><span class="sw sw-3"></span><span
-                  class="sw sw-4"></span>
-              </div>
-            </div>
-          </li>
+          </a>
+        </li>
+        <li class="svc-cell" style="--span:3; --d:1" data-reveal>
+          <a class="card svc f-ice" href="/services/seo/">
+            <span class="svc-top"><svg class="svc-ico" aria-hidden="true"><use href="#i-search" /></svg><span class="num">02</span></span>
+            <span class="svc-text">
+              <h3>SEO</h3>
+              <span class="svc-desc">Technical fixes, on-page optimisation and local search work so the right customers find you on Google.</span>
+              <span class="svc-for"><b>Best for</b> Local businesses that want more searches and calls</span>
+              <span class="svc-more">Explore SEO <svg class="i" aria-hidden="true"><use href="#arrow" /></svg></span>
+            </span>
+          </a>
+        </li>
+        <li class="svc-cell" style="--span:3; --d:2" data-reveal>
+          <a class="card svc f-sky" href="/services/meta-ads/">
+            <span class="svc-top"><svg class="svc-ico" aria-hidden="true"><use href="#i-ads" /></svg><span class="num">03</span></span>
+            <span class="svc-text">
+              <h3>Meta Ads Management</h3>
+              <span class="svc-desc">Facebook and Instagram campaigns planned, built and tracked — so you know which ads bring customers.</span>
+              <span class="svc-for"><b>Best for</b> Restaurants, cafés and brands promoting offers</span>
+              <span class="svc-more">Explore Meta Ads Management <svg class="i" aria-hidden="true"><use href="#arrow" /></svg></span>
+            </span>
+          </a>
+        </li>
+        <li class="svc-cell" style="--span:4; --d:0" data-reveal>
+          <a class="card svc f-slate" href="/services/graphic-design/">
+            <span class="svc-top"><svg class="svc-ico" aria-hidden="true"><use href="#i-design" /></svg><span class="num">04</span></span>
+            <span class="svc-text">
+              <h3>Graphic Design</h3>
+              <span class="svc-desc">Social posts, menus, banners and print that look like one brand — delivered on a schedule you can plan around.</span>
+              <span class="svc-for"><b>Best for</b> Businesses posting regularly on social media</span>
+              <span class="svc-more">Explore Graphic Design <svg class="i" aria-hidden="true"><use href="#arrow" /></svg></span>
+            </span>
+          </a>
+        </li>
+        <li class="svc-cell" style="--span:4; --d:1" data-reveal>
+          <a class="card svc f-deep" href="/services/branding/">
+            <span class="svc-top"><svg class="svc-ico" aria-hidden="true"><use href="#i-brand" /></svg><span class="num">05</span></span>
+            <span class="svc-text">
+              <h3>Branding</h3>
+              <span class="svc-desc">Logo, colours, type and brand guidelines that make your business recognisable everywhere it shows up.</span>
+              <span class="svc-for"><b>Best for</b> New businesses and brands ready for a refresh</span>
+              <span class="svc-more">Explore Branding <svg class="i" aria-hidden="true"><use href="#arrow" /></svg></span>
+            </span>
+          </a>
+        </li>
+        <li class="svc-cell" style="--span:4; --d:2" data-reveal>
+          <a class="card svc f-steel" href="/services/video-production/">
+            <span class="svc-top"><svg class="svc-ico" aria-hidden="true"><use href="#i-video" /></svg><span class="num">06</span></span>
+            <span class="svc-text">
+              <h3>Video Production</h3>
+              <span class="svc-desc">Reels, promos and motion graphics edited to stop the scroll and tell your story in seconds.</span>
+              <span class="svc-for"><b>Best for</b> Brands that need reels, promos and ads</span>
+              <span class="svc-more">Explore Video Production <svg class="i" aria-hidden="true"><use href="#arrow" /></svg></span>
+            </span>
+          </a>
+        </li>
+        <li class="svc-cell" style="--span:6; --d:0" data-reveal>
+          <a class="card svc f-teal" href="/services/ai-automation/">
+            <span class="svc-top"><svg class="svc-ico" aria-hidden="true"><use href="#i-ai" /></svg><span class="num">07</span></span>
+            <span class="svc-text">
+              <h3>AI Automation</h3>
+              <span class="svc-desc">n8n workflows, AI agents and integrations that take repetitive admin off your team.</span>
+              <span class="svc-for"><b>Best for</b> Teams losing hours to manual, repetitive work</span>
+              <span class="svc-more">Explore AI Automation <svg class="i" aria-hidden="true"><use href="#arrow" /></svg></span>
+            </span>
+          </a>
+        </li>
+        <li class="svc-cell" style="--span:6; --d:1" data-reveal>
+          <a class="card svc f-frost" href="/services/website-maintenance/">
+            <span class="svc-top"><svg class="svc-ico" aria-hidden="true"><use href="#i-care" /></svg><span class="num">08</span></span>
+            <span class="svc-text">
+              <h3>Website Maintenance</h3>
+              <span class="svc-desc">Updates, backups, security and content changes — so your site keeps working long after launch.</span>
+              <span class="svc-for"><b>Best for</b> Businesses that want their site looked after</span>
+              <span class="svc-more">Explore Website Maintenance <svg class="i" aria-hidden="true"><use href="#arrow" /></svg></span>
+            </span>
+          </a>
+        </li>
+<!-- /build:services -->
         </ul>
       </div>
     </section>
@@ -311,21 +346,295 @@
             <p class="eyebrow" data-reveal>Selected work</p>
             <h2 class="h-xl" id="workTitle" data-reveal>Proof, <em>not promises</em></h2>
           </div>
-          <p class="sec-lede" data-reveal>Thirteen websites we've built for cafes, restaurants and brands. Every one is
-            live. Pick one and open it.</p>
+          <p class="sec-lede" data-reveal>Thirteen live websites for cafés, restaurants, bakeries and brands. Start with
+            four case studies: what each business needed, and what we built.</p>
         </div>
 
-        <div class="work-filters" id="workFilters" role="group" aria-label="Filter projects by type"></div>
-        <ol class="wl" id="workList"></ol>
+        <div class="cases">
+<!-- build:cases -->
+        <article class="card case-card f-frost" data-reveal style="--d:0">
+          <a class="case-shot" href="/work/maybac-cafe/" tabindex="-1" aria-hidden="true">
+            <span class="browser-bar"><i></i><i></i><i></i><span>maybac-cafe.vercel.app</span></span>
+            <img src="/assets/work/maybac-cafe.webp" alt="" width="1120" height="700" loading="lazy" decoding="async">
+          </a>
+          <div class="case-body">
+            <p class="case-meta">Café &amp; pâtisserie · Vesu, Surat</p>
+            <h3><a href="/work/maybac-cafe/">Maybac</a></h3>
+            <p class="case-sum">A four-page website for a luxury café and pâtisserie, built around its signature dessert — the Sleeping Teddy.</p>
+            <ul class="tags" aria-label="Services provided"><li><a href="/services/website-development/">Website Development</a></li><li><a href="/services/seo/">SEO</a></li></ul>
+            <div class="case-links">
+              <a class="btn btn-ink" href="/work/maybac-cafe/">Read the case study <svg class="i" aria-hidden="true"><use href="#arrow" /></svg></a>
+              <a class="link-ext" href="https://maybac-cafe.vercel.app/" target="_blank" rel="noopener" data-track="live_site">Visit live site <svg class="i" aria-hidden="true"><use href="#i-ext" /></svg><span class="sr-only"> (opens in a new tab)</span></a>
+            </div>
+          </div>
+        </article>
+        <article class="card case-card f-ice" data-reveal style="--d:1">
+          <a class="case-shot" href="/work/ks-antarvan/" tabindex="-1" aria-hidden="true">
+            <span class="browser-bar"><i></i><i></i><i></i><span>ks-antarvan.vercel.app</span></span>
+            <img src="/assets/work/ks-antarvan.webp" alt="" width="1120" height="700" loading="lazy" decoding="async">
+          </a>
+          <div class="case-body">
+            <p class="case-meta">Restaurant · Vesu, Surat</p>
+            <h3><a href="/work/ks-antarvan/">K&#x27;s Antarvan</a></h3>
+            <p class="case-sum">A website for a pure-vegetarian glasshouse restaurant, with live opening status and one-tap table booking.</p>
+            <ul class="tags" aria-label="Services provided"><li><a href="/services/website-development/">Website Development</a></li><li><a href="/services/seo/">SEO</a></li></ul>
+            <div class="case-links">
+              <a class="btn btn-ink" href="/work/ks-antarvan/">Read the case study <svg class="i" aria-hidden="true"><use href="#arrow" /></svg></a>
+              <a class="link-ext" href="https://ks-antarvan.vercel.app/" target="_blank" rel="noopener" data-track="live_site">Visit live site <svg class="i" aria-hidden="true"><use href="#i-ext" /></svg><span class="sr-only"> (opens in a new tab)</span></a>
+            </div>
+          </div>
+        </article>
+        <article class="card case-card f-frost" data-reveal style="--d:0">
+          <a class="case-shot" href="/work/the-cakesmith/" tabindex="-1" aria-hidden="true">
+            <span class="browser-bar"><i></i><i></i><i></i><span>the-cakesmith-surat.vercel.app</span></span>
+            <img src="/assets/work/the-cakesmith.webp" alt="" width="1120" height="700" loading="lazy" decoding="async">
+          </a>
+          <div class="case-body">
+            <p class="case-meta">Bakery · Vesu, Surat</p>
+            <h3><a href="/work/the-cakesmith/">The Cakesmith</a></h3>
+            <p class="case-sum">A website for a designer, fully eggless cake studio that turns browsing into custom cake orders.</p>
+            <ul class="tags" aria-label="Services provided"><li><a href="/services/website-development/">Website Development</a></li><li><a href="/services/seo/">SEO</a></li></ul>
+            <div class="case-links">
+              <a class="btn btn-ink" href="/work/the-cakesmith/">Read the case study <svg class="i" aria-hidden="true"><use href="#arrow" /></svg></a>
+              <a class="link-ext" href="https://the-cakesmith-surat.vercel.app/" target="_blank" rel="noopener" data-track="live_site">Visit live site <svg class="i" aria-hidden="true"><use href="#i-ext" /></svg><span class="sr-only"> (opens in a new tab)</span></a>
+            </div>
+          </div>
+        </article>
+        <article class="card case-card f-ice" data-reveal style="--d:1">
+          <a class="case-shot" href="/work/greenlands/" tabindex="-1" aria-hidden="true">
+            <span class="browser-bar"><i></i><i></i><i></i><span>greenlands-lac.vercel.app</span></span>
+            <img src="/assets/work/greenlands.webp" alt="" width="1120" height="700" loading="lazy" decoding="async">
+          </a>
+          <div class="case-body">
+            <p class="case-meta">Landscaping services · Mumbai</p>
+            <h3><a href="/work/greenlands/">GreenLands</a></h3>
+            <p class="case-sum">A multi-page website for a Mumbai landscaping firm founded in 1940 — with a page for every service and online booking.</p>
+            <ul class="tags" aria-label="Services provided"><li><a href="/services/website-development/">Website Development</a></li><li><a href="/services/seo/">SEO</a></li></ul>
+            <div class="case-links">
+              <a class="btn btn-ink" href="/work/greenlands/">Read the case study <svg class="i" aria-hidden="true"><use href="#arrow" /></svg></a>
+              <a class="link-ext" href="https://greenlands-lac.vercel.app/" target="_blank" rel="noopener" data-track="live_site">Visit live site <svg class="i" aria-hidden="true"><use href="#i-ext" /></svg><span class="sr-only"> (opens in a new tab)</span></a>
+            </div>
+          </div>
+        </article>
+<!-- /build:cases -->
+        </div>
+
+        <div class="wl-head">
+          <h3 class="sub-h" data-reveal>All 13 live sites</h3>
+          <div class="work-filters" id="workFilters" role="group" aria-label="Filter projects by type">
+<!-- build:filters -->
+          <button class="wf" type="button" data-filter="all" aria-pressed="true">All <b>13</b></button>
+          <button class="wf" type="button" data-filter="cafe" aria-pressed="false">Cafés <b>5</b></button>
+          <button class="wf" type="button" data-filter="food" aria-pressed="false">Restaurants <b>4</b></button>
+          <button class="wf" type="button" data-filter="sweet" aria-pressed="false">Bakery &amp; desserts <b>2</b></button>
+          <button class="wf" type="button" data-filter="brand" aria-pressed="false">Brands <b>2</b></button>
+<!-- /build:filters -->
+          </div>
+        </div>
+        <ol class="wl" id="workList">
+<!-- build:worklist -->
+          <li class="wl-row" data-group="cafe" data-reveal style="--d:0">
+            <a class="wl-link" href="https://engine-cafe.vercel.app/" target="_blank" rel="noopener" data-img="/assets/work/engine-cafe.webp" data-track="live_site">
+              <span class="wl-num" aria-hidden="true">01</span>
+              <span class="wl-thumb" aria-hidden="true"><img src="/assets/work/engine-cafe.webp" alt="" loading="lazy" decoding="async" width="1120" height="700"></span>
+              <span class="wl-main"><span class="wl-title">Engine Cafe</span><span class="wl-desc">A pure-veg garden cafe on VIP Road, Vesu — cold coffee, sizzlers and a lawn full of fairy lights, open till late.</span></span>
+              <span class="wl-tag">Cafe</span>
+              <span class="wl-go" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#arrow" /></svg></span>
+              <span class="sr-only"> — open the live site (new tab)</span>
+            </a><span class="wl-case wl-case-empty" aria-hidden="true"></span>
+          </li>
+          <li class="wl-row" data-group="brand" data-reveal style="--d:1">
+            <a class="wl-link" href="https://cup2eat-self.vercel.app/" target="_blank" rel="noopener" data-img="/assets/work/cup2eat.webp" data-track="live_site">
+              <span class="wl-num" aria-hidden="true">02</span>
+              <span class="wl-thumb" aria-hidden="true"><img src="/assets/work/cup2eat.webp" alt="" loading="lazy" decoding="async" width="1120" height="700"></span>
+              <span class="wl-main"><span class="wl-title">Cup2Eat</span><span class="wl-desc">Crisp, baked edible cups in chocolate, vanilla and elaichi. Drink the chai, then eat the cup.</span></span>
+              <span class="wl-tag">Product</span>
+              <span class="wl-go" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#arrow" /></svg></span>
+              <span class="sr-only"> — open the live site (new tab)</span>
+            </a><span class="wl-case wl-case-empty" aria-hidden="true"></span>
+          </li>
+          <li class="wl-row" data-group="sweet" data-reveal style="--d:2">
+            <a class="wl-link" href="https://dumb-cafe.vercel.app/" target="_blank" rel="noopener" data-img="/assets/work/dumb-cafe.webp" data-track="live_site">
+              <span class="wl-num" aria-hidden="true">03</span>
+              <span class="wl-thumb" aria-hidden="true"><img src="/assets/work/dumb-cafe.webp" alt="" loading="lazy" decoding="async" width="1120" height="700"></span>
+              <span class="wl-main"><span class="wl-title">Dumb</span><span class="wl-desc">Desserts and coffee in Surat — your local cookie dealer and home of the viral molten cookie.</span></span>
+              <span class="wl-tag">Desserts</span>
+              <span class="wl-go" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#arrow" /></svg></span>
+              <span class="sr-only"> — open the live site (new tab)</span>
+            </a><span class="wl-case wl-case-empty" aria-hidden="true"></span>
+          </li>
+          <li class="wl-row" data-group="cafe" data-reveal style="--d:0">
+            <a class="wl-link" href="https://maybac-cafe.vercel.app/" target="_blank" rel="noopener" data-img="/assets/work/maybac-cafe.webp" data-track="live_site">
+              <span class="wl-num" aria-hidden="true">04</span>
+              <span class="wl-thumb" aria-hidden="true"><img src="/assets/work/maybac-cafe.webp" alt="" loading="lazy" decoding="async" width="1120" height="700"></span>
+              <span class="wl-main"><span class="wl-title">Maybac</span><span class="wl-desc">A luxury cafe and patisserie at International Wealth Centre, Vesu. Home of the Sleeping Teddy.</span></span>
+              <span class="wl-tag">Cafe</span>
+              <span class="wl-go" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#arrow" /></svg></span>
+              <span class="sr-only"> — open the live site (new tab)</span>
+            </a><a class="wl-case" href="/work/maybac-cafe/">Case study<span class="sr-only">: Maybac</span></a>
+          </li>
+          <li class="wl-row" data-group="food" data-reveal style="--d:1">
+            <a class="wl-link" href="https://oscar-pizza.vercel.app/" target="_blank" rel="noopener" data-img="/assets/work/oscar-pizza.webp" data-track="live_site">
+              <span class="wl-num" aria-hidden="true">05</span>
+              <span class="wl-thumb" aria-hidden="true"><img src="/assets/work/oscar-pizza.webp" alt="" loading="lazy" decoding="async" width="1120" height="700"></span>
+              <span class="wl-main"><span class="wl-title">Oscar Pizza</span><span class="wl-desc">Pure-veg pizzeria and the 101-dish Rajbhog unlimited buffet at Aagam Vivianna Mall, Vesu.</span></span>
+              <span class="wl-tag">Pizzeria</span>
+              <span class="wl-go" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#arrow" /></svg></span>
+              <span class="sr-only"> — open the live site (new tab)</span>
+            </a><span class="wl-case wl-case-empty" aria-hidden="true"></span>
+          </li>
+          <li class="wl-row" data-group="sweet" data-reveal style="--d:2">
+            <a class="wl-link" href="https://the-cakesmith-surat.vercel.app/" target="_blank" rel="noopener" data-img="/assets/work/the-cakesmith.webp" data-track="live_site">
+              <span class="wl-num" aria-hidden="true">06</span>
+              <span class="wl-thumb" aria-hidden="true"><img src="/assets/work/the-cakesmith.webp" alt="" loading="lazy" decoding="async" width="1120" height="700"></span>
+              <span class="wl-main"><span class="wl-title">The Cakesmith</span><span class="wl-desc">Designer, fully eggless custom cakes, hand-built in a small studio on VIP Road, Vesu.</span></span>
+              <span class="wl-tag">Bakery</span>
+              <span class="wl-go" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#arrow" /></svg></span>
+              <span class="sr-only"> — open the live site (new tab)</span>
+            </a><a class="wl-case" href="/work/the-cakesmith/">Case study<span class="sr-only">: The Cakesmith</span></a>
+          </li>
+          <li class="wl-row" data-group="cafe" data-reveal style="--d:0">
+            <a class="wl-link" href="https://sukoon-cafe-eight.vercel.app/" target="_blank" rel="noopener" data-img="/assets/work/sukoon-cafe.webp" data-track="live_site">
+              <span class="wl-num" aria-hidden="true">07</span>
+              <span class="wl-thumb" aria-hidden="true"><img src="/assets/work/sukoon-cafe.webp" alt="" loading="lazy" decoding="async" width="1120" height="700"></span>
+              <span class="wl-main"><span class="wl-title">Sukoon</span><span class="wl-desc">An all-day vegetarian cafe, studio and turf in Vesu. A site built to make you slow down.</span></span>
+              <span class="wl-tag">Cafe</span>
+              <span class="wl-go" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#arrow" /></svg></span>
+              <span class="sr-only"> — open the live site (new tab)</span>
+            </a><span class="wl-case wl-case-empty" aria-hidden="true"></span>
+          </li>
+          <li class="wl-row" data-group="food" data-reveal style="--d:1">
+            <a class="wl-link" href="https://cafe-restaurant-umber.vercel.app/" target="_blank" rel="noopener" data-img="/assets/work/cafe-restaurant.webp" data-track="live_site">
+              <span class="wl-num" aria-hidden="true">08</span>
+              <span class="wl-thumb" aria-hidden="true"><img src="/assets/work/cafe-restaurant.webp" alt="" loading="lazy" decoding="async" width="1120" height="700"></span>
+              <span class="wl-main"><span class="wl-title">P&#x27;S Delicacies</span><span class="wl-desc">Italian-style veg pizza in Bardoli and Surat — pizzas that talk to your taste buds.</span></span>
+              <span class="wl-tag">Pizzeria</span>
+              <span class="wl-go" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#arrow" /></svg></span>
+              <span class="sr-only"> — open the live site (new tab)</span>
+            </a><span class="wl-case wl-case-empty" aria-hidden="true"></span>
+          </li>
+          <li class="wl-row" data-group="food" data-reveal style="--d:2">
+            <a class="wl-link" href="https://ninis-kitchen.vercel.app/" target="_blank" rel="noopener" data-img="/assets/work/ninis-kitchen.webp" data-track="live_site">
+              <span class="wl-num" aria-hidden="true">09</span>
+              <span class="wl-thumb" aria-hidden="true"><img src="/assets/work/ninis-kitchen.webp" alt="" loading="lazy" decoding="async" width="1120" height="700"></span>
+              <span class="wl-main"><span class="wl-title">Nini&#x27;s Kitchen</span><span class="wl-desc">Pure-vegetarian North Indian, Italian and Lebanese on the third floor of The One, Vesu.</span></span>
+              <span class="wl-tag">Restaurant</span>
+              <span class="wl-go" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#arrow" /></svg></span>
+              <span class="sr-only"> — open the live site (new tab)</span>
+            </a><span class="wl-case wl-case-empty" aria-hidden="true"></span>
+          </li>
+          <li class="wl-row" data-group="brand" data-reveal style="--d:0">
+            <a class="wl-link" href="https://greenlands-lac.vercel.app/" target="_blank" rel="noopener" data-img="/assets/work/greenlands.webp" data-track="live_site">
+              <span class="wl-num" aria-hidden="true">10</span>
+              <span class="wl-thumb" aria-hidden="true"><img src="/assets/work/greenlands.webp" alt="" loading="lazy" decoding="async" width="1120" height="700"></span>
+              <span class="wl-main"><span class="wl-title">GreenLands</span><span class="wl-desc">Landscape design, gardening and horticulture services in Mumbai, growing since 1940.</span></span>
+              <span class="wl-tag">Landscape</span>
+              <span class="wl-go" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#arrow" /></svg></span>
+              <span class="sr-only"> — open the live site (new tab)</span>
+            </a><a class="wl-case" href="/work/greenlands/">Case study<span class="sr-only">: GreenLands</span></a>
+          </li>
+          <li class="wl-row" data-group="food" data-reveal style="--d:1">
+            <a class="wl-link" href="https://ks-antarvan.vercel.app/" target="_blank" rel="noopener" data-img="/assets/work/ks-antarvan.webp" data-track="live_site">
+              <span class="wl-num" aria-hidden="true">11</span>
+              <span class="wl-thumb" aria-hidden="true"><img src="/assets/work/ks-antarvan.webp" alt="" loading="lazy" decoding="async" width="1120" height="700"></span>
+              <span class="wl-main"><span class="wl-title">K&#x27;s Antarvan</span><span class="wl-desc">A glasshouse restaurant on Vesu Canal Road — hot stone bowls, dim sum, sushi and tandoor under a glass roof.</span></span>
+              <span class="wl-tag">Restaurant</span>
+              <span class="wl-go" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#arrow" /></svg></span>
+              <span class="sr-only"> — open the live site (new tab)</span>
+            </a><a class="wl-case" href="/work/ks-antarvan/">Case study<span class="sr-only">: K&#x27;s Antarvan</span></a>
+          </li>
+          <li class="wl-row" data-group="cafe" data-reveal style="--d:2">
+            <a class="wl-link" href="https://3-story-cafe.vercel.app/" target="_blank" rel="noopener" data-img="/assets/work/3-story-cafe.webp" data-track="live_site">
+              <span class="wl-num" aria-hidden="true">12</span>
+              <span class="wl-thumb" aria-hidden="true"><img src="/assets/work/3-story-cafe.webp" alt="" loading="lazy" decoding="async" width="1120" height="700"></span>
+              <span class="wl-main"><span class="wl-title">3 Story</span><span class="wl-desc">A family-run, open-air cafe resto on Bhimrad Road with stone-oven pizza and hand-brewed coffee.</span></span>
+              <span class="wl-tag">Cafe</span>
+              <span class="wl-go" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#arrow" /></svg></span>
+              <span class="sr-only"> — open the live site (new tab)</span>
+            </a><span class="wl-case wl-case-empty" aria-hidden="true"></span>
+          </li>
+          <li class="wl-row" data-group="cafe" data-reveal style="--d:0">
+            <a class="wl-link" href="https://cafe-beats-arena.vercel.app/" target="_blank" rel="noopener" data-img="/assets/work/cafe-beats-arena.webp" data-track="live_site">
+              <span class="wl-num" aria-hidden="true">13</span>
+              <span class="wl-thumb" aria-hidden="true"><img src="/assets/work/cafe-beats-arena.webp" alt="" loading="lazy" decoding="async" width="1120" height="700"></span>
+              <span class="wl-main"><span class="wl-title">Café Beats Arena</span><span class="wl-desc">An open-air garden cafe in Piplod with rooftop seating, DJ nights, sizzlers and thick shakes.</span></span>
+              <span class="wl-tag">Cafe</span>
+              <span class="wl-go" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#arrow" /></svg></span>
+              <span class="sr-only"> — open the live site (new tab)</span>
+            </a><span class="wl-case wl-case-empty" aria-hidden="true"></span>
+          </li>
+<!-- /build:worklist -->
+        </ol>
         <p class="sr-only" aria-live="polite" id="workStatus"></p>
-        <a class="card work-cta" href="#contact" data-reveal>
+        <a class="card work-cta" href="#contact" data-reveal data-track="cta_work">
           <span><small>Next up</small><strong>Your site <em>goes here.</em></strong></span>
-          <span class="btn btn-lg">Get a call <svg class="i" aria-hidden="true"><use href="#arrow" /></svg></span>
+          <span class="btn btn-lg">Book a free consultation <svg class="i" aria-hidden="true"><use href="#arrow" /></svg></span>
         </a>
-        <noscript>
-          <p class="sec-lede">Enable JavaScript to browse the project gallery, or email synthworks1303@gmail.com for
-            samples.</p>
-        </noscript>
+      </div>
+    </section>
+
+    <!-- ============ PACKAGES ============ -->
+    <section class="packages" id="packages" aria-labelledby="packagesTitle">
+      <div class="wrap">
+        <div class="sec-head sec-head-row">
+          <div>
+            <p class="eyebrow" data-reveal>Packages</p>
+            <h2 class="h-xl" id="packagesTitle" data-reveal>Clear packages, <em>no guesswork</em></h2>
+          </div>
+          <p class="sec-lede" data-reveal>Four starting points that make it easy to choose. Every one is tailored to your
+            business and quoted before we begin.</p>
+        </div>
+        <div class="pkgs">
+<!-- build:packages -->
+        <article class="card pkg f-frost" data-reveal style="--d:0">
+          <div class="pkg-top"><span class="pkg-letter" aria-hidden="true">A</span><span class="pkg-bill">One-time project</span></div>
+          <h3><span class="sr-only">Package A: </span>Website Launch</h3>
+          <p class="pkg-best">Businesses that need a new website, or a replacement for one that is not working.</p>
+          <h4>Includes</h4>
+          <ul class="ticks"><li><svg class="i" aria-hidden="true"><use href="#i-check" /></svg>Custom website design and development</li><li><svg class="i" aria-hidden="true"><use href="#i-check" /></svg>Mobile-responsive on every device</li><li><svg class="i" aria-hidden="true"><use href="#i-check" /></svg>Contact form, click-to-call and WhatsApp</li><li><svg class="i" aria-hidden="true"><use href="#i-check" /></svg>Basic on-page SEO setup</li><li><svg class="i" aria-hidden="true"><use href="#i-check" /></svg>Launch, domain connection and handover</li></ul>
+          <h4>Not included</h4>
+          <ul class="crosses"><li><svg class="i" aria-hidden="true"><use href="#i-x" /></svg>Paid advertising</li><li><svg class="i" aria-hidden="true"><use href="#i-x" /></svg>Ongoing SEO</li><li><svg class="i" aria-hidden="true"><use href="#i-x" /></svg>Domain and hosting fees (billed at cost)</li></ul>
+          <p class="pkg-price"><b>Custom quote</b> Fixed and written before we start</p>
+          <a class="btn btn-ink" href="#contact" data-pick="package-website-launch" data-track="cta_package">Get a quote for Website Launch <svg class="i" aria-hidden="true"><use href="#arrow" /></svg></a>
+        </article>
+        <article class="card pkg f-ice" data-reveal style="--d:1">
+          <div class="pkg-top"><span class="pkg-letter" aria-hidden="true">B</span><span class="pkg-bill">Project + monthly</span></div>
+          <h3><span class="sr-only">Package B: </span>Search Visibility</h3>
+          <p class="pkg-best">Businesses with a website that customers are not finding on Google.</p>
+          <h4>Includes</h4>
+          <ul class="ticks"><li><svg class="i" aria-hidden="true"><use href="#i-check" /></svg>SEO audit</li><li><svg class="i" aria-hidden="true"><use href="#i-check" /></svg>On-page optimisation</li><li><svg class="i" aria-hidden="true"><use href="#i-check" /></svg>Technical SEO recommendations and fixes</li><li><svg class="i" aria-hidden="true"><use href="#i-check" /></svg>Google Search Console setup</li><li><svg class="i" aria-hidden="true"><use href="#i-check" /></svg>Agreed ongoing reporting and optimisation</li></ul>
+          <h4>Not included</h4>
+          <ul class="crosses"><li><svg class="i" aria-hidden="true"><use href="#i-x" /></svg>Website redesign</li><li><svg class="i" aria-hidden="true"><use href="#i-x" /></svg>Paid search or social ads</li><li><svg class="i" aria-hidden="true"><use href="#i-x" /></svg>Content beyond the agreed pages</li></ul>
+          <p class="pkg-price"><b>Custom quote</b> Fixed and written before we start</p>
+          <a class="btn btn-ink" href="#contact" data-pick="package-search-visibility" data-track="cta_package">Get a quote for Search Visibility <svg class="i" aria-hidden="true"><use href="#arrow" /></svg></a>
+        </article>
+        <article class="card pkg f-sky" data-reveal style="--d:2">
+          <div class="pkg-top"><span class="pkg-letter" aria-hidden="true">C</span><span class="pkg-bill">Monthly</span></div>
+          <h3><span class="sr-only">Package C: </span>Creative Support</h3>
+          <p class="pkg-best">Businesses that post on social media every week and want it to look consistent.</p>
+          <h4>Includes</h4>
+          <ul class="ticks"><li><svg class="i" aria-hidden="true"><use href="#i-check" /></svg>Monthly social media banners and creatives</li><li><svg class="i" aria-hidden="true"><use href="#i-check" /></svg>An agreed number of design deliverables</li><li><svg class="i" aria-hidden="true"><use href="#i-check" /></svg>Defined revision limits</li><li><svg class="i" aria-hidden="true"><use href="#i-check" /></svg>A monthly content calendar</li></ul>
+          <h4>Not included</h4>
+          <ul class="crosses"><li><svg class="i" aria-hidden="true"><use href="#i-x" /></svg>Video production (quoted separately)</li><li><svg class="i" aria-hidden="true"><use href="#i-x" /></svg>Printing costs</li><li><svg class="i" aria-hidden="true"><use href="#i-x" /></svg>Ad spend</li></ul>
+          <p class="pkg-price"><b>Custom quote</b> Fixed and written before we start</p>
+          <a class="btn btn-ink" href="#contact" data-pick="package-creative-support" data-track="cta_package">Get a quote for Creative Support <svg class="i" aria-hidden="true"><use href="#arrow" /></svg></a>
+        </article>
+        <article class="card pkg f-deep" data-reveal style="--d:3">
+          <div class="pkg-top"><span class="pkg-letter" aria-hidden="true">D</span><span class="pkg-bill">Monthly</span></div>
+          <h3><span class="sr-only">Package D: </span>Digital Growth</h3>
+          <p class="pkg-best">Businesses ready to grow online month after month, with one team looking after it all.</p>
+          <h4>Includes</h4>
+          <ul class="ticks"><li><svg class="i" aria-hidden="true"><use href="#i-check" /></svg>Ongoing website improvements</li><li><svg class="i" aria-hidden="true"><use href="#i-check" /></svg>Agreed SEO or Meta advertising services</li><li><svg class="i" aria-hidden="true"><use href="#i-check" /></svg>Monthly performance review</li><li><svg class="i" aria-hidden="true"><use href="#i-check" /></svg>Priority support</li></ul>
+          <h4>Not included</h4>
+          <ul class="crosses"><li><svg class="i" aria-hidden="true"><use href="#i-x" /></svg>Advertising spend (paid directly to Meta or Google)</li><li><svg class="i" aria-hidden="true"><use href="#i-x" /></svg>A brand-new website (see Website Launch)</li></ul>
+          <p class="pkg-price"><b>Custom quote</b> Fixed and written before we start</p>
+          <a class="btn btn-light" href="#contact" data-pick="package-digital-growth" data-track="cta_package">Get a quote for Digital Growth <svg class="i" aria-hidden="true"><use href="#arrow" /></svg></a>
+        </article>
+<!-- /build:packages -->
+        </div>
+        <p class="pkg-note" data-reveal>Every package is quoted after a free consultation, based on the actual workload
+          and complexity. Your quote lists exactly what is included and excluded. Advertising spend is always separate
+          from our management fee unless we agree otherwise in writing.</p>
       </div>
     </section>
 
@@ -336,7 +645,7 @@
           <p class="eyebrow" data-reveal>Process</p>
           <h2 class="h-xl" id="processTitle" data-reveal>From first call <em>to live</em></h2>
           <p class="sec-lede" data-reveal>Four moves. No mystery, no jargon, no disappearing act.</p>
-          <a class="btn btn-ink" href="#contact" data-reveal>Start with step one
+          <a class="btn btn-ink" href="#contact" data-reveal data-track="cta_process">Book a free consultation
             <svg class="i" aria-hidden="true"><use href="#arrow" /></svg></a>
         </div>
 
@@ -344,27 +653,52 @@
           <li class="steps-rail" aria-hidden="true"><span id="stepsFill"></span></li>
           <li class="step" data-reveal="right">
             <span class="step-num" aria-hidden="true">1</span>
-            <h3>Get a call</h3>
+            <h3>Free consultation</h3>
             <p>Tell us what you're building. It's a free, no-obligation conversation about your goals — we listen first.</p>
           </li>
           <li class="step" data-reveal="right">
             <span class="step-num" aria-hidden="true">2</span>
-            <h3>We map it out</h3>
-            <p>We work out what your business actually needs, then plan exactly that — scope, look and timeline, in plain
-              language.</p>
+            <h3>Plan and quote</h3>
+            <p>We work out what your business actually needs, then put scope, timeline, milestones and price in writing
+              — in plain language.</p>
           </li>
           <li class="step" data-reveal="right">
             <span class="step-num" aria-hidden="true">3</span>
-            <h3>We build it</h3>
-            <p>Designed and developed from scratch, no templates. You talk directly to the people doing the work, the whole
-              way through.</p>
+            <h3>Design and build</h3>
+            <p>Designed and developed from scratch, no templates. You review each milestone and talk directly to the
+              people doing the work.</p>
           </li>
           <li class="step" data-reveal="right">
             <span class="step-num" aria-hidden="true">4</span>
             <h3>Launch, then stay</h3>
-            <p>We don't disappear after delivery. Post-launch support, maintenance and updates are part of how we work.</p>
+            <p>We test every page, link and form, launch, and stay on for support — with maintenance plans if you want
+              them.</p>
           </li>
         </ol>
+      </div>
+
+      <div class="wrap exp-wrap">
+        <h3 class="sub-h" data-reveal>What to expect</h3>
+        <dl class="exps">
+<!-- build:expectations -->
+          <div class="card exp f-frost" data-reveal style="--d:0">
+            <dt><span class="num">01</span>Milestones</dt>
+            <dd>Every project is split into milestones — plan, design, build, launch. You review and sign off each one before we move on.</dd>
+          </div>
+          <div class="card exp f-ice" data-reveal style="--d:1">
+            <dt><span class="num">02</span>Revisions</dt>
+            <dd>The number of revision rounds at each milestone is written into your quote. Anything beyond that is quoted before we do it.</dd>
+          </div>
+          <div class="card exp f-slate" data-reveal style="--d:2">
+            <dt><span class="num">03</span>Delivery</dt>
+            <dd>You get a written timeline with dates before work begins, and an update at every milestone. If anything changes, you hear it from us first.</dd>
+          </div>
+          <div class="card exp f-deep" data-reveal style="--d:3">
+            <dt><span class="num">04</span>After launch</dt>
+            <dd>Every website includes a support period after launch for fixes. After that, you can move to a monthly maintenance plan — or not.</dd>
+          </div>
+<!-- /build:expectations -->
+        </dl>
       </div>
     </section>
 
@@ -406,6 +740,78 @@
             </dd>
           </div>
         </dl>
+
+        <div class="about-people">
+          <div>
+            <h3 class="sub-h" data-reveal>Who you'll work with</h3>
+            <div class="team">
+<!-- build:team -->
+          <article class="card person f-frost" data-reveal>
+            <span class="person-avatar" aria-hidden="true">R</span>
+            <div><h3>Rudra</h3><p class="person-role">Websites &amp; development</p><p>Plans, designs and builds Synthworks websites — from the first call to launch day and the support after.</p></div>
+          </article>
+<!-- /build:team -->
+            </div>
+          </div>
+          <div>
+            <h3 class="sub-h" data-reveal>Businesses we've built for</h3>
+            <ul class="clients" data-reveal>
+<!-- build:clients -->
+          <li>Engine Cafe</li><li>Cup2Eat</li><li>Dumb</li><li>Maybac</li><li>Oscar Pizza</li><li>The Cakesmith</li><li>Sukoon</li><li>P&#x27;S Delicacies</li><li>Nini&#x27;s Kitchen</li><li>GreenLands</li><li>K&#x27;s Antarvan</li><li>3 Story</li><li>Café Beats Arena</li>
+<!-- /build:clients -->
+            </ul>
+          </div>
+        </div>
+<!-- build:testimonials -->
+
+<!-- /build:testimonials -->
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="faq-sec" id="faq" aria-labelledby="faqTitle">
+      <div class="wrap faq-grid">
+        <div class="faq-head">
+          <p class="eyebrow" data-reveal>FAQ</p>
+          <h2 class="h-xl" id="faqTitle" data-reveal>Questions, <em>answered</em></h2>
+          <p class="sec-lede" data-reveal>Something else on your mind? Ask it in the enquiry form or on WhatsApp.</p>
+        </div>
+        <div class="faq" data-reveal>
+<!-- build:faq -->
+          <details class="faq-item">
+            <summary><span>How much does a website cost?</span><svg class="i" aria-hidden="true"><use href="#i-plus" /></svg></summary>
+            <div class="faq-a"><p>It depends on the number of pages, the features you need (bookings, menus, ordering) and how much content we create. After a free consultation you get a fixed, written quote — and if you share your budget in the enquiry form, we will suggest what fits it.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary><span>How long does it take?</span><svg class="i" aria-hidden="true"><use href="#i-plus" /></svg></summary>
+            <div class="faq-a"><p>Most small-business websites take 2–5 weeks from an approved plan to launch. Branding, SEO and automation projects have their own timelines, shown on each service page and confirmed in your quote.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary><span>Do you use templates?</span><svg class="i" aria-hidden="true"><use href="#i-plus" /></svg></summary>
+            <div class="faq-a"><p>No. Every website and design is made from scratch for your business. That is why our sites do not look like everyone else’s.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary><span>Will my website work on phones?</span><svg class="i" aria-hidden="true"><use href="#i-plus" /></svg></summary>
+            <div class="faq-a"><p>Yes. We design mobile-first and test every site on phones, tablets and desktops before launch.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary><span>Do you help with Google and SEO?</span><svg class="i" aria-hidden="true"><use href="#i-plus" /></svg></summary>
+            <div class="faq-a"><p>Every website we build includes on-page SEO basics: page titles, descriptions, headings, image alt text and a sitemap. Ongoing SEO — audits, optimisation and reporting — is a separate service.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary><span>What happens after launch?</span><svg class="i" aria-hidden="true"><use href="#i-plus" /></svg></summary>
+            <div class="faq-a"><p>Every website includes a support period for fixes after launch. After that you can choose a monthly maintenance plan for updates, security and content changes.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary><span>Do you only work with businesses in Surat?</span><svg class="i" aria-hidden="true"><use href="#i-plus" /></svg></summary>
+            <div class="faq-a"><p>Most of our clients are in Surat and Mumbai, but we work remotely with businesses across India — calls, WhatsApp and video meetings work just as well.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary><span>What do you need from me to get started?</span><svg class="i" aria-hidden="true"><use href="#i-plus" /></svg></summary>
+            <div class="faq-a"><p>Just a short conversation about your business and goals. If you have a logo, photos or websites you like, bring them — but you do not need anything ready to book the consultation.</p></div>
+          </details>
+<!-- /build:faq -->
+        </div>
       </div>
     </section>
 
@@ -415,70 +821,139 @@
         <div class="contact-head">
           <p class="pill pill-dark" data-reveal><span class="dot" aria-hidden="true"></span><span>It's <time class="ist">—</time>
             in India right now. We pick up.</span></p>
-          <h2 class="h-xxl" id="contactTitle" data-reveal>Get a <em>call.</em></h2>
-          <p class="contact-lede" data-reveal>Start with us. Tell us what you're building and we'll talk it through. No
-            forms, no waiting rooms — call either number, any time.</p>
+          <h2 class="h-xxl" id="contactTitle" data-reveal>Tell us about <em>your project.</em></h2>
+          <p class="contact-lede" data-reveal>Book a free, no-obligation consultation. Share a few details and we'll get
+            back to you the way you prefer — call, WhatsApp or email.</p>
         </div>
 
-        <div class="tels">
-          <a class="card tel f-ice" href="tel:+919426733661" data-reveal>
-            <span class="tel-ico"><svg class="i" aria-hidden="true"><use href="#i-phone" /></svg></span>
-            <span class="tel-num">+91 94267 33661</span>
-            <span class="tel-note">Tap to call. We pick up any time.</span>
-            <svg class="tel-arrow" aria-hidden="true"><use href="#arrow" /></svg>
-          </a>
-          <a class="card tel f-sky" href="tel:+919898062917" data-reveal style="--d:1">
-            <span class="tel-ico"><svg class="i" aria-hidden="true"><use href="#i-phone" /></svg></span>
-            <span class="tel-num">+91 98980 62917</span>
-            <span class="tel-note">Line busy? Try this one.</span>
-            <svg class="tel-arrow" aria-hidden="true"><use href="#arrow" /></svg>
-          </a>
-        </div>
-
-        <div class="mail" data-reveal>
-          <a class="mail-addr" href="mailto:synthworks1303@gmail.com">synthworks1303<wbr>@gmail.com</a>
-          <div class="mail-actions">
-            <button class="chip" id="copyEmail" type="button" data-copy="synthworks1303@gmail.com">
-              <span class="chip-label">Copy address</span></button>
-            <a class="chip" href="mailto:synthworks1303@gmail.com">Write to us</a>
-            <a class="chip" id="callBack" href="mailto:synthworks1303@gmail.com">Ask us to call you</a>
-            <a class="chip" href="https://github.com/rajputrudra494-svg" target="_blank" rel="noopener">GitHub</a>
+        <div class="contact-grid">
+          <div class="contact-form">
+<!-- build:form -->
+          <form class="card enquiry f-frost" id="enquiry" action="mailto:synthworks1303@gmail.com" method="post" enctype="text/plain" novalidate
+            data-endpoint="" data-key="" data-email="synthworks1303@gmail.com" data-wa="919426733661">
+            <div class="enq-head">
+              <h3>Your project details</h3>
+              <p>Takes about a minute. Fields marked <span aria-hidden="true">*</span><span class="sr-only">with an asterisk</span> are required.</p>
+            </div>
+            <div class="enq-grid">
+              <div class="field">
+                <label for="f-name">Your name <span class="req" aria-hidden="true">*</span></label>
+                <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
+                <p class="field-err" id="f-name-err"></p>
+              </div>
+              <div class="field">
+                <label for="f-company">Company name</label>
+                <input id="f-company" name="company" type="text" autocomplete="organization">
+              </div>
+              <div class="field">
+                <label for="f-contact">Email or phone <span class="req" aria-hidden="true">*</span></label>
+                <input id="f-contact" name="contact" type="text" required aria-describedby="f-contact-err">
+                <p class="field-err" id="f-contact-err"></p>
+              </div>
+              <div class="field">
+                <label for="f-service">Required service <span class="req" aria-hidden="true">*</span></label>
+                <select id="f-service" name="service" required aria-describedby="f-service-err"><option value="">Choose a service</option><optgroup label="Services"><option value="website-development">Website Development</option><option value="seo">Search Engine Optimisation (SEO)</option><option value="meta-ads">Meta Ads Management</option><option value="graphic-design">Graphic Design &amp; Social Media Creatives</option><option value="branding">Branding</option><option value="video-production">Video Production</option><option value="ai-automation">AI Automation</option><option value="website-maintenance">Website Maintenance</option></optgroup><optgroup label="Packages"><option value="package-website-launch">Package A — Website Launch</option><option value="package-search-visibility">Package B — Search Visibility</option><option value="package-creative-support">Package C — Creative Support</option><option value="package-digital-growth">Package D — Digital Growth</option></optgroup><option value="not-sure">Not sure yet — help me choose</option></select>
+                <p class="field-err" id="f-service-err"></p>
+              </div>
+              <div class="field">
+                <label for="f-budget">Estimated budget</label>
+                <select id="f-budget" name="budget"><option value="">Choose a range (optional)</option><option value="under-25k">Under ₹25,000</option><option value="25k-50k">₹25,000 – ₹50,000</option><option value="50k-1l">₹50,000 – ₹1,00,000</option><option value="1l-plus">Above ₹1,00,000</option><option value="monthly">Monthly retainer</option><option value="not-sure">Not sure yet</option></select>
+              </div>
+              <fieldset class="field">
+                <legend>Best way to reach you</legend>
+                <div class="radios">
+                  <label><input type="radio" name="reach" value="Phone call" checked><span>Call</span></label>
+                  <label><input type="radio" name="reach" value="WhatsApp"><span>WhatsApp</span></label>
+                  <label><input type="radio" name="reach" value="Email"><span>Email</span></label>
+                </div>
+              </fieldset>
+              <div class="field field-full">
+                <label for="f-req">Project requirements <span class="req" aria-hidden="true">*</span></label>
+                <textarea id="f-req" name="requirements" rows="5" required aria-describedby="f-req-hint f-req-err"
+                  placeholder="What do you need, and by when? Links to websites you like help too."></textarea>
+                <p class="field-hint" id="f-req-hint">A few sentences is plenty.</p>
+                <p class="field-err" id="f-req-err"></p>
+              </div>
+              <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="botcheck" tabindex="-1" autocomplete="off"></label></div>
+            </div>
+            <div class="enq-foot">
+              <button class="btn btn-ink btn-lg" type="submit">Send my enquiry <svg class="i" aria-hidden="true"><use href="#arrow" /></svg></button>
+              <p class="enq-privacy">We only use your details to reply to this enquiry. No newsletters, no sharing.</p>
+            </div>
+            <p class="enq-error" role="alert" hidden></p>
+          </form>
+          <div class="card enquiry-done f-frost" id="enquiryDone" hidden tabindex="-1" role="status"></div>
+<!-- /build:form -->
           </div>
-          <p class="sr-only" role="status" id="copyStatus"></p>
+          <div class="contact-side">
+            <h3 class="sub-h">Prefer to talk now?</h3>
+<!-- build:contact-side -->
+            <a class="card tel f-ice" href="tel:+919426733661" data-track="call_contact">
+              <span class="tel-ico"><svg class="i" aria-hidden="true"><use href="#i-phone" /></svg></span>
+              <span class="tel-num">+91 94267 33661</span>
+              <span class="tel-note">Tap to call. We pick up.</span>
+              <svg class="tel-arrow" aria-hidden="true"><use href="#arrow" /></svg>
+            </a>
+            <a class="card tel f-sky" href="tel:+919898062917" data-track="call_contact">
+              <span class="tel-ico"><svg class="i" aria-hidden="true"><use href="#i-phone" /></svg></span>
+              <span class="tel-num">+91 98980 62917</span>
+              <span class="tel-note">Line busy? Try this one.</span>
+              <svg class="tel-arrow" aria-hidden="true"><use href="#arrow" /></svg>
+            </a>
+            <a class="card tel f-steel" href="https://wa.me/919426733661?text=Hi%20Synthworks%2C%20I%20would%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener" data-track="whatsapp_contact">
+              <span class="tel-ico"><svg class="i" aria-hidden="true"><use href="#i-wa" /></svg></span>
+              <span class="tel-num">WhatsApp</span>
+              <span class="tel-note">Message us — quick questions welcome.<span class="sr-only"> (opens WhatsApp)</span></span>
+              <svg class="tel-arrow" aria-hidden="true"><use href="#arrow" /></svg>
+            </a>
+            <div class="mail">
+              <a class="mail-addr" href="mailto:synthworks1303@gmail.com" data-track="email_contact">synthworks1303<wbr>@gmail.com</a>
+              <button class="chip" id="copyEmail" type="button" data-copy="synthworks1303@gmail.com"><span class="chip-label">Copy address</span></button>
+              <p class="sr-only" role="status" id="copyStatus"></p>
+            </div>
+<!-- /build:contact-side -->
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- ============ FOOTER ============ -->
+<!-- build:footer -->
   <footer class="footer">
     <div class="wrap">
       <div class="footer-cols">
         <div class="footer-brand">
           <svg class="mark" aria-hidden="true"><use href="#mark" /></svg>
-          <p>A small digital studio building websites, design, video and AI automation — from scratch.</p>
+          <p>Synthworks helps businesses grow online with custom websites, SEO, brand creatives and tailored digital solutions — built from scratch.</p>
+          <a class="btn btn-light" href="/contact/" data-track="cta_footer">Book a free consultation <svg class="i" aria-hidden="true"><use href="#arrow" /></svg></a>
         </div>
         <div>
-          <h3>Services</h3>
-          <a href="#services">Web Development</a>
-          <a href="#services">Graphic Design</a>
-          <a href="#services">Video Production</a>
-          <a href="#services">AI Automation</a>
-          <a href="#services">Website Maintenance</a>
-          <a href="#services">Branding</a>
+          <h2>Services</h2>
+          <a href="/services/website-development/">Website Development</a>
+          <a href="/services/seo/">SEO</a>
+          <a href="/services/meta-ads/">Meta Ads Management</a>
+          <a href="/services/graphic-design/">Graphic Design</a>
+          <a href="/services/branding/">Branding</a>
+          <a href="/services/video-production/">Video Production</a>
+          <a href="/services/ai-automation/">AI Automation</a>
+          <a href="/services/website-maintenance/">Website Maintenance</a>
+          <a href="/services/#packages">Packages</a>
         </div>
         <div>
-          <h3>Studio</h3>
-          <a href="#about">About us</a>
-          <a href="#work">Our work</a>
-          <a href="#process">Process</a>
-          <a href="#contact">Get a call</a>
+          <h2>Work</h2>
+          <a href="/work/maybac-cafe/">Maybac</a>
+          <a href="/work/ks-antarvan/">K&#x27;s Antarvan</a>
+          <a href="/work/the-cakesmith/">The Cakesmith</a>
+          <a href="/work/greenlands/">GreenLands</a>
+          <a href="/work/">All 13 live sites</a>
         </div>
         <div>
-          <h3>Reach us</h3>
+          <h2>Reach us</h2>
           <a href="tel:+919426733661">+91 94267 33661</a>
           <a href="tel:+919898062917">+91 98980 62917</a>
+          <a href="https://wa.me/919426733661?text=Hi%20Synthworks%2C%20I%20would%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener" data-track="whatsapp_footer">WhatsApp</a>
           <a href="mailto:synthworks1303@gmail.com">synthworks1303@gmail.com</a>
+          <a href="/contact/">Enquiry form</a>
           <a href="https://github.com/rajputrudra494-svg" target="_blank" rel="noopener">GitHub</a>
         </div>
       </div>
@@ -490,8 +965,9 @@
       </div>
     </div>
   </footer>
+<!-- /build:footer -->
 
-  <script src="js/main.js?v=60" defer></script>
+  <script src="/js/main.js?v=82" defer></script>
 </body>
 
 </html>
