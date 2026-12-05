@@ -68,7 +68,7 @@ SPRITE = '''<svg width="0" height="0" style="position:absolute" aria-hidden="tru
     <!-- Synthworks mark: two half-discs (r 95) on one axis tilted 4.75°, offset by 87 -->
     <symbol id="mark" viewBox="205 142 203 283" fill="currentColor"><path d="M295 145A95 95 0 0 0 310.72 334.35Z" /><path d="M302.28 232.65A95 95 0 0 1 318 422Z" /></symbol>
     <!-- full lockup: the mark is the S of SYNTHWORKS -->
-    <symbol id="logo" viewBox="205 140 965 287" fill="currentColor"><path d="M295 145A95 95 0 0 0 310.72 334.35Z" /><path d="M302.28 232.65A95 95 0 0 1 318 422Z" /><text x="412" y="342" font-family="Inter, 'SF Pro Display', -apple-system, 'Segoe UI', sans-serif" font-weight="600" font-size="110" textLength="753" lengthAdjust="spacingAndGlyphs">YNTHWORKS</text></symbol>
+    <symbol id="logo" viewBox="205 140 965 287" fill="currentColor"><path d="M295 145A95 95 0 0 0 310.72 334.35Z" /><path d="M302.28 232.65A95 95 0 0 1 318 422Z" /><text x="412" y="342" font-size="110" textLength="753" lengthAdjust="spacingAndGlyphs">YNTHWORKS</text></symbol>
     <symbol id="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></symbol>
     <symbol id="i-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9" /></symbol>
     <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" /></symbol>
@@ -93,7 +93,10 @@ SPRITE = '''<svg width="0" height="0" style="position:absolute" aria-hidden="tru
     </filter>
   </svg>'''
 
-FONTS = 'https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&display=swap'
+FONTS = 'https://fonts.googleapis.com/css2?family=Hedvig+Letters+Serif:opsz@12..24&family=Geist:wght@400;500&display=swap'
+# the wordmark's face, subset to the nine letters it sets
+FONT_MARK = 'https://fonts.googleapis.com/css2?family=Inter:wght@600&text=YNTHWORKS&display=block'
+FONT_LINKS = f'''  <link href="{FONTS}" rel="stylesheet">\n  <link href="{FONT_MARK}" rel="stylesheet">'''
 
 HEAD_SCRIPT = '''<script>
     // js + motion flags before first paint, so nothing flashes before it animates in
@@ -124,7 +127,7 @@ def head(title, description, path, jsonld=(), og_img='maybac-cafe', noindex=Fals
   <title>{e(title)}</title>
   <meta name="description" content="{e(description)}">
   <link rel="canonical" href="{url(path)}">{robots}{gsc}
-  <meta name="theme-color" content="#1D1D1F">
+  <meta name="theme-color" content="#F4F6FB">
   <meta property="og:site_name" content="Synthworks">
   <meta property="og:title" content="{e(title)}">
   <meta property="og:description" content="{e(description)}">
@@ -136,7 +139,7 @@ def head(title, description, path, jsonld=(), og_img='maybac-cafe', noindex=Fals
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="{FONTS}" rel="stylesheet">
+{FONT_LINKS}
   <link rel="stylesheet" href="/styles.css?v={V}">
 
   {HEAD_SCRIPT}{analytics()}{ld}
@@ -170,7 +173,7 @@ def header(home=False):
           <a class="nav-contact" href="{cta}">Contact</a>
         </div>
       </nav>
-      <a class="btn btn-primary btn-sm header-cta" href="{cta}" data-track="cta_header">{PRIMARY_CTA}</a>
+      <a class="btn btn-sm header-cta" href="{cta}" data-track="cta_header">{PRIMARY_CTA}</a>
       <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu">
         <span></span><span></span>
       </button>
@@ -182,7 +185,7 @@ def footer():
     svc_links = '\n'.join(f'          <li><a href="/services/{s["slug"]}/">{e(short(s))}</a></li>' for s in C.SERVICES)
     case_links = '\n'.join(f'          <li><a href="/work/{c["slug"]}/">{e(c["title"])}</a></li>' for c in C.CASES)
     phones = '\n'.join(f'          <li><a href="tel:{n}">{lab}</a></li>' for n, lab in CONTACT['phones'])
-    return f'''  <footer class="footer t-paper" data-theme="light">
+    return f'''  <footer class="footer proof" data-theme="light">
     <div class="wrap">
       <div class="footer-cols">
         <div class="footer-brand">
@@ -296,53 +299,41 @@ def sec_head(hid, title, lede='', extra=''):
 CHEV = '<svg class="i" aria-hidden="true"><use href="#chev" /></svg>'
 
 
-TILE_ART = ''.join(
-    f'<img src="/assets/work/{n}.webp" alt="" width="1120" height="700" loading="lazy" decoding="async">'
-    for n in ('sukoon-cafe', 'greenlands', 'engine-cafe'))
-TILE_ART = f'\n              <span class="tile-art" aria-hidden="true">{TILE_ART}</span>'
-
-
 def services_list():
-    """Services as a bento grid of frosted tiles (the first two are the large ones)."""
-    return '\n'.join(f'''          <li class="tile tile-{i + 1}">
-            <a class="tile-in glass" href="/services/{s['slug']}/">
-              <span class="tile-icon" aria-hidden="true"><svg class="i"><use href="#{s['icon']}" /></svg></span>{TILE_ART if i == 0 else ''}
-              <h3>{e(short(s))}</h3>
-              <p>{e(s['short'])}</p>
-              <span class="tile-foot"><span class="tile-meta">{e(s['glance_time'])}</span><span class="tile-more">Learn more {CHEV}</span></span>
+    """Services as an index of rows: the name in the display face, its line, how long it takes."""
+    return '\n'.join(f'''          <li>
+            <a class="svc-row" href="/services/{s['slug']}/">
+              <span class="svc-name">{e(short(s))}</span>
+              <span class="svc-line">{e(s['short'])}</span>
+              <span class="svc-time">{e(s['glance_time'])}</span>
             </a>
-          </li>''' for i, s in enumerate(C.SERVICES))
+          </li>''' for s in C.SERVICES)
 
 
 def gallery():
-    """Case studies as a horizontal gallery: full-bleed screenshot, liquid-glass caption."""
-    return '\n'.join(f'''          <li class="gcard" data-gcard>
-            <a class="gcard-shot" href="/work/{c['slug']}/" tabindex="-1" aria-hidden="true">
-              <img src="/assets/work/{c['img']}.webp" alt="" width="1120" height="700" loading="{'eager' if i == 0 else 'lazy'}" decoding="async">
-            </a>
-            <div class="gcard-cap glass glass-liquid">
-              <div class="gcard-text">
-                <p class="gcard-meta">{e(c['sector'])} · {e(c['location'])}</p>
-                <h3><a href="/work/{c['slug']}/">{e(c['title'])}</a></h3>
-                <p class="gcard-sum">{e(c['summary'])}</p>
-              </div>
-              <a class="btn btn-glass btn-sm" href="/work/{c['slug']}/">Case study<span class="sr-only">: {e(c['title'])}</span> {CHEV}</a>
-            </div>
-          </li>''' for i, c in enumerate(C.CASES))
+    """The case studies as an index; each row opens its picture in the figure beside it."""
+    return '\n'.join(f'''            <li class="wi" data-img="/assets/work/{c['img']}.webp" data-cap="{e(c['title'])}" data-live="{e(c['live'])}" data-host="{e(host(c['live']))}" data-alt="Home page of the {e(c['title'])} website">
+              <a class="wi-link" href="/work/{c['slug']}/">
+                <span class="wi-thumb crop" aria-hidden="true"><img src="/assets/work/{c['img']}.webp" alt="" width="1120" height="700" loading="lazy" decoding="async"></span>
+                <span class="wi-name">{e(c['title'])}</span>
+                <span class="wi-meta">{e(c['sector'])}, {e(c['location'])}</span>
+              </a>
+              <p class="wi-sum">{e(c['summary'])}</p>
+            </li>''' for c in C.CASES)
 
 
 def case_card(c, heading='h3'):
     svcs = ', '.join(e(short(SVC[t])) for t in c['services'])
     return f'''          <article class="case">
-            <a class="case-shot" href="/work/{c['slug']}/" tabindex="-1" aria-hidden="true">
+            <a class="case-shot crop" href="/work/{c['slug']}/" tabindex="-1" aria-hidden="true">
               <img src="/assets/work/{c['img']}.webp" alt="" width="1120" height="700" loading="lazy" decoding="async">
             </a>
-            <p class="case-meta">{e(c['sector'])}, {e(c['location'])}</p>
             <{heading}><a href="/work/{c['slug']}/">{e(c['title'])}</a></{heading}>
+            <p class="case-meta">{e(c['sector'])}, {e(c['location'])}</p>
             <p class="case-sum">{e(c['summary'])}</p>
             <p class="case-svcs">{svcs}</p>
             <p class="case-links">
-              <a class="link" href="/work/{c['slug']}/">Read the case study {ARROW}</a>
+              <a class="link" href="/work/{c['slug']}/">Read the case study<span class="sr-only">: {e(c['title'])}</span></a>
               <a class="link link-muted" href="{e(c['live'])}" target="_blank" rel="noopener" data-track="live_site">{e(host(c['live']))} {EXT}{NEWTAB}</a>
             </p>
           </article>'''
@@ -398,8 +389,8 @@ def packages(home=True):
         exc = ''.join(f'<li>{CROSS}{e(x)}</li>' for x in p['excludes'])
         href = '#contact' if home else f'/contact/?service={p["pick"]}'
         out.append(f'''          <article class="pkg">
-            <p class="pkg-meta">Package {p['letter']} · {e(p['billing'])}</p>
             <h3>{e(p['name'])}</h3>
+            <p class="pkg-meta">Package {p['letter']}, {e(p['billing'].lower())}</p>
             <p class="pkg-best">{e(p['best_for'])}</p>
             <h4>Includes</h4>
             <ul class="ticks">{inc}</ul>
@@ -563,8 +554,7 @@ def contact_side():
 
 def cta_band(service=''):
     q = f'?service={service}' if service else ''
-    return f'''    <section class="sec sec-ink cta-band" data-theme="dark" aria-labelledby="ctaTitle">
-      <div class="bloom-field" aria-hidden="true"><span class="bloom b1"></span><span class="bloom b2"></span></div>
+    return f'''    <section class="sec band-ink cta-band" data-theme="dark" aria-labelledby="ctaTitle">
       <div class="wrap cta-grid">
         <div>
           <h2 id="ctaTitle">Tell us about your project</h2>
@@ -580,8 +570,7 @@ def cta_band(service=''):
 
 def page_hero(crumb_items, h1, lede, actions='', aside='', cls=''):
     act = f'\n            <div class="actions">{actions}</div>' if actions else ''
-    return f'''    <section class="page-hero {cls}" data-theme="light">
-      <div class="bloom-field soft" aria-hidden="true"><span class="bloom b1"></span><span class="bloom b2"></span></div>
+    return f'''    <section class="page-hero proof {cls}" data-theme="light">
       <div class="wrap">
         {crumbs(crumb_items)}
         <div class="page-hero-grid">
@@ -597,7 +586,7 @@ def page_hero(crumb_items, h1, lede, actions='', aside='', cls=''):
 def glance(label, rows):
     items = ''.join(f'<div><dt>{e(k)}</dt><dd>{v}</dd></div>' for k, v in rows)
     return f'''
-          <aside class="glance" aria-label="{e(label)}">
+          <aside class="glance sheet crop" aria-label="{e(label)}">
             <dl>{items}</dl>
           </aside>'''
 
@@ -618,7 +607,7 @@ def service_page(s):
             <p>{e(d)}</p>
           </li>''' for t, d in s['deliverables'])
     steps = '\n'.join(f'''          <li><span class="tl-when">{e(w)}</span><span class="tl-what">{e(t)}</span></li>''' for t, w in s['timeline'])
-    related = '\n'.join(f'''          <li><a href="/services/{r}/"><b>{e(short(SVC[r]))}</b><span>{e(SVC[r]['short'])}</span>{ARROW}</a></li>'''
+    related = '\n'.join(f'''          <li><a href="/services/{r}/"><b>{e(short(SVC[r]))}</b><span>{e(SVC[r]['short'])}</span></a></li>'''
                         for r in s['related'])
     pkgs = [p for p in C.PACKAGES if p['service'] == s['slug']]
     pkg_link = (f'<a class="btn btn-quiet" href="/services/#packages">See the {e(pkgs[0]["name"])} package</a>' if pkgs
@@ -653,7 +642,7 @@ def service_page(s):
 
     <section class="sec" id="examples" aria-labelledby="exTitle">
       <div class="wrap">
-{sec_head('exTitle', 'Examples', note, f'<a class="link" href="/work/">All {N_WORK} live sites {ARROW}</a>')}
+{sec_head('exTitle', 'Examples', note, f'<a class="link" href="/work/">All {N_WORK} live sites</a>')}
         <div class="cases">
 {cases_grid(s['cases'][:4])}
         </div>
@@ -728,7 +717,7 @@ def case_page(c):
 
     <section class="case-show" aria-label="Website screenshot">
       <div class="wrap">
-        <figure class="shot">
+        <figure class="shot crop">
           <img src="/assets/work/{c['img']}.webp" alt="Home page of the {e(c['title'])} website designed and built by Synthworks" width="1120" height="700" fetchpriority="high">
           <figcaption>The {e(c['title'])} home page, {e(host(c['live']))}</figcaption>
         </figure>
@@ -765,7 +754,7 @@ def case_page(c):
 
     <section class="sec" aria-labelledby="moreTitle">
       <div class="wrap">
-{sec_head('moreTitle', 'More case studies', '', f'<a class="link" href="/work/">All {N_WORK} live sites {ARROW}</a>')}
+{sec_head('moreTitle', 'More case studies', '', f'<a class="link" href="/work/">All {N_WORK} live sites</a>')}
         <div class="cases">
 {chr(10).join(case_card(x) for x in others)}
         </div>
@@ -776,7 +765,7 @@ def case_page(c):
     ld = [ld_breadcrumbs([('Home', '/'), ('Work', '/work/'), (c['title'], path)]),
           {'@context': 'https://schema.org', '@type': 'CreativeWork', 'name': f'{c["title"]} website', 'url': url(path),
            'about': c['summary'], 'creator': {'@type': 'Organization', 'name': 'Synthworks'}, 'image': url(f'/assets/work/{c["img"]}.webp')}]
-    title = f'{c["title"]} Website Case Study — {c["sector"]}, {c["location"]} | Synthworks'
+    title = f'{c["title"]} Website Case Study: {c["sector"]}, {c["location"]} | Synthworks'
     desc = f'{c["summary"]} See the requirement, the solution and what we built for {c["title"]} in {c["location"]}.'
     return page(head(title, desc, path, ld, c['img']), main)
 
@@ -786,12 +775,12 @@ def services_hub():
     actions = (f'<a class="btn btn-primary" href="/contact/" data-track="cta_services_hero">{PRIMARY_CTA}</a>'
                '<a class="btn btn-quiet" href="#packages">See packages</a>')
     main = f'''{page_hero([('Home', '/'), ('Services', None)], 'Digital services for growing businesses',
-                 'Websites, SEO, ads, design, branding, video, automation and maintenance — from one studio, so every piece fits together.', actions)}
+                 'Websites, SEO, ads, design, branding, video, automation and maintenance from one studio, so every piece fits together.', actions)}
 
     <section class="sec" aria-labelledby="allTitle">
       <div class="wrap">
         <h2 class="sr-only" id="allTitle">All services</h2>
-        <ul class="bento">
+        <ul class="svc-rows">
 {services_list()}
         </ul>
       </div>
@@ -813,7 +802,7 @@ def services_hub():
 {cta_band()}'''
     ld = [ld_breadcrumbs([('Home', '/'), ('Services', path)]), ld_faq(C.FAQ)]
     return page(head('Services: Websites, SEO, Meta Ads, Design & Automation | Synthworks',
-                     'Website development, SEO, Meta ads, graphic design, branding, video, AI automation and website maintenance — plus clear packages, quoted before we start.',
+                     'Website development, SEO, Meta ads, graphic design, branding, video, AI automation and website maintenance, plus clear packages quoted before we start.',
                      path, ld), main)
 
 
@@ -852,7 +841,7 @@ def contact_page():
 
     <section class="sec sec-tight" id="contact" aria-label="Enquiry form and contact details">
       <div class="wrap contact-grid">
-        <div>
+        <div class="sheet crop">
 {form()}
         </div>
         <div class="contact-side">
@@ -863,7 +852,7 @@ def contact_page():
     </section>
 
 {faq_section(C.FAQ[:4] + C.FAQ[5:6])}'''
-    return page(head('Contact Synthworks — Book a Free Consultation',
+    return page(head('Contact Synthworks: Book a Free Consultation',
                      'Tell us about your project: website, SEO, Meta ads, design, branding, video or automation. Free consultation by call, WhatsApp or email.',
                      path, [ld_breadcrumbs([('Home', '/'), ('Contact', path)])]), main)
 
@@ -878,7 +867,7 @@ def not_found():
     <section class="sec" aria-labelledby="svcTitle">
       <div class="wrap">
         <h2 class="sr-only" id="svcTitle">Our services</h2>
-        <ul class="bento">
+        <ul class="svc-rows">
 {services_list()}
         </ul>
       </div>
@@ -904,6 +893,7 @@ def build_home():
         ld_org(), {'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'Synthworks', 'url': SITE['url'] + '/'}))
     gsc = f'\n  <meta name="google-site-verification" content="{e(SITE["gsc_verification"])}">' if SITE['gsc_verification'] else ''
     doc = fill(doc, 'meta', (gsc + analytics() + ld).strip('\n'))
+    doc = fill(doc, 'fonts', FONT_LINKS)
     doc = fill(doc, 'sprite', '  ' + SPRITE)
     doc = fill(doc, 'header', header(home=True))
     doc = fill(doc, 'services', services_list())

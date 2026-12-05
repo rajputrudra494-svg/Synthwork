@@ -1,0 +1,224 @@
+# Copy changed by the Hallmark redesign (gate 19: no em or en dashes)
+
+- content.py:50
+  - before: ('25k-50k', '₹25,000 – ₹50,000'),
+  - after: ('25k-50k', '₹25,000 to ₹50,000'),
+- content.py:51
+  - before: ('50k-1l', '₹50,000 – ₹1,00,000'),
+  - after: ('50k-1l', '₹50,000 to ₹1,00,000'),
+- content.py:66
+  - before: 'glance_time': '2–5 weeks to launch',
+  - after: 'glance_time': '2 to 5 weeks to launch',
+- content.py:73
+  - before: 'description': 'Custom website development for cafés, restaurants, local businesses and brands. Mobile-first, fast, built from scratch — with a fixed quote before we start.',
+  - after: 'description': 'Custom website development for cafés, restaurants, local businesses and brands. Mobile-first, fast, built from scratch, with a fixed quote before we start.',
+- content.py:75
+  - before: 'lede': 'A website built around your business, not a template — fast on every phone, easy to find, and clear about what visitors should do next: call, book, order or enquire.',
+  - after: 'lede': 'A website built around your business, not a template: fast on every phone, easy to find, and clear about what visitors should do next: call, book, order or enquire.',
+- content.py:78
+  - before: 'Before people visit, call or order, they look you up. If your site is slow, hard to use on a phone, or looks like every other template, they move on to the next result — often a competitor.',
+  - after: 'Before people visit, call or order, they look you up. If your site is slow, hard to use on a phone, or looks like every other template, they move on to the next result, often a competitor.',
+- content.py:89
+  - before: ('Mobile-first build', 'Built and tested on phones, tablets and desktops — most of your visitors are on a phone.'),
+  - after: ('Mobile-first build', 'Built and tested on phones, tablets and desktops. Most of your visitors are on a phone.'),
+- content.py:92
+  - before: ('Your key pages', 'Menus, services, products, gallery, about and contact — planned around what you sell.'),
+  - after: ('Your key pages', 'Menus, services, products, gallery, about and contact, planned around what you sell.'),
+- content.py:101
+  - before: ('Design direction', 'Week 1–2'),
+  - after: ('Design direction', 'Weeks 1 to 2'),
+- content.py:102
+  - before: ('Build and your review', 'Week 2–4'),
+  - after: ('Build and your review', 'Weeks 2 to 4'),
+- content.py:103
+  - before: ('Launch and handover', 'Week 3–5'),
+  - after: ('Launch and handover', 'Weeks 3 to 5'),
+- content.py:105
+  - before: 'timeline_note': 'Most small-business websites take 2–5 weeks from an approved plan to launch. Larger sites with many pages, bookings or ordering take longer. Your exact dates are written into your quote.',
+  - after: 'timeline_note': 'Most small-business websites take 2 to 5 weeks from an approved plan to launch. Larger sites with many pages, bookings or ordering take longer. Your exact dates are written into your quote.',
+- content.py:106
+  - before: 'pricing': 'Every website is quoted on its scope: the number of pages, features such as bookings or online menus, and how much content we create for you. You get a fixed, written quote before any work starts — no surprises later.',
+  - after: 'pricing': 'Every website is quoted on its scope: the number of pages, features such as bookings or online menus, and how much content we create for you. You get a fixed, written quote before any work starts, no surprises later.',
+- content.py:108
+  - before: ('Do I need to provide the text and photos?', 'If you have them, great. If not, tell us in the consultation — we can write the copy and plan the photos with you, and we include that in the quote.'),
+  - after: ('Do I need to provide the text and photos?', 'If you have them, great. If not, tell us in the consultation and we can write the copy and plan the photos with you, and we include that in the quote.'),
+- content.py:116
+  - before: 'glance_time': 'Audit in 1–2 weeks, then monthly',
+  - after: 'glance_time': 'Audit in 1 to 2 weeks, then monthly',
+- content.py:126
+  - before: 'lede': 'We fix what stops search engines from understanding your site, optimise the pages that should bring you customers, and report on what changes — in plain language.',
+  - after: 'lede': 'We fix what stops search engines from understanding your site, optimise the pages that should bring you customers, and report on what changes, in plain language.',
+- content.py:130
+  - before: 'Often the problem is technical — missing page titles, slow pages, pages Google has not indexed — or simply that the site never says clearly what you do and where.',
+  - after: 'Often the problem is technical (missing page titles, slow pages, pages Google has not indexed) or simply that the site never says clearly what you do and where.',
+- content.py:144
+  - before: ('Reporting', 'An agreed monthly report on clicks, searches and the work done — if you choose ongoing SEO.'),
+  - after: ('Reporting', 'An agreed monthly report on clicks, searches and the work done, if you choose ongoing SEO.'),
+- content.py:148
+  - before: ('Audit', 'Week 1–2'),
+  - after: ('Audit', 'Weeks 1 to 2'),
+- content.py:149
+  - before: ('Priority fixes', 'Week 2–4'),
+  - after: ('Priority fixes', 'Weeks 2 to 4'),
+- content.py:150
+  - before: ('On-page optimisation', 'Week 3–6'),
+  - after: ('On-page optimisation', 'Weeks 3 to 6'),
+- content.py:153
+  - before: 'timeline_note': 'Technical fixes can be done in weeks, but search results build over months. Anyone who guarantees a #1 ranking is guessing — we report on real numbers instead.',
+  - after: 'timeline_note': 'Technical fixes can be done in weeks, but search results build over months. Anyone who guarantees a #1 ranking is guessing. We report on real numbers instead.',
+- content.py:157
+  - before: ('Can you guarantee a first-page ranking?', 'No, and nobody honestly can — search engines decide rankings. We can guarantee the work we agree to do, and we show you the results every month.'),
+  - after: ('Can you guarantee a first-page ranking?', 'No, and nobody honestly can: search engines decide rankings. We can guarantee the work we agree to do, and we show you the results every month.'),
+- content.py:164
+  - before: 'glance_time': 'Live in 1–2 weeks, then monthly',
+  - after: 'glance_time': 'Live in 1 to 2 weeks, then monthly',
+- content.py:168
+  - before: 'short': 'Facebook and Instagram campaigns planned, built and tracked — so you know which ads bring customers.',
+  - after: 'short': 'Facebook and Instagram campaigns planned, built and tracked, so you know which ads bring customers.',
+- content.py:173
+  - before: 'lede': 'Campaigns built around one clear goal — enquiries, bookings, messages or sales — with creatives, targeting and tracking set up properly, and reported on every month.',
+  - after: 'lede': 'Campaigns built around one clear goal (enquiries, bookings, messages or sales) with creatives, targeting and tracking set up properly, and reported on every month.',
+- content.py:197
+  - before: ('Setup and tracking', 'Week 1–2'),
+  - after: ('Setup and tracking', 'Weeks 1 to 2'),
+- content.py:198
+  - before: ('Learning and testing', 'Week 2–4'),
+  - after: ('Learning and testing', 'Weeks 2 to 4'),
+- content.py:206
+  - before: ('Do you make the ads?', 'Yes — creatives come from our graphic design and video team, sized for Facebook and Instagram placements.'),
+  - after: ('Do you make the ads?', 'Yes, creatives come from our graphic design and video team, sized for Facebook and Instagram placements.'),
+- content.py:217
+  - before: 'short': 'Social posts, menus, banners and print that look like one brand — delivered on a schedule you can plan around.',
+  - after: 'short': 'Social posts, menus, banners and print that look like one brand, delivered on a schedule you can plan around.',
+- content.py:222
+  - before: 'lede': 'Posts, stories, banners, menus and print that look like they come from the same brand — designed in batches, on a schedule you can plan your marketing around.',
+  - after: 'lede': 'Posts, stories, banners, menus and print that look like they come from the same brand, designed in batches, on a schedule you can plan your marketing around.',
+- content.py:225
+  - before: 'When every post looks different — different fonts, colours and styles — customers do not recognise you in their feed, and your brand feels less established.',
+  - after: 'When every post looks different (different fonts, colours and styles) customers do not recognise you in their feed, and your brand feels less established.',
+- content.py:245
+  - before: ('Brief and references', 'Day 1–2'),
+  - after: ('Brief and references', 'Days 1 to 2'),
+- content.py:254
+  - before: ('Will I get the source files?', 'Yes — you get final files ready to use. Editable templates are included where agreed.'),
+  - after: ('Will I get the source files?', 'Yes, you get final files ready to use. Editable templates are included where agreed.'),
+- content.py:261
+  - before: 'glance_time': '3–4 weeks',
+  - after: 'glance_time': '3 to 4 weeks',
+- content.py:270
+  - before: 'lede': 'A brand identity built on what makes your business different — a logo, colours, type and guidelines that work on your website, your packaging and your shopfront.',
+  - after: 'lede': 'A brand identity built on what makes your business different: a logo, colours, type and guidelines that work on your website, your packaging and your shopfront.',
+- content.py:295
+  - before: ('Refinement', 'Week 2–3'),
+  - after: ('Refinement', 'Weeks 2 to 3'),
+- content.py:296
+  - before: ('Guidelines and files', 'Week 3–4'),
+  - after: ('Guidelines and files', 'Weeks 3 to 4'),
+- content.py:298
+  - before: 'timeline_note': 'A full identity usually takes 3–4 weeks. Your exact dates and the number of concepts and revision rounds are written into your quote.',
+  - after: 'timeline_note': 'A full identity usually takes 3 to 4 weeks. Your exact dates and the number of concepts and revision rounds are written into your quote.',
+- content.py:299
+  - before: 'pricing': 'Branding is quoted per project — a logo refresh costs less than a complete identity with guidelines and a starter kit. We will recommend the right scope for your stage during the consultation.',
+  - after: 'pricing': 'Branding is quoted per project. A logo refresh costs less than a complete identity with guidelines and a starter kit. We will recommend the right scope for your stage during the consultation.',
+- content.py:318
+  - before: 'lede': 'Short, sharp videos for social media, ads and your website — edited, captioned and sized for every platform, with a clear brief before we start.',
+  - after: 'lede': 'Short, sharp videos for social media, ads and your website: edited, captioned and sized for every platform, with a clear brief before we start.',
+- content.py:349
+  - before: ('Can you work with footage shot on a phone?', 'Yes. Modern phone footage edits well — we will tell you how to shoot it for the best result.'),
+  - after: ('Can you work with footage shot on a phone?', 'Yes. Modern phone footage edits well, and we will tell you how to shoot it for the best result.'),
+- content.py:351
+  - before: ('Which formats do I get?', 'Whatever you need — usually vertical for reels and stories, square or landscape for feeds, ads and your website.'),
+  - after: ('Which formats do I get?', 'Whatever you need: usually vertical for reels and stories, square or landscape for feeds, ads and your website.'),
+- content.py:366
+  - before: 'lede': 'We connect the tools you already use and automate the repetitive work between them — enquiries, follow-ups, data entry and reports — using n8n, AI agents and custom integrations.',
+  - after: 'lede': 'We connect the tools you already use and automate the repetitive work between them (enquiries, follow-ups, data entry and reports) using n8n, AI agents and custom integrations.',
+- content.py:369
+  - before: 'Enquiries arrive by form, WhatsApp and email; someone copies them into a sheet, someone else follows up — or forgets to. Every manual step is a place a lead can slip through.',
+  - after: 'Enquiries arrive by form, WhatsApp and email; someone copies them into a sheet, someone else follows up, or forgets to. Every manual step is a place a lead can slip through.',
+- content.py:381
+  - before: ('AI agents', 'AI that drafts replies, sorts enquiries or summarises information — with a human in the loop where it matters.'),
+  - after: ('AI agents', 'AI that drafts replies, sorts enquiries or summarises information, with a human in the loop where it matters.'),
+- content.py:387
+  - before: 'cases_note': 'Websites with booking and order flows — the kind of front door automation plugs into.',
+  - after: 'cases_note': 'Websites with booking and order flows: the kind of front door automation plugs into.',
+- content.py:390
+  - before: ('Build', 'Week 1–3'),
+  - after: ('Build', 'Weeks 1 to 3'),
+- content.py:391
+  - before: ('Testing with real data', 'Week 2–4'),
+  - after: ('Testing with real data', 'Weeks 2 to 4'),
+- content.py:397
+  - before: ('Which tools can you connect?', 'Most tools with an API or webhook — Google Sheets, Gmail, forms, CRMs, WhatsApp Business and many more. Tell us what you use and we will confirm.'),
+  - after: ('Which tools can you connect?', 'Most tools with an API or webhook: Google Sheets, Gmail, forms, CRMs, WhatsApp Business and many more. Tell us what you use and we will confirm.'),
+- content.py:405
+  - before: 'glance_time': 'Set up in 1–2 weeks, then monthly',
+  - after: 'glance_time': 'Set up in 1 to 2 weeks, then monthly',
+- content.py:409
+  - before: 'short': 'Updates, backups, security and content changes — so your site keeps working long after launch.',
+  - after: 'short': 'Updates, backups, security and content changes, so your site keeps working long after launch.',
+- content.py:414
+  - before: 'lede': 'Your website keeps working, stays secure and stays up to date — with content changes handled for you and a clear monthly plan, so nothing is left to chance.',
+  - after: 'lede': 'Your website keeps working, stays secure and stays up to date, with content changes handled for you and a clear monthly plan, so nothing is left to chance.',
+- content.py:417
+  - before: 'Menus go out of date, forms stop sending, a plugin update breaks a page — and nobody notices until a customer mentions it, or does not.',
+  - after: 'Menus go out of date, forms stop sending, a plugin update breaks a page, and nobody notices until a customer mentions it, or does not.',
+- content.py:423
+  - before: 'Sites we built — and sites built by someone else',
+  - after: 'Sites we built, and sites built by someone else',
+- content.py:437
+  - before: ('Fixes and setup', 'Week 1–2'),
+  - after: ('Fixes and setup', 'Weeks 1 to 2'),
+- content.py:494
+  - before: ('Milestones', 'Every project is split into milestones — plan, design, build, launch. You review and sign off each one before we move on.', 'frost'),
+  - after: ('Milestones', 'Every project is split into milestones: plan, design, build, launch. You review and sign off each one before we move on.', 'frost'),
+- content.py:497
+  - before: ('After launch', 'Every website includes a support period after launch for fixes. After that, you can move to a monthly maintenance plan — or not.', 'deep'),
+  - after: ('After launch', 'Every website includes a support period after launch for fixes. After that, you can move to a monthly maintenance plan, or not.', 'deep'),
+- content.py:513
+  - before: 'summary': 'A four-page website for a luxury café and pâtisserie, built around its signature dessert — the Sleeping Teddy.',
+  - after: 'summary': 'A four-page website for a luxury café and pâtisserie, built around its signature dessert, the Sleeping Teddy.',
+- content.py:515
+  - before: 'solution': 'We built a four-page website — Home, Menu, The Room and Visit — that leads with the Sleeping Teddy, which visitors can turn with a drag. The menu is laid out by kitchen, pâtisserie and bar with prices, and “Book a table”, directions and opening hours are one tap away on every page.',
+  - after: 'solution': 'We built a four-page website (Home, Menu, The Room and Visit) that leads with the Sleeping Teddy, which visitors can turn with a drag. The menu is laid out by kitchen, pâtisserie and bar with prices, and “Book a table”, directions and opening hours are one tap away on every page.',
+- content.py:536
+  - before: 'solution': 'We built a site — Home, Menu, The Rooms and Visit — that opens on the glass roof in the rain and introduces both rooms. An “open now” status updates with the time of day, booking is a single tap to call, and the visit page covers directions, parking, hours and dietary options.',
+  - after: 'solution': 'We built a site (Home, Menu, The Rooms and Visit) that opens on the glass roof in the rain and introduces both rooms. An “open now” status updates with the time of day, booking is a single tap to call, and the visit page covers directions, parking, hours and dietary options.',
+- content.py:542
+  - before: 'Dietary details — pure vegetarian, Jain and no onion–garlic on request',
+  - after: 'Dietary details: pure vegetarian, Jain and no onion or garlic on request',
+- content.py:556
+  - before: 'requirement': 'The Cakesmith makes designer cakes to order — nothing sits in a display fridge. Customers needed to see what is possible, understand how a custom order works, and get in touch easily, mostly on WhatsApp.',
+  - after: 'requirement': 'The Cakesmith makes designer cakes to order. Nothing sits in a display fridge. Customers needed to see what is possible, understand how a custom order works, and get in touch easily, mostly on WhatsApp.',
+- content.py:576
+  - before: 'summary': 'A multi-page website for a Mumbai landscaping firm founded in 1940 — with a page for every service and online booking.',
+  - after: 'summary': 'A multi-page website for a Mumbai landscaping firm founded in 1940, with a page for every service and online booking.',
+- content.py:599
+  - before: 'desc': 'A pure-veg garden cafe on VIP Road, Vesu — cold coffee, sizzlers and a lawn full of fairy lights, open till late.'},
+  - after: 'desc': 'A pure-veg garden cafe on VIP Road, Vesu: cold coffee, sizzlers and a lawn full of fairy lights, open till late.'},
+- content.py:603
+  - before: 'desc': 'Desserts and coffee in Surat — your local cookie dealer and home of the viral molten cookie.'},
+  - after: 'desc': 'Desserts and coffee in Surat: your local cookie dealer and home of the viral molten cookie.'},
+- content.py:613
+  - before: 'desc': 'Italian-style veg pizza in Bardoli and Surat — pizzas that talk to your taste buds.'},
+  - after: 'desc': 'Italian-style veg pizza in Bardoli and Surat: pizzas that talk to your taste buds.'},
+- content.py:619
+  - before: 'desc': 'A glasshouse restaurant on Vesu Canal Road — hot stone bowls, dim sum, sushi and tandoor under a glass roof.'},
+  - after: 'desc': 'A glasshouse restaurant on Vesu Canal Road: hot stone bowls, dim sum, sushi and tandoor under a glass roof.'},
+- content.py:633
+  - before: 'bio': 'Plans, designs and builds Synthworks websites — from the first call to launch day and the support after.'},
+  - after: 'bio': 'Plans, designs and builds Synthworks websites, from the first call to launch day and the support after.'},
+- content.py:647
+  - before: ('How much does a website cost?', 'It depends on the number of pages, the features you need (bookings, menus, ordering) and how much content we create. After a free consultation you get a fixed, written quote — and if you share your budget in the enquiry form, we will suggest what fits it.'),
+  - after: ('How much does a website cost?', 'It depends on the number of pages, the features you need (bookings, menus, ordering) and how much content we create. After a free consultation you get a fixed, written quote, and if you share your budget in the enquiry form, we will suggest what fits it.'),
+- content.py:648
+  - before: ('How long does it take?', 'Most small-business websites take 2–5 weeks from an approved plan to launch. Branding, SEO and automation projects have their own timelines, shown on each service page and confirmed in your quote.'),
+  - after: ('How long does it take?', 'Most small-business websites take 2 to 5 weeks from an approved plan to launch. Branding, SEO and automation projects have their own timelines, shown on each service page and confirmed in your quote.'),
+- content.py:651
+  - before: ('Do you help with Google and SEO?', 'Every website we build includes on-page SEO basics: page titles, descriptions, headings, image alt text and a sitemap. Ongoing SEO — audits, optimisation and reporting — is a separate service.'),
+  - after: ('Do you help with Google and SEO?', 'Every website we build includes on-page SEO basics: page titles, descriptions, headings, image alt text and a sitemap. Ongoing SEO (audits, optimisation and reporting) is a separate service.'),
+- content.py:653
+  - before: ('Do you only work with businesses in Surat?', 'Most of our clients are in Surat and Mumbai, but we work remotely with businesses across India — calls, WhatsApp and video meetings work just as well.'),
+  - after: ('Do you only work with businesses in Surat?', 'Most of our clients are in Surat and Mumbai, but we work remotely with businesses across India. Calls, WhatsApp and video meetings work just as well.'),
+- content.py:654
+  - before: ('What do you need from me to get started?', 'Just a short conversation about your business and goals. If you have a logo, photos or websites you like, bring them — but you do not need anything ready to book the consultation.'),
+  - after: ('What do you need from me to get started?', 'Just a short conversation about your business and goals. If you have a logo, photos or websites you like, bring them, but you do not need anything ready to book the consultation.'),

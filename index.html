@@ -4,13 +4,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Synthworks — Digital Solutions Built for Business Growth</title>
+  <title>Synthworks: digital solutions built for business growth</title>
   <meta name="description"
-    content="Synthworks builds custom websites, brand creatives and digital solutions that help businesses strengthen their online presence. Discuss your project — the first consultation is free.">
+    content="Synthworks builds custom websites, brand creatives and digital solutions that help businesses strengthen their online presence. Discuss your project: the first consultation is free.">
   <link rel="canonical" href="https://synthwork.vercel.app/">
-  <meta name="theme-color" content="#1D1D1F">
+  <meta name="theme-color" content="#F4F6FB">
   <meta property="og:site_name" content="Synthworks">
-  <meta property="og:title" content="Synthworks — Digital solutions built for business growth">
+  <meta property="og:title" content="Synthworks: digital solutions built for business growth">
   <meta property="og:description"
     content="Custom websites, brand creatives and digital solutions that help businesses strengthen their online presence.">
   <meta property="og:type" content="website">
@@ -21,9 +21,11 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=101">
-  <link rel="preload" as="image" href="/assets/work/maybac-cafe.webp">
+<!-- build:fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Hedvig+Letters+Serif:opsz@12..24&family=Geist:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600&text=YNTHWORKS&display=block" rel="stylesheet">
+<!-- /build:fonts -->
+  <link rel="stylesheet" href="/styles.css?v=104">
 
   <script>
     // js + motion flags before first paint, so nothing flashes before it animates in
@@ -47,7 +49,7 @@
     <!-- Synthworks mark: two half-discs (r 95) on one axis tilted 4.75°, offset by 87 -->
     <symbol id="mark" viewBox="205 142 203 283" fill="currentColor"><path d="M295 145A95 95 0 0 0 310.72 334.35Z" /><path d="M302.28 232.65A95 95 0 0 1 318 422Z" /></symbol>
     <!-- full lockup: the mark is the S of SYNTHWORKS -->
-    <symbol id="logo" viewBox="205 140 965 287" fill="currentColor"><path d="M295 145A95 95 0 0 0 310.72 334.35Z" /><path d="M302.28 232.65A95 95 0 0 1 318 422Z" /><text x="412" y="342" font-family="Inter, 'SF Pro Display', -apple-system, 'Segoe UI', sans-serif" font-weight="600" font-size="110" textLength="753" lengthAdjust="spacingAndGlyphs">YNTHWORKS</text></symbol>
+    <symbol id="logo" viewBox="205 140 965 287" fill="currentColor"><path d="M295 145A95 95 0 0 0 310.72 334.35Z" /><path d="M302.28 232.65A95 95 0 0 1 318 422Z" /><text x="412" y="342" font-size="110" textLength="753" lengthAdjust="spacingAndGlyphs">YNTHWORKS</text></symbol>
     <symbol id="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></symbol>
     <symbol id="i-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9" /></symbol>
     <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" /></symbol>
@@ -90,7 +92,7 @@
           <a class="nav-contact" href="#contact">Contact</a>
         </div>
       </nav>
-      <a class="btn btn-primary btn-sm header-cta" href="#contact" data-track="cta_header">Discuss your project</a>
+      <a class="btn btn-sm header-cta" href="#contact" data-track="cta_header">Discuss your project</a>
       <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu">
         <span></span><span></span>
       </button>
@@ -100,236 +102,183 @@
 
   <main id="main">
 
-    <!-- ============ 1. HERO — one headline, one sentence, two actions ============ -->
-    <section class="hero t-dark" data-theme="dark" aria-labelledby="heroTitle">
-      <div class="bloom-field" aria-hidden="true"><span class="bloom b1"></span><span class="bloom b2"></span><span class="bloom b3"></span></div>
-
-      <div class="wrap hero-copy">
-        <p class="eyebrow hero-in" style="--d:0">
-          <svg class="mark" aria-hidden="true"><use href="#mark" /></svg> Synthworks studio
-        </p>
-        <h1 id="heroTitle" class="display">
-          <span class="w" style="--d:1">Digital</span> <span class="w" style="--d:2">solutions</span>
-          <span class="w" style="--d:3">built</span> <span class="w" style="--d:4">for</span>
-          <span class="w grad grad-a" style="--d:5">business</span> <span class="w grad grad-b" style="--d:6">growth.</span>
-        </h1>
-        <p class="lead hero-in" style="--d:8">We build custom websites, brand creatives and digital solutions that help businesses
-          strengthen their online presence.</p>
-        <div class="actions hero-in" style="--d:9">
-          <a class="btn btn-primary btn-lg" href="#contact" data-track="cta_hero">Discuss your project</a>
-          <a class="btn btn-glass btn-lg" href="#work" data-track="cta_hero_work">View our work</a>
+    <!-- 1. Hero: the headline, one sentence, two actions; beside it the mark, measured -->
+    <section class="hero proof" data-theme="light" aria-labelledby="heroTitle">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <h1 id="heroTitle">Digital solutions built for business growth.</h1>
+          <p class="lead">We build custom websites, brand creatives and digital solutions that help businesses strengthen their online presence.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#contact" data-track="cta_hero">Discuss your project</a>
+            <a class="btn" href="#work" data-track="cta_hero_work">View our work</a>
+          </div>
         </div>
-      </div>
-
-      <!-- the "display": tilts back like an opening lid, then settles flat as you scroll -->
-      <div class="stage" data-scrub="stage">
-        <div class="stage-3d">
-          <figure class="screen screen-l" aria-hidden="true"><img src="/assets/work/ks-antarvan.webp" alt="" width="1120" height="700" decoding="async"></figure>
-          <figure class="screen screen-r" aria-hidden="true"><img src="/assets/work/the-cakesmith.webp" alt="" width="1120" height="700" decoding="async"></figure>
-          <figure class="screen screen-c">
-            <img src="/assets/work/maybac-cafe.webp" alt="Home page of the Maybac café website, designed and built by Synthworks" width="1120" height="700" fetchpriority="high">
-          </figure>
-          <a class="chip chip-1 glass glass-liquid" href="/work/maybac-cafe/">
-            <span class="chip-k">Maybac · Café &amp; pâtisserie, Surat</span>
-            <span class="chip-v">See how we built it <svg class="i" aria-hidden="true"><use href="#chev" /></svg></span>
-          </a>
-          <a class="chip chip-2 glass glass-liquid" href="https://maybac-cafe.vercel.app/" target="_blank" rel="noopener" data-track="live_site">
-            <span class="live-dot" aria-hidden="true"></span>
-            <span class="chip-v">Live site<span class="sr-only"> (opens in a new tab)</span></span>
-          </a>
-        </div>
+        <figure class="hero-mark">
+          <svg class="construct" viewBox="100 36 520 500" role="img" aria-labelledby="markCap">
+            <g class="guides">
+              <rect class="g g-soft" style="--i:0" x="113" y="50" width="387" height="467" pathLength="1" />
+              <line class="g g-soft" style="--i:1" x1="302.86" y1="66" x2="302.86" y2="500" pathLength="1" />
+              <line class="g" style="--i:2" x1="288.4" y1="65.3" x2="324.6" y2="501.7" pathLength="1" />
+              <circle class="g" style="--i:3" cx="302.86" cy="239.675" r="95" pathLength="1" />
+              <circle class="g" style="--i:4" cx="310.14" cy="327.325" r="95" pathLength="1" />
+              <line class="g" style="--i:5" x1="302.86" y1="239.675" x2="207.86" y2="239.675" pathLength="1" />
+              <path class="g g-soft" style="--i:6" d="M302.86 239.675L173.3 250.4M310.14 327.325L180.5 338.1M300 145H534M318 422H534" pathLength="1" />
+              <path class="g" style="--i:7" d="M173.3 250.4L180.5 338.1M168.3 250.8L178.3 250M175.5 338.5L185.5 337.7M530 145V422M524 145H536M524 422H536" pathLength="1" />
+              <path class="g" style="--i:8" d="M302.86 89.675A150 150 0 0 0 290.44 90.19" pathLength="1" />
+              <path class="g" style="--i:9" d="M296.86 239.675h12M302.86 233.675v12M304.14 327.325h12M310.14 321.325v12" pathLength="1" />
+            </g>
+            <g class="mark-fill"><path d="M295 145A95 95 0 0 0 310.72 334.35Z" /><path d="M302.28 232.65A95 95 0 0 1 318 422Z" /></g>
+            <g class="readouts" aria-hidden="true">
+              <text x="121" y="68">Clear space r</text>
+              <text x="282" y="80" text-anchor="end">4.75°</text>
+              <text x="252" y="231" text-anchor="middle">r</text>
+              <text x="164" y="298" text-anchor="end">0.92 r</text>
+              <text x="542" y="288">2.92 r</text>
+            </g>
+          </svg>
+          <figcaption id="markCap">The Synthworks mark: two half-discs of one radius, offset along an axis 4.75° from vertical.</figcaption>
+        </figure>
       </div>
     </section>
 
-    <!-- ============ 2. SERVICES ============ -->
-    <section class="sec t-paper" id="services" data-theme="light" aria-labelledby="servicesTitle">
-      <div class="bloom-field soft" aria-hidden="true"><span class="bloom b1"></span><span class="bloom b2"></span></div>
-      <div class="wrap">
-        <div class="sec-head">
-          <h2 id="servicesTitle">One studio. Everything your business needs online.</h2>
-          <div class="sec-side">
-            <p><b>Eight services, one team.</b> So you do not need five different freelancers — and every piece fits together.</p>
-          </div>
+    <!-- 2. Services: a head that stays while the eight rows pass -->
+    <section class="sec sec-services" id="services" data-theme="light" aria-labelledby="servicesTitle">
+      <div class="wrap svc-grid">
+        <div class="svc-head">
+          <h2 id="servicesTitle">Eight services, one team.</h2>
+          <p class="lead">So you do not need five different freelancers, and every piece fits together.</p>
+          <p><a class="link" href="/services/#packages">Compare packages</a></p>
         </div>
-        <ul class="bento">
+        <ul class="svc-rows">
 <!-- build:services -->
-          <li class="tile tile-1">
-            <a class="tile-in glass" href="/services/website-development/">
-              <span class="tile-icon" aria-hidden="true"><svg class="i"><use href="#i-web" /></svg></span>
-              <span class="tile-art" aria-hidden="true"><img src="/assets/work/sukoon-cafe.webp" alt="" width="1120" height="700" loading="lazy" decoding="async"><img src="/assets/work/greenlands.webp" alt="" width="1120" height="700" loading="lazy" decoding="async"><img src="/assets/work/engine-cafe.webp" alt="" width="1120" height="700" loading="lazy" decoding="async"></span>
-              <h3>Website Development</h3>
-              <p>Custom websites that load fast, work on every phone and turn visitors into calls, bookings and orders.</p>
-              <span class="tile-foot"><span class="tile-meta">2–5 weeks to launch</span><span class="tile-more">Learn more <svg class="i" aria-hidden="true"><use href="#chev" /></svg></span></span>
+          <li>
+            <a class="svc-row" href="/services/website-development/">
+              <span class="svc-name">Website Development</span>
+              <span class="svc-line">Custom websites that load fast, work on every phone and turn visitors into calls, bookings and orders.</span>
+              <span class="svc-time">2 to 5 weeks to launch</span>
             </a>
           </li>
-          <li class="tile tile-2">
-            <a class="tile-in glass" href="/services/seo/">
-              <span class="tile-icon" aria-hidden="true"><svg class="i"><use href="#i-search" /></svg></span>
-              <h3>SEO</h3>
-              <p>Technical fixes, on-page optimisation and local search work so the right customers find you on Google.</p>
-              <span class="tile-foot"><span class="tile-meta">Audit in 1–2 weeks, then monthly</span><span class="tile-more">Learn more <svg class="i" aria-hidden="true"><use href="#chev" /></svg></span></span>
+          <li>
+            <a class="svc-row" href="/services/seo/">
+              <span class="svc-name">SEO</span>
+              <span class="svc-line">Technical fixes, on-page optimisation and local search work so the right customers find you on Google.</span>
+              <span class="svc-time">Audit in 1 to 2 weeks, then monthly</span>
             </a>
           </li>
-          <li class="tile tile-3">
-            <a class="tile-in glass" href="/services/meta-ads/">
-              <span class="tile-icon" aria-hidden="true"><svg class="i"><use href="#i-ads" /></svg></span>
-              <h3>Meta Ads Management</h3>
-              <p>Facebook and Instagram campaigns planned, built and tracked — so you know which ads bring customers.</p>
-              <span class="tile-foot"><span class="tile-meta">Live in 1–2 weeks, then monthly</span><span class="tile-more">Learn more <svg class="i" aria-hidden="true"><use href="#chev" /></svg></span></span>
+          <li>
+            <a class="svc-row" href="/services/meta-ads/">
+              <span class="svc-name">Meta Ads Management</span>
+              <span class="svc-line">Facebook and Instagram campaigns planned, built and tracked, so you know which ads bring customers.</span>
+              <span class="svc-time">Live in 1 to 2 weeks, then monthly</span>
             </a>
           </li>
-          <li class="tile tile-4">
-            <a class="tile-in glass" href="/services/graphic-design/">
-              <span class="tile-icon" aria-hidden="true"><svg class="i"><use href="#i-design" /></svg></span>
-              <h3>Graphic Design</h3>
-              <p>Social posts, menus, banners and print that look like one brand — delivered on a schedule you can plan around.</p>
-              <span class="tile-foot"><span class="tile-meta">First designs within a week</span><span class="tile-more">Learn more <svg class="i" aria-hidden="true"><use href="#chev" /></svg></span></span>
+          <li>
+            <a class="svc-row" href="/services/graphic-design/">
+              <span class="svc-name">Graphic Design</span>
+              <span class="svc-line">Social posts, menus, banners and print that look like one brand, delivered on a schedule you can plan around.</span>
+              <span class="svc-time">First designs within a week</span>
             </a>
           </li>
-          <li class="tile tile-5">
-            <a class="tile-in glass" href="/services/branding/">
-              <span class="tile-icon" aria-hidden="true"><svg class="i"><use href="#i-brand" /></svg></span>
-              <h3>Branding</h3>
-              <p>Logo, colours, type and brand guidelines that make your business recognisable everywhere it shows up.</p>
-              <span class="tile-foot"><span class="tile-meta">3–4 weeks</span><span class="tile-more">Learn more <svg class="i" aria-hidden="true"><use href="#chev" /></svg></span></span>
+          <li>
+            <a class="svc-row" href="/services/branding/">
+              <span class="svc-name">Branding</span>
+              <span class="svc-line">Logo, colours, type and brand guidelines that make your business recognisable everywhere it shows up.</span>
+              <span class="svc-time">3 to 4 weeks</span>
             </a>
           </li>
-          <li class="tile tile-6">
-            <a class="tile-in glass" href="/services/video-production/">
-              <span class="tile-icon" aria-hidden="true"><svg class="i"><use href="#i-video" /></svg></span>
-              <h3>Video Production</h3>
-              <p>Reels, promos and motion graphics edited to stop the scroll and tell your story in seconds.</p>
-              <span class="tile-foot"><span class="tile-meta">First edit within a few days</span><span class="tile-more">Learn more <svg class="i" aria-hidden="true"><use href="#chev" /></svg></span></span>
+          <li>
+            <a class="svc-row" href="/services/video-production/">
+              <span class="svc-name">Video Production</span>
+              <span class="svc-line">Reels, promos and motion graphics edited to stop the scroll and tell your story in seconds.</span>
+              <span class="svc-time">First edit within a few days</span>
             </a>
           </li>
-          <li class="tile tile-7">
-            <a class="tile-in glass" href="/services/ai-automation/">
-              <span class="tile-icon" aria-hidden="true"><svg class="i"><use href="#i-ai" /></svg></span>
-              <h3>AI Automation</h3>
-              <p>n8n workflows, AI agents and integrations that take repetitive admin off your team.</p>
-              <span class="tile-foot"><span class="tile-meta">Days to a few weeks</span><span class="tile-more">Learn more <svg class="i" aria-hidden="true"><use href="#chev" /></svg></span></span>
+          <li>
+            <a class="svc-row" href="/services/ai-automation/">
+              <span class="svc-name">AI Automation</span>
+              <span class="svc-line">n8n workflows, AI agents and integrations that take repetitive admin off your team.</span>
+              <span class="svc-time">Days to a few weeks</span>
             </a>
           </li>
-          <li class="tile tile-8">
-            <a class="tile-in glass" href="/services/website-maintenance/">
-              <span class="tile-icon" aria-hidden="true"><svg class="i"><use href="#i-care" /></svg></span>
-              <h3>Website Maintenance</h3>
-              <p>Updates, backups, security and content changes — so your site keeps working long after launch.</p>
-              <span class="tile-foot"><span class="tile-meta">Set up in 1–2 weeks, then monthly</span><span class="tile-more">Learn more <svg class="i" aria-hidden="true"><use href="#chev" /></svg></span></span>
+          <li>
+            <a class="svc-row" href="/services/website-maintenance/">
+              <span class="svc-name">Website Maintenance</span>
+              <span class="svc-line">Updates, backups, security and content changes, so your site keeps working long after launch.</span>
+              <span class="svc-time">Set up in 1 to 2 weeks, then monthly</span>
             </a>
           </li>
 <!-- /build:services -->
         </ul>
-        <p class="sec-more"><a class="link-more" href="/services/#packages">Compare packages <svg class="i" aria-hidden="true"><use href="#chev" /></svg></a></p>
       </div>
     </section>
 
-    <!-- ============ 3. SELECTED WORK ============ -->
-    <section class="sec t-dark" id="work" data-theme="dark" aria-labelledby="workTitle">
+    <!-- 3. Selected work: an index that opens the picture beside it -->
+    <section class="sec sec-work" id="work" data-theme="light" aria-labelledby="workTitle">
       <div class="wrap">
-        <div class="sec-head">
+        <div class="split-head">
           <h2 id="workTitle">Selected work.</h2>
-          <div class="sec-side">
-            <p><b>Four case studies, thirteen live sites.</b> Every one is live — open it on your phone and try it.</p>
-          </div>
+          <p class="lead">Four case studies, thirteen live sites. Every one is live: open it on your phone and try it.</p>
         </div>
-      </div>
-      <div class="gallery" data-gallery>
-        <ul class="gallery-track" aria-label="Case studies">
+        <div class="work-split" data-work>
+          <figure class="work-figure">
+            <div class="work-frame crop">
+              <img data-work-img src="/assets/work/maybac-cafe.webp" alt="Home page of the Maybac website" width="1120" height="700" decoding="async">
+            </div>
+            <figcaption><span><span data-work-cap>Maybac</span>, <a class="link" data-work-live href="https://maybac-cafe.vercel.app/" target="_blank" rel="noopener" data-track="live_site"><span data-work-host>maybac-cafe.vercel.app</span><span class="sr-only"> (live site, opens in a new tab)</span></a></span><span class="ratio">16:10, as built</span></figcaption>
+          </figure>
+          <ol class="work-index">
 <!-- build:gallery -->
-          <li class="gcard" data-gcard>
-            <a class="gcard-shot" href="/work/maybac-cafe/" tabindex="-1" aria-hidden="true">
-              <img src="/assets/work/maybac-cafe.webp" alt="" width="1120" height="700" loading="eager" decoding="async">
-            </a>
-            <div class="gcard-cap glass glass-liquid">
-              <div class="gcard-text">
-                <p class="gcard-meta">Café &amp; pâtisserie · Vesu, Surat</p>
-                <h3><a href="/work/maybac-cafe/">Maybac</a></h3>
-                <p class="gcard-sum">A four-page website for a luxury café and pâtisserie, built around its signature dessert — the Sleeping Teddy.</p>
-              </div>
-              <a class="btn btn-glass btn-sm" href="/work/maybac-cafe/">Case study<span class="sr-only">: Maybac</span> <svg class="i" aria-hidden="true"><use href="#chev" /></svg></a>
-            </div>
-          </li>
-          <li class="gcard" data-gcard>
-            <a class="gcard-shot" href="/work/ks-antarvan/" tabindex="-1" aria-hidden="true">
-              <img src="/assets/work/ks-antarvan.webp" alt="" width="1120" height="700" loading="lazy" decoding="async">
-            </a>
-            <div class="gcard-cap glass glass-liquid">
-              <div class="gcard-text">
-                <p class="gcard-meta">Restaurant · Vesu, Surat</p>
-                <h3><a href="/work/ks-antarvan/">K&#x27;s Antarvan</a></h3>
-                <p class="gcard-sum">A website for a pure-vegetarian glasshouse restaurant, with live opening status and one-tap table booking.</p>
-              </div>
-              <a class="btn btn-glass btn-sm" href="/work/ks-antarvan/">Case study<span class="sr-only">: K&#x27;s Antarvan</span> <svg class="i" aria-hidden="true"><use href="#chev" /></svg></a>
-            </div>
-          </li>
-          <li class="gcard" data-gcard>
-            <a class="gcard-shot" href="/work/the-cakesmith/" tabindex="-1" aria-hidden="true">
-              <img src="/assets/work/the-cakesmith.webp" alt="" width="1120" height="700" loading="lazy" decoding="async">
-            </a>
-            <div class="gcard-cap glass glass-liquid">
-              <div class="gcard-text">
-                <p class="gcard-meta">Bakery · Vesu, Surat</p>
-                <h3><a href="/work/the-cakesmith/">The Cakesmith</a></h3>
-                <p class="gcard-sum">A website for a designer, fully eggless cake studio that turns browsing into custom cake orders.</p>
-              </div>
-              <a class="btn btn-glass btn-sm" href="/work/the-cakesmith/">Case study<span class="sr-only">: The Cakesmith</span> <svg class="i" aria-hidden="true"><use href="#chev" /></svg></a>
-            </div>
-          </li>
-          <li class="gcard" data-gcard>
-            <a class="gcard-shot" href="/work/greenlands/" tabindex="-1" aria-hidden="true">
-              <img src="/assets/work/greenlands.webp" alt="" width="1120" height="700" loading="lazy" decoding="async">
-            </a>
-            <div class="gcard-cap glass glass-liquid">
-              <div class="gcard-text">
-                <p class="gcard-meta">Landscaping services · Mumbai</p>
-                <h3><a href="/work/greenlands/">GreenLands</a></h3>
-                <p class="gcard-sum">A multi-page website for a Mumbai landscaping firm founded in 1940 — with a page for every service and online booking.</p>
-              </div>
-              <a class="btn btn-glass btn-sm" href="/work/greenlands/">Case study<span class="sr-only">: GreenLands</span> <svg class="i" aria-hidden="true"><use href="#chev" /></svg></a>
-            </div>
-          </li>
+            <li class="wi" data-img="/assets/work/maybac-cafe.webp" data-cap="Maybac" data-live="https://maybac-cafe.vercel.app/" data-host="maybac-cafe.vercel.app" data-alt="Home page of the Maybac website">
+              <a class="wi-link" href="/work/maybac-cafe/">
+                <span class="wi-thumb crop" aria-hidden="true"><img src="/assets/work/maybac-cafe.webp" alt="" width="1120" height="700" loading="lazy" decoding="async"></span>
+                <span class="wi-name">Maybac</span>
+                <span class="wi-meta">Café &amp; pâtisserie, Vesu, Surat</span>
+              </a>
+              <p class="wi-sum">A four-page website for a luxury café and pâtisserie, built around its signature dessert, the Sleeping Teddy.</p>
+            </li>
+            <li class="wi" data-img="/assets/work/ks-antarvan.webp" data-cap="K&#x27;s Antarvan" data-live="https://ks-antarvan.vercel.app/" data-host="ks-antarvan.vercel.app" data-alt="Home page of the K&#x27;s Antarvan website">
+              <a class="wi-link" href="/work/ks-antarvan/">
+                <span class="wi-thumb crop" aria-hidden="true"><img src="/assets/work/ks-antarvan.webp" alt="" width="1120" height="700" loading="lazy" decoding="async"></span>
+                <span class="wi-name">K&#x27;s Antarvan</span>
+                <span class="wi-meta">Restaurant, Vesu, Surat</span>
+              </a>
+              <p class="wi-sum">A website for a pure-vegetarian glasshouse restaurant, with live opening status and one-tap table booking.</p>
+            </li>
+            <li class="wi" data-img="/assets/work/the-cakesmith.webp" data-cap="The Cakesmith" data-live="https://the-cakesmith-surat.vercel.app/" data-host="the-cakesmith-surat.vercel.app" data-alt="Home page of the The Cakesmith website">
+              <a class="wi-link" href="/work/the-cakesmith/">
+                <span class="wi-thumb crop" aria-hidden="true"><img src="/assets/work/the-cakesmith.webp" alt="" width="1120" height="700" loading="lazy" decoding="async"></span>
+                <span class="wi-name">The Cakesmith</span>
+                <span class="wi-meta">Bakery, Vesu, Surat</span>
+              </a>
+              <p class="wi-sum">A website for a designer, fully eggless cake studio that turns browsing into custom cake orders.</p>
+            </li>
+            <li class="wi" data-img="/assets/work/greenlands.webp" data-cap="GreenLands" data-live="https://greenlands-lac.vercel.app/" data-host="greenlands-lac.vercel.app" data-alt="Home page of the GreenLands website">
+              <a class="wi-link" href="/work/greenlands/">
+                <span class="wi-thumb crop" aria-hidden="true"><img src="/assets/work/greenlands.webp" alt="" width="1120" height="700" loading="lazy" decoding="async"></span>
+                <span class="wi-name">GreenLands</span>
+                <span class="wi-meta">Landscaping services, Mumbai</span>
+              </a>
+              <p class="wi-sum">A multi-page website for a Mumbai landscaping firm founded in 1940, with a page for every service and online booking.</p>
+            </li>
 <!-- /build:gallery -->
-        </ul>
-        <div class="wrap gallery-ui">
-          <a class="link-more" href="/work/">See all 13 live sites <svg class="i" aria-hidden="true"><use href="#chev" /></svg></a>
-          <div class="gallery-nav">
-            <div class="dots glass glass-liquid" role="group" aria-label="Choose a case study" data-dots></div>
-            <button class="paddle glass glass-liquid" type="button" data-dir="-1" aria-label="Previous case study"><svg class="i" aria-hidden="true"><use href="#chev-l" /></svg></button>
-            <button class="paddle glass glass-liquid" type="button" data-dir="1" aria-label="Next case study"><svg class="i" aria-hidden="true"><use href="#chev" /></svg></button>
-          </div>
+          </ol>
         </div>
+        <p class="sec-more"><a class="link" href="/work/">See all 13 live sites</a></p>
       </div>
     </section>
 
-    <!-- ============ 4. WHY SYNTHWORKS ============ -->
-    <section class="sec t-dark why" id="why" data-theme="dark" aria-labelledby="whyTitle">
-      <div class="bloom-field" aria-hidden="true"><span class="bloom b2"></span><span class="bloom b3"></span></div>
+    <!-- 4. Why Synthworks: the ink band -->
+    <section class="sec band-ink why" id="why" data-theme="dark" aria-labelledby="whyTitle">
       <div class="wrap">
-        <p class="statement" data-scrub="fill" aria-hidden="true">Impossible to ignore.</p>
-        <div class="sec-head">
-          <h2 id="whyTitle">Why Synthworks.</h2>
-          <div class="sec-side">
-            <p><b>A small studio, on purpose.</b> We take on a few projects at a time, so each one gets proper attention.</p>
-          </div>
+        <div class="split-head">
+          <h2 id="whyTitle">A small studio, on purpose.</h2>
+          <p class="lead">We take on a few projects at a time, so each one gets proper attention.</p>
         </div>
-        <ul class="stats">
-          <li class="stat glass">
-            <p class="stat-num">13</p>
-            <p class="stat-label"><b>live websites</b> for cafés, restaurants and local brands — most in Surat.</p>
-          </li>
-          <li class="stat glass">
-            <p class="stat-num">0</p>
-            <p class="stat-label"><b>templates.</b> Every site and design is made from scratch for your business.</p>
-          </li>
-          <li class="stat glass">
-            <p class="stat-num">2–5<small>wks</small></p>
-            <p class="stat-label"><b>from approved plan to launch</b> for most small-business websites.</p>
-          </li>
-          <li class="stat glass">
-            <p class="stat-num">1</p>
-            <p class="stat-label"><b>person from first call to launch</b> — you talk directly to the one doing the work.</p>
-          </li>
+        <ul class="facts">
+          <li><p class="fact-num">13</p><p class="fact-text"><b>Live websites</b> for cafés, restaurants and local brands, most in Surat.</p></li>
+          <li><p class="fact-num">0</p><p class="fact-text"><b>Templates.</b> Every site and design is made from scratch for your business.</p></li>
+          <li><p class="fact-num">2 to 5 <small>weeks</small></p><p class="fact-text"><b>From approved plan to launch</b> for most small-business websites.</p></li>
+          <li><p class="fact-num">1</p><p class="fact-text"><b>Person from first call to launch.</b> You talk directly to the one doing the work.</p></li>
         </ul>
 <!-- build:testimonials -->
 
@@ -337,33 +286,27 @@
       </div>
     </section>
 
-    <!-- ============ 5. HOW IT WORKS ============ -->
-    <section class="sec t-light" id="process" data-theme="light" aria-labelledby="processTitle">
+    <!-- 5. How it works: four stages on one construction line -->
+    <section class="sec sec-process" id="process" data-theme="light" aria-labelledby="processTitle">
       <div class="wrap">
-        <div class="sec-head">
+        <div class="split-head">
           <h2 id="processTitle">From first call to launch.</h2>
-          <div class="sec-side">
-            <p><b>Four steps, no surprises.</b> You sign off each one before we move on.</p>
-          </div>
+          <p class="lead">Four steps, no surprises. You sign off each one before we move on.</p>
         </div>
-        <ol class="steps" data-scrub="rail">
+        <ol class="steps">
           <li>
-            <span class="step-dot glass" aria-hidden="true">1</span>
             <h3>Free consultation</h3>
             <p>A call about your business, your customers and what the website or campaign needs to do.</p>
           </li>
           <li>
-            <span class="step-dot glass" aria-hidden="true">2</span>
             <h3>Plan and quote</h3>
-            <p>Scope, timeline, milestones and a fixed price — in writing, before any work begins.</p>
+            <p>Scope, timeline, milestones and a fixed price, in writing, before any work begins.</p>
           </li>
           <li>
-            <span class="step-dot glass" aria-hidden="true">3</span>
             <h3>Design and build</h3>
             <p>Made from scratch. You review every milestone with the person doing the work.</p>
           </li>
           <li>
-            <span class="step-dot glass" aria-hidden="true">4</span>
             <h3>Launch and support</h3>
             <p>We test every page, link and form, go live, and fix anything that comes up after.</p>
           </li>
@@ -371,18 +314,39 @@
       </div>
     </section>
 
-    <!-- ============ 6. FINAL CTA — one clear next step ============ -->
-    <section class="sec t-dark contact" id="contact" data-theme="dark" aria-labelledby="contactTitle">
-      <div class="bloom-field" aria-hidden="true"><span class="bloom b1"></span><span class="bloom b2"></span><span class="bloom b3"></span></div>
-      <div class="wrap">
-        <div class="sec-head">
+    <!-- 6. The close: the enquiry on a sheet, the numbers beside it -->
+    <section class="sec sec-contact" id="contact" data-theme="light" aria-labelledby="contactTitle">
+      <div class="wrap contact-grid">
+        <div class="contact-head">
           <h2 id="contactTitle">Let’s make you impossible to ignore.</h2>
-          <div class="sec-side">
-            <p><b>The first consultation is free.</b> Share a few details and we will reply the way you prefer — call, WhatsApp or email.</p>
+          <p class="lead">The first consultation is free. Share a few details and we will reply the way you prefer: call, WhatsApp or email.</p>
+          <div class="contact-side">
+            <h3>Prefer to talk?</h3>
+<!-- build:contact-side -->
+            <dl class="reach">
+              <div>
+                <dt>Call</dt>
+                <dd><a href="tel:+919426733661" data-track="call_contact">+91 94267 33661</a></dd>
+              </div>
+              <div>
+                <dt>Or call</dt>
+                <dd><a href="tel:+919898062917" data-track="call_contact">+91 98980 62917</a></dd>
+              </div>
+              <div>
+                <dt>WhatsApp</dt>
+                <dd><a href="https://wa.me/919426733661?text=Hi%20Synthworks%2C%20I%20would%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener" data-track="whatsapp_contact">Message us<span class="sr-only"> on WhatsApp (opens WhatsApp)</span></a></dd>
+              </div>
+              <div>
+                <dt>Email</dt>
+                <dd><a href="mailto:synthworks1303@gmail.com" data-track="email_contact">synthworks1303<wbr>@gmail.com</a>
+                  <button class="link-btn" id="copyEmail" type="button" data-copy="synthworks1303@gmail.com">Copy</button></dd>
+              </div>
+            </dl>
+            <p class="sr-only" role="status" id="copyStatus"></p>
+<!-- /build:contact-side -->
           </div>
         </div>
-        <div class="contact-grid">
-          <div>
+        <div class="sheet crop">
 <!-- build:form -->
           <form class="enquiry" id="enquiry" action="mailto:synthworks1303@gmail.com" method="post" enctype="text/plain" novalidate
             data-endpoint="" data-key="" data-email="synthworks1303@gmail.com" data-wa="919426733661">
@@ -412,7 +376,7 @@
               </div>
               <div class="field">
                 <label for="f-budget">Estimated budget</label>
-                <select id="f-budget" name="budget"><option value="">Choose a range (optional)</option><option value="under-25k">Under ₹25,000</option><option value="25k-50k">₹25,000 – ₹50,000</option><option value="50k-1l">₹50,000 – ₹1,00,000</option><option value="1l-plus">Above ₹1,00,000</option><option value="monthly">Monthly retainer</option><option value="not-sure">Not sure yet</option></select>
+                <select id="f-budget" name="budget"><option value="">Choose a range (optional)</option><option value="under-25k">Under ₹25,000</option><option value="25k-50k">₹25,000 to ₹50,000</option><option value="50k-1l">₹50,000 to ₹1,00,000</option><option value="1l-plus">Above ₹1,00,000</option><option value="monthly">Monthly retainer</option><option value="not-sure">Not sure yet</option></select>
               </div>
               <fieldset class="field">
                 <legend>Best way to reach you</legend>
@@ -439,39 +403,13 @@
           </form>
           <div class="enquiry enquiry-done" id="enquiryDone" hidden tabindex="-1" role="status"></div>
 <!-- /build:form -->
-          </div>
-          <div class="contact-side glass">
-            <h3>Prefer to talk?</h3>
-<!-- build:contact-side -->
-            <dl class="reach">
-              <div>
-                <dt>Call</dt>
-                <dd><a href="tel:+919426733661" data-track="call_contact">+91 94267 33661</a></dd>
-              </div>
-              <div>
-                <dt>Or call</dt>
-                <dd><a href="tel:+919898062917" data-track="call_contact">+91 98980 62917</a></dd>
-              </div>
-              <div>
-                <dt>WhatsApp</dt>
-                <dd><a href="https://wa.me/919426733661?text=Hi%20Synthworks%2C%20I%20would%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener" data-track="whatsapp_contact">Message us<span class="sr-only"> on WhatsApp (opens WhatsApp)</span></a></dd>
-              </div>
-              <div>
-                <dt>Email</dt>
-                <dd><a href="mailto:synthworks1303@gmail.com" data-track="email_contact">synthworks1303<wbr>@gmail.com</a>
-                  <button class="link-btn" id="copyEmail" type="button" data-copy="synthworks1303@gmail.com">Copy</button></dd>
-              </div>
-            </dl>
-            <p class="sr-only" role="status" id="copyStatus"></p>
-<!-- /build:contact-side -->
-          </div>
         </div>
       </div>
     </section>
   </main>
 
 <!-- build:footer -->
-  <footer class="footer t-paper" data-theme="light">
+  <footer class="footer proof" data-theme="light">
     <div class="wrap">
       <div class="footer-cols">
         <div class="footer-brand">
@@ -524,7 +462,7 @@
   </footer>
 <!-- /build:footer -->
 
-  <script src="/js/main.js?v=101" defer></script>
+  <script src="/js/main.js?v=104" defer></script>
 </body>
 
 </html>
