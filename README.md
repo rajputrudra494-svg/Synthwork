@@ -8,38 +8,25 @@ A static, front-end-only site: plain HTML, CSS and JavaScript with no build step
 
 ## The idea
 
-**Deep-water blue, boldly laid out.** One blue family built from the reference colours (`#011425`, `#1F4959`,
-`#5C7C89`, `#242424`, `#FFFFFF`) and extended into shades and tints — abyss, deep, teal, steel, slate, sky, ice,
-frost, mist — with a light touch of gradient between neighbouring steps. No other hues. The whole range is on
-show: each chapter sits on its own step (mist hero, deep statement, frost services, sky process, ice about, abyss
-contact), and cards and tiles use solid fills from across the scale (`.f-frost` … `.f-deep`), each setting its own
-readable text colour. Colour-blocked chapters, giant mixed type
-(heavy condensed grotesk + a serif italic), hard outlines with offset shadows, stickers and tape. The loudness lives
-in colour, scale and layering; the motion stays calm — one ease-out curve, one travel distance, each element
-reveals once. No WebGL, no custom cursor, no scroll hijacking.
+**Apple-grade calm, in liquid glass.** Big fragment headlines, dark and light bands that alternate, one lead
+sentence per section, and the real client screenshots doing the talking. Glass is the floating layer (nav, captions,
+controls, panels over rich backgrounds); content stays solid.
 
-- **Loader** — simple and short: the logo mark draws itself, the name rises and a thin line fills while the fonts
-  and the first hero image load (at least 1.3 s, never more than ~2.6 s), then the sheet lifts into the hero. It plays
-  once per visit (`?intro` replays it), a click or Esc ends it, and it never runs with reduced motion.
-- **Dock** — the nav lives in a pill at the bottom of the screen: chapters (a mist pill slides under the current one), the
-  light/dark toggle and "Get a call". Icons only on phones.
-- **Light / dark** — follows the device the first time, then remembers the choice. The switch grows as a circle
-  from the button where View Transitions are supported, and is instant elsewhere.
-- **Hero** — the headline rises line by line, three real client sites land like taped prints on a slate sun beside a teal arch, with a
-  spinning "13 live sites" sticker, a starburst and a badge whose logo draws itself in.
-- **Motion layer** — section headings rise word by word; project rows slide in and re-sort with a fade when filtered; the hero prints
-  and contact rings drift with gentle parallax; cards tilt a few degrees toward the pointer and buttons lean toward it
-  (mouse only); a blue progress line runs across the top; the footer wordmark waves on hover.
-- **Tapes** — two crossing marquee bands (client names / what we make); slow, pause on hover, still with reduced motion.
-- **Problem** — the statement's words ink in as you read.
-- **Services** — a bento of six tinted cards; the web card's mini-browser builds itself on hover.
-- **Work** — a curated project index, not a wall of screenshots: filter chips (All, Cafés, Restaurants, Bakery &
-  desserts, Brands), then one numbered row per site with name, one-line description and tag; each row opens the live
-  site. With a mouse, hovering a row washes it blue and a small preview of the site floats beside the cursor; on touch
-  screens each row carries a small thumbnail instead. A "your site goes here" call to action closes the section.
-- **Process** — an ice-to-steel rail fills as you scroll and each step lights up as the rail reaches it.
-- **About**, then **Contact** in ink: tap-to-call cards, copy-email, the call-back email and India time, and a
-  footer wordmark with every letter in its own shade of blue.
+- **Colour — four, and nothing else:** Graphite `#1D1D1F`, Steel `#6E6E73`, White `#FFFFFF`, Signal Blue
+  `#2457D6`. Every other tone is a `color-mix()` of these (paper band, secondary text on dark, blue on dark) or one of
+  them at lower alpha. Blue is for actions, links and highlights only. Form errors use a blue rim and marker, not red.
+- **Type** — Inter with optical sizing, one limited scale (display, h2, h3, lead, body, small) defined as tokens at
+  the top of `styles.css`. Negative tracking on large sizes, near zero on body.
+- **Liquid glass** — `.glass` draws the material on `::before` (blur + saturation + rim light) and a pointer-following
+  specular on `::after`. In Chromium, `.glass-liquid` also refracts what is behind it through the `#lg-refract` SVG
+  filter in the sprite. Falls back to frosted glass elsewhere, solid with `prefers-reduced-transparency`.
+- **Motion** — hero copy rises into focus on load; below the fold, blocks reveal as they enter and section headlines
+  wipe up. The hero display settles flat as you scroll (a lid opening), "Impossible to ignore." fills with light, the
+  process rail draws itself, gallery cards ease to full size at centre. Cross-page view transitions. All of it is off
+  with `prefers-reduced-motion`, and nothing is hidden without JavaScript.
+- **Home page order (from the audit)** — hero (one headline, one sentence, two actions), services, selected work,
+  why Synthworks, how it works, testimonials (hidden until real ones exist), final call to action with the form,
+  footer. Packages and FAQ live on `/services/` and `/contact/`.
 
 ## Pages
 
@@ -47,7 +34,7 @@ Built to the website audit (clarity, proof, conversion, SEO):
 
 | URL | What it is |
 | --- | --- |
-| `/` | Home: clear headline + "Impossible to ignore" brand line, 8 services, 4 case studies, all 13 sites, packages, process + what to expect, team, FAQ, enquiry form |
+| `/` | Home: hero, 8 services, 4 case studies, why Synthworks, process, enquiry form |
 | `/services/` | All services, packages, what to expect, FAQ |
 | `/services/<slug>/` | One page per service: the problem, who it's for, deliverables, related work, timeline, pricing guidance, FAQ, enquiry button |
 | `/work/` | Case studies + every live site with filters |
@@ -55,7 +42,7 @@ Built to the website audit (clarity, proof, conversion, SEO):
 | `/contact/` | The enquiry form (`?service=seo` pre-selects a service) |
 | `404.html`, `sitemap.xml`, `robots.txt` | Generated |
 
-One primary call to action everywhere: **Book a free consultation**.
+One primary call to action everywhere: **Discuss your project**.
 
 ## How it's built
 
@@ -89,7 +76,7 @@ and commit the output. No dependencies beyond Python 3.
 - **Analytics:** turn on Web Analytics in the Vercel dashboard and set `SITE['vercel_analytics'] = True`. CTA clicks
   (`data-track`), form starts, invalid attempts and submissions are sent as events (and to `window.dataLayer` if you
   add Google Tag Manager).
-- **Colours and fonts:** the blue scale and themes are at the top of `styles.css`.
+- **Colours, type and glass:** tokens are at the top of `styles.css`. Sections pick a theme with `t-light`, `t-paper` or `t-dark`.
 - **After changing CSS or JS**, bump `SITE['asset_v']` in `tools/content.py` and rebuild (it updates every `?v=`).
 
 ## Files
@@ -98,8 +85,8 @@ and commit the output. No dependencies beyond Python 3.
 | --- | --- |
 | `index.html` | Home page (hand-written, with generated blocks) |
 | `services/`, `work/`, `contact/`, `404.html` | Generated pages |
-| `styles.css` | All styling. Colour, type and motion tokens are at the top |
-| `js/main.js` | Loader, theme, reveals, scroll states, work filters, enquiry form, tracking hooks (no libraries) |
+| `styles.css` | All styling. Colour and type tokens are at the top |
+| `js/main.js` | Motion layer, header, glass light, gallery, work filters, enquiry form, copy email, tracking hooks (no libraries) |
 | `tools/` | Content and the page generator |
 | `vercel.json` | Trailing-slash URLs and cache headers |
 | `assets/work/` | Portfolio screenshots (16:10, `.webp`) |
@@ -107,16 +94,11 @@ and commit the output. No dependencies beyond Python 3.
 
 ## Performance and accessibility
 
-- Everything animates `transform`/`opacity` only; one passive scroll listener does cheap class toggles in a single rAF.
-- Content is never hidden without JS: reveal states only apply when the head script adds `html.motion`, and if
-  `main.js` fails to load the head script removes it again after 3.5 s. The project list, FAQ (`<details>`) and form
-  are plain HTML.
-- `prefers-reduced-motion` removes travel, the marquee, the word fill and the intro; everything is shown in place.
-- Hover effects only run on `(hover: hover) and (pointer: fine)`; touch gets the same content without them.
-- The theme is set in a head script before first paint, so there's no light-to-dark flash on load.
-- The loader waits for real work (fonts, first hero image), has a hard cap, and never hides the page from no-JS visitors.
-- Skip link, visible focus, a labelled theme button (`aria-pressed`), `aria-current` on the active dock link, and
-  `prefers-reduced-transparency` support.
+- Scroll reveals are added by JavaScript, so nothing starts hidden without it (and a 2.5s safety net shows everything
+  if the script fails). The project list, FAQ (`<details>`) and form are plain HTML; the form falls back to `mailto:`.
+- `prefers-reduced-motion` turns off all animation, scroll scrubbing and smooth scrolling.
+- Text and button colours meet WCAG AA contrast on both light and dark bands.
+- Skip link, visible focus, a labelled menu button (`aria-expanded`), labelled form fields with inline errors.
 
 ## Run locally
 
@@ -124,5 +106,5 @@ and commit the output. No dependencies beyond Python 3.
 python -m http.server 5178
 ```
 
-Then open http://localhost:5178 (add `?intro` to replay the loader). If that port is busy, use any other port,
+Then open http://localhost:5178. If that port is busy, use any other port,
 for example `python -m http.server 5180`.

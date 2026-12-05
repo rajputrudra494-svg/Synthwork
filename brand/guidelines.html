@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Synthworks — Brand Guidelines</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&display=block" rel="stylesheet">
+<style>
+  @page { size: 297mm 210mm; margin: 0; }
+  :root {
+    --graphite: #1D1D1F; --steel: #6E6E73; --white: #FFFFFF; --blue: #2457D6;
+    --paper: #F6F6F6; --fog: #AFAFB0; --lift: #8AABEF; --press: #244DB2; --mist: #E8EFFD; --graphite-2: #333435;
+    --line: rgba(29, 29, 31, .12);
+    --f: 'Inter', -apple-system, 'Segoe UI', sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font: 400 10.5pt/1.5 var(--f); color: var(--graphite); background: #888; letter-spacing: -0.01em; font-optical-sizing: auto; }
+  .page {
+    position: relative; overflow: hidden;
+    width: 297mm; height: 210mm; padding: 18mm 20mm 16mm;
+    background: var(--white); page-break-after: always; break-after: page;
+    display: flex; flex-direction: column;
+  }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+  .dark { background: var(--graphite); color: var(--white); }
+  .paper { background: var(--paper); }
+
+  /* running chrome */
+  .top { display: flex; justify-content: space-between; align-items: center; font-size: 8pt; color: var(--steel); letter-spacing: 0; }
+  .dark .top { color: var(--fog); }
+  .top .lg { height: 5.5mm; color: var(--graphite); }
+  .dark .top .lg { color: var(--white); }
+  .foot { position: absolute; left: 20mm; right: 20mm; bottom: 9mm; display: flex; justify-content: space-between; font-size: 7.5pt; color: var(--steel); }
+  .dark .foot { color: var(--fog); }
+
+  h1 { font-size: 46pt; line-height: 1.02; letter-spacing: -0.045em; font-weight: 700; }
+  h2 { font-size: 30pt; line-height: 1.04; letter-spacing: -0.04em; font-weight: 700; }
+  h3 { font-size: 12.5pt; line-height: 1.25; letter-spacing: -0.02em; font-weight: 650; }
+  .num { font-size: 9pt; font-weight: 600; color: var(--blue); letter-spacing: 0; margin-bottom: 4mm; }
+  .dark .num { color: var(--lift); }
+  .lead { font-size: 13pt; line-height: 1.4; letter-spacing: -0.02em; font-weight: 500; color: var(--steel); max-width: 120mm; }
+  .lead b { color: var(--graphite); font-weight: 650; }
+  .dark .lead { color: var(--fog); }
+  .dark .lead b { color: var(--white); }
+  .small { font-size: 8.5pt; color: var(--steel); }
+  .dark .small { color: var(--fog); }
+  .head { display: grid; grid-template-columns: 1.2fr 1fr; gap: 14mm; align-items: end; margin: 12mm 0 10mm; }
+  .grow { flex: 1; min-height: 0; }
+  svg.lg, svg.mk { display: block; }
+
+  /* cover */
+  .cover { padding: 20mm 22mm; }
+  .bloom { position: absolute; border-radius: 50%; filter: blur(30px); pointer-events: none; }
+  .cover .bloom.a { width: 190mm; height: 190mm; right: -60mm; top: -70mm; background: radial-gradient(closest-side, rgba(36, 87, 214, .55), transparent); }
+  .cover .bloom.b { width: 150mm; height: 150mm; left: -50mm; bottom: -80mm; background: radial-gradient(closest-side, rgba(36, 87, 214, .35), transparent); }
+  .cover-logo { position: relative; width: 150mm; color: var(--white); margin-top: auto; }
+  .cover-meta { position: relative; display: flex; justify-content: space-between; align-items: end; margin-top: 18mm; padding-top: 6mm; border-top: 1px solid rgba(255,255,255,.16); }
+  .cover-meta h1 { font-size: 30pt; }
+  .cover-meta p { color: var(--fog); font-size: 9.5pt; text-align: right; }
+
+  /* glass */
+  .glass {
+    position: relative; border-radius: 6mm;
+    background: linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,.04) 50%), rgba(255,255,255,.07);
+    -webkit-backdrop-filter: blur(14px) saturate(1.6); backdrop-filter: blur(14px) saturate(1.6);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.36), inset 0 0 0 1px rgba(255,255,255,.12), 0 10mm 20mm -10mm rgba(29,29,31,.8);
+  }
+
+  /* contents */
+  .toc { list-style: none; columns: 2; column-gap: 12mm; margin-top: 8mm; }
+  .toc li { display: flex; gap: 6mm; padding: 3.2mm 0; border-top: 1px solid var(--line); break-inside: avoid; font-weight: 500; }
+  .toc li span { width: 8mm; color: var(--blue); font-weight: 600; }
+
+  /* logo pages */
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6mm; }
+  .tile { border-radius: 5mm; display: grid; place-items: center; position: relative; }
+  .tile.light { background: var(--white); box-shadow: inset 0 0 0 1px var(--line); }
+  .tile.paper { background: var(--paper); }
+  .tile.dark { background: var(--graphite); color: var(--white); }
+  .tile.blue { background: var(--blue); color: var(--white); }
+  .tile .cap { position: absolute; left: 5mm; bottom: 4mm; font-size: 7.5pt; color: var(--steel); }
+  .tile.dark .cap, .tile.blue .cap { color: rgba(255,255,255,.7); }
+  .specs { list-style: none; display: grid; gap: 0; }
+  .specs li { display: grid; grid-template-columns: 38mm 1fr; }
+  .specs[style*="--c"] li { grid-template-columns: 56mm 1fr; }
+  .specs li { gap: 4mm; padding: 2.6mm 0; border-top: 1px solid var(--line); font-size: 9.5pt; }
+  .specs li b { font-weight: 600; }
+  .specs li span { color: var(--steel); }
+
+  /* misuse */
+  .dont { display: grid; gap: 2.5mm; }
+  .dont .tile { height: 34mm; }
+  .dont p { font-size: 8.5pt; color: var(--steel); display: flex; gap: 2mm; }
+  .dont p::before { content: "×"; display: inline-grid; place-items: center; width: 4mm; height: 4mm; border-radius: 50%; background: var(--graphite); color: var(--white); font-size: 7pt; font-weight: 700; flex: none; margin-top: .4mm; }
+  .do p::before { content: ""; background: var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.2 8.4l2.4 2.4 5.2-5.4' fill='none' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 80% no-repeat; }
+
+  /* colour */
+  .swatches { display: grid; grid-template-columns: 1.25fr 1fr 1fr 1fr; gap: 5mm; height: 100mm; }
+  .sw { border-radius: 5mm; padding: 6mm; display: flex; flex-direction: column; }
+  .sw h3 { font-size: 15pt; }
+  .sw .role { font-size: 8.5pt; margin-top: 1mm; opacity: .8; }
+  .sw dl { margin-top: auto; display: grid; grid-template-columns: 11mm 1fr; gap: 1mm 3mm; font-size: 8.5pt; font-variant-numeric: tabular-nums; }
+  .sw dt { opacity: .65; }
+  .ratio { display: flex; height: 9mm; border-radius: 3mm; overflow: hidden; margin-top: 7mm; box-shadow: inset 0 0 0 1px var(--line); }
+  .ratio div { display: flex; align-items: center; padding-left: 3mm; font-size: 7.5pt; font-weight: 600; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 9pt; font-variant-numeric: tabular-nums; }
+  th { text-align: left; font-weight: 600; font-size: 8pt; color: var(--steel); padding: 0 3mm 2mm 0; }
+  td { padding: 2.4mm 3mm 2.4mm 0; border-top: 1px solid var(--line); vertical-align: middle; }
+  .chip { display: inline-block; width: 7mm; height: 7mm; border-radius: 2mm; vertical-align: middle; margin-right: 2.5mm; box-shadow: inset 0 0 0 1px var(--line); }
+  .pair { display: inline-grid; place-items: center; width: 22mm; height: 8mm; border-radius: 2mm; font-weight: 650; font-size: 9pt; }
+  .pass { font-weight: 650; color: var(--blue); }
+  .fail { font-weight: 650; color: var(--graphite); text-decoration: line-through; text-decoration-color: var(--steel); }
+
+  /* type */
+  .type-hero { font-size: 96pt; font-weight: 700; letter-spacing: -0.05em; line-height: .9; }
+  .scale td:first-child { width: 20mm; color: var(--steel); font-size: 8pt; }
+  .scale td:last-child { width: 44mm; color: var(--steel); font-size: 8pt; }
+
+  /* glass page */
+  .glass-stage { position: relative; border-radius: 6mm; background: var(--graphite); overflow: hidden; height: 100%; padding: 10mm; display: grid; place-items: center; }
+  .glass-stage .bloom.a { width: 120mm; height: 120mm; left: -20mm; top: -40mm; background: radial-gradient(closest-side, rgba(36,87,214,.85), transparent); filter: blur(10px); }
+  .glass-stage .bloom.b { width: 90mm; height: 90mm; right: -20mm; bottom: -40mm; background: radial-gradient(closest-side, rgba(138,171,239,.6), transparent); filter: blur(10px); }
+  .pill { position: relative; display: flex; align-items: center; gap: 6mm; padding: 3mm 3mm 3mm 6mm; border-radius: 99px; color: var(--white); font-size: 8.5pt; }
+  .pill .lg { height: 6mm; color: var(--white); margin-right: 8mm; }
+  .pill .btn { background: var(--blue); padding: 2mm 4.5mm; border-radius: 99px; font-weight: 600; box-shadow: inset 0 1px 0 rgba(255,255,255,.38); }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+  .duo figure { position: relative; border-radius: 4mm; overflow: hidden; }
+  .duo img { display: block; width: 100%; aspect-ratio: 16/10; object-fit: cover; object-position: top; }
+  .duo .tone img { filter: grayscale(1) contrast(1.04) brightness(.8); }
+  .duo .tone::after { content: ""; position: absolute; inset: 0; background: linear-gradient(160deg, #2457D6, #244DB2); mix-blend-mode: color; opacity: .5; }
+  .duo figcaption { position: absolute; left: 3mm; bottom: 3mm; font-size: 7.5pt; color: var(--white); background: rgba(29,29,31,.6); padding: 1mm 2.5mm; border-radius: 99px; z-index: 1; }
+
+  /* ui */
+  .btns { display: flex; gap: 4mm; align-items: center; flex-wrap: wrap; }
+  .b { display: inline-flex; align-items: center; height: 11mm; padding: 0 6mm; border-radius: 99px; font-weight: 600; font-size: 10pt; letter-spacing: -0.015em; }
+  .b.primary { background: var(--blue); color: var(--white); box-shadow: inset 0 1px 0 rgba(255,255,255,.38), 0 4mm 8mm -4mm rgba(36,87,214,.8); }
+  .b.glassy { background: rgba(255,255,255,.08); color: var(--white); box-shadow: inset 0 1px 0 rgba(255,255,255,.34), inset 0 0 0 1px rgba(255,255,255,.22); }
+  .b.quiet { color: var(--graphite); box-shadow: inset 0 0 0 1px rgba(29,29,31,.22); }
+  .more { color: var(--blue); font-weight: 500; }
+  .motion-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5mm; }
+  .motion-row div { padding: 5mm; border-radius: 4mm; background: var(--paper); }
+  .motion-row b { display: block; font-size: 16pt; letter-spacing: -0.03em; color: var(--blue); }
+  .curve { display: block; width: 100%; height: 22mm; margin: 2mm 0; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="205 142 203 283" fill="currentColor"><path d="M295 145A95 95 0 0 0 310.72 334.35Z" /><path d="M302.28 232.65A95 95 0 0 1 318 422Z" /></symbol>
+  <symbol id="logo" viewBox="205 140 965 287" fill="currentColor"><path d="M295 145A95 95 0 0 0 310.72 334.35Z" /><path d="M302.28 232.65A95 95 0 0 1 318 422Z" /><text x="412" y="342" font-family="Inter, sans-serif" font-weight="600" font-size="110" textLength="753" lengthAdjust="spacingAndGlyphs">YNTHWORKS</text></symbol>
+</svg>
+
+<!-- 1 · COVER -->
+<section class="page dark cover">
+  <span class="bloom a"></span><span class="bloom b"></span>
+  <div class="top" style="position:relative"><span>Synthworks</span><span>Brand guidelines</span></div>
+  <svg class="lg cover-logo" viewBox="0 0 965 287"><use href="#logo" /></svg>
+  <div class="cover-meta">
+    <h1>Brand guidelines</h1>
+    <p>Logo · Colour · Type · Material · Motion<br>Version 1.0 — December 2026</p>
+  </div>
+</section>
+
+<!-- 2 · INTRO -->
+<section class="page">
+  <div class="top"><svg class="lg" viewBox="0 0 965 287"><use href="#logo" /></svg><span>Introduction</span></div>
+  <div class="head">
+    <div>
+      <p class="num">The brand in one line</p>
+      <h1>Impossible<br>to ignore.</h1>
+    </div>
+    <p class="lead"><b>Synthworks builds websites, brand creatives and digital solutions</b> that help businesses strengthen their online presence. The brand looks the way the work should feel: calm, precise and confident — then impossible to look away from.</p>
+  </div>
+  <div class="grow"></div>
+  <ol class="toc">
+    <li><span>01</span>The logo</li>
+    <li><span>02</span>Construction</li>
+    <li><span>03</span>Clear space and minimum size</li>
+    <li><span>04</span>Colourways and misuse</li>
+    <li><span>05</span>Colour palette</li>
+    <li><span>06</span>Blends and accessibility</li>
+    <li><span>07</span>Typography</li>
+    <li><span>08</span>Liquid glass and imagery</li>
+    <li><span>09</span>Motion and interface</li>
+    <li><span>—</span>Asset files</li>
+  </ol>
+  <div class="foot"><span>Synthworks Brand Guidelines</span><span>02</span></div>
+</section>
+
+<!-- 3 · LOGO -->
+<section class="page">
+  <div class="top"><svg class="lg" viewBox="0 0 965 287"><use href="#logo" /></svg><span>01 · The logo</span></div>
+  <div class="head">
+    <div><p class="num">01 — The logo</p><h2>The mark is the S.</h2></div>
+    <p class="lead"><b>Two half-discs, one axis.</b> One opens left, one opens right, and together they draw the S — two halves that only work as one, the way a business and its digital presence should.</p>
+  </div>
+  <div class="two grow">
+    <div class="tile light"><svg class="lg" viewBox="0 0 965 287" style="width:100mm"><use href="#logo" /></svg><span class="cap">Primary lockup · Graphite on White</span></div>
+    <div class="tile dark"><svg class="lg" viewBox="0 0 965 287" style="width:100mm"><use href="#logo" /></svg><span class="cap">Reversed lockup · White on Graphite</span></div>
+  </div>
+  <div class="three" style="margin-top:6mm;height:38mm">
+    <div class="tile paper"><svg class="mk" viewBox="0 0 203 283" style="height:22mm"><use href="#mark" /></svg><span class="cap">Mark · app icons, avatars, favicon</span></div>
+    <div class="tile dark"><svg class="mk" viewBox="0 0 203 283" style="height:22mm"><use href="#mark" /></svg><span class="cap">Mark · reversed</span></div>
+    <div class="tile light" style="padding:5mm 6mm;place-items:start;align-content:center">
+      <p class="small" style="font-size:9pt;line-height:1.45"><b style="color:var(--graphite)">Use the lockup by default.</b> Use the mark alone only where the name is already present or space is square (favicon, social avatar, app icon). Never set "Synthworks" next to the lockup.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Synthworks Brand Guidelines</span><span>03</span></div>
+</section>
+
+<!-- 4 · CONSTRUCTION -->
+<section class="page">
+  <div class="top"><svg class="lg" viewBox="0 0 965 287"><use href="#logo" /></svg><span>02 · Construction</span></div>
+  <div class="head" style="margin-bottom:6mm">
+    <div><p class="num">02 — Construction</p><h2>Built from two circles.</h2></div>
+    <p class="lead"><b>Every proportion is fixed.</b> Always use the master files — never redraw the mark or retype the wordmark.</p>
+  </div>
+  <div style="display:grid;grid-template-columns:1.35fr 1fr;gap:10mm" class="grow">
+    <svg viewBox="150 60 1170 470" style="width:100%;height:100%" font-family="Inter, sans-serif">
+      <!-- guides -->
+      <line x1="150" y1="262" x2="1180" y2="262" stroke="#2457D6" stroke-width="1" stroke-dasharray="5 5" opacity=".7"/>
+      <line x1="150" y1="342" x2="1180" y2="342" stroke="#2457D6" stroke-width="1" stroke-dasharray="5 5" opacity=".7"/>
+      <line x1="150" y1="145" x2="420" y2="145" stroke="#6E6E73" stroke-width="1" stroke-dasharray="3 4"/>
+      <line x1="150" y1="422" x2="420" y2="422" stroke="#6E6E73" stroke-width="1" stroke-dasharray="3 4"/>
+      <!-- full circles -->
+      <circle cx="302.86" cy="239.68" r="95" fill="none" stroke="#6E6E73" stroke-width="1.2" stroke-dasharray="4 4"/>
+      <circle cx="310.14" cy="327.32" r="95" fill="none" stroke="#6E6E73" stroke-width="1.2" stroke-dasharray="4 4"/>
+      <!-- the mark -->
+      <g fill="#1D1D1F" opacity=".92"><path d="M295 145A95 95 0 0 0 310.72 334.35Z"/><path d="M302.28 232.65A95 95 0 0 1 318 422Z"/></g>
+      <text x="412" y="342" fill="#1D1D1F" font-weight="600" font-size="110" textLength="753" lengthAdjust="spacingAndGlyphs">YNTHWORKS</text>
+      <!-- axis -->
+      <line x1="287.5" y1="55" x2="326" y2="515" stroke="#2457D6" stroke-width="1.6"/>
+      <circle cx="302.86" cy="239.68" r="4" fill="#2457D6"/><circle cx="310.14" cy="327.32" r="4" fill="#2457D6"/>
+      <line x1="302.86" y1="239.68" x2="207.86" y2="239.68" stroke="#2457D6" stroke-width="1.4"/>
+      <text x="236" y="230" font-size="20" fill="#2457D6" font-weight="600">r</text>
+      <!-- labels -->
+      <text x="1185" y="268" font-size="17" fill="#2457D6">cap height</text>
+      <text x="1185" y="348" font-size="17" fill="#2457D6">baseline</text>
+      <text x="335" y="120" font-size="17" fill="#2457D6">axis 4.75°</text>
+    </svg>
+    <ul class="specs">
+      <li><b>Mark</b><span>Two half-discs of equal radius <b style="color:var(--graphite)">r</b> on one shared diameter axis.</span></li>
+      <li><b>Axis</b><span>Tilted 4.75° from vertical, top to the left — the S stands with a slight, deliberate lean.</span></li>
+      <li><b>Offset</b><span>Centres sit 0.92 r apart along the axis, so the halves overlap by 1.08 r and read as one form.</span></li>
+      <li><b>Mark height</b><span>2.92 r (top of the left half to the foot of the right half).</span></li>
+      <li><b>Wordmark</b><span>YNTHWORKS · Inter SemiBold (600), uppercase, tracked so the word spans 7.93 r.</span></li>
+      <li><b>Cap height</b><span>0.84 r — 29% of the mark’s height.</span></li>
+      <li><b>Alignment</b><span>Cap line at 42% and baseline at 71% of the mark’s height; the word starts 0.07 r right of the mark.</span></li>
+    </ul>
+  </div>
+  <div class="foot"><span>Synthworks Brand Guidelines</span><span>04</span></div>
+</section>
+
+<!-- 5 · CLEAR SPACE -->
+<section class="page paper">
+  <div class="top"><svg class="lg" viewBox="0 0 965 287"><use href="#logo" /></svg><span>03 · Clear space and minimum size</span></div>
+  <div class="head">
+    <div><p class="num">03 — Clear space and minimum size</p><h2>Give it room.</h2></div>
+    <p class="lead"><b>Clear space equals r</b> — the radius of one half-disc — on every side. Nothing else (text, edges, images, other logos) enters it.</p>
+  </div>
+  <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:10mm" class="grow">
+    <div class="tile light" style="height:100%">
+      <svg viewBox="100 40 1170 487" style="width:92%">
+        <rect x="110" y="50" width="1150" height="467" fill="#E8EFFD" rx="6"/>
+        <rect x="205" y="145" width="960" height="277" fill="#FFFFFF"/>
+        <g fill="#1D1D1F"><path d="M295 145A95 95 0 0 0 310.72 334.35Z"/><path d="M302.28 232.65A95 95 0 0 1 318 422Z"/>
+        <text x="412" y="342" font-family="Inter, sans-serif" font-weight="600" font-size="110" textLength="753" lengthAdjust="spacingAndGlyphs">YNTHWORKS</text></g>
+        <g fill="#2457D6" font-family="Inter, sans-serif" font-size="30" font-weight="600" text-anchor="middle">
+          <text x="157" y="295">r</text><text x="1212" y="295">r</text><text x="685" y="108">r</text><text x="685" y="482">r</text>
+        </g>
+      </svg>
+      <span class="cap">Clear space · r on all sides</span>
+    </div>
+    <div style="display:grid;gap:5mm;align-content:start">
+      <div class="tile light" style="height:36mm;grid-template-columns:auto auto;gap:8mm">
+        <svg class="lg" viewBox="0 0 965 287" style="width:25mm"><use href="#logo" /></svg>
+        <svg class="mk" viewBox="0 0 203 283" style="height:6mm"><use href="#mark" /></svg>
+        <span class="cap">Actual minimum sizes</span>
+      </div>
+      <ul class="specs">
+        <li><b>Lockup, print</b><span>25 mm wide minimum</span></li>
+        <li><b>Lockup, screen</b><span>96 px wide (34 px tall) minimum</span></li>
+        <li><b>Mark, print</b><span>6 mm tall minimum</span></li>
+        <li><b>Mark, screen</b><span>16 px tall minimum (favicon)</span></li>
+        <li><b>Below minimum</b><span>Switch to the mark alone — never shrink the wordmark further.</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Synthworks Brand Guidelines</span><span>05</span></div>
+</section>
+
+<!-- 6 · COLOURWAYS + MISUSE -->
+<section class="page">
+  <div class="top"><svg class="lg" viewBox="0 0 965 287"><use href="#logo" /></svg><span>04 · Colourways and misuse</span></div>
+  <div class="head" style="margin-bottom:7mm">
+    <div><p class="num">04 — Colourways and misuse</p><h2>One colour, always solid.</h2></div>
+    <p class="lead"><b>The logo is a single flat colour</b> — Graphite on light, White on dark or on Signal Blue. No gradients, effects or second colours.</p>
+  </div>
+  <div class="three" style="height:40mm;margin-bottom:7mm">
+    <div class="tile light"><svg class="lg" viewBox="0 0 965 287" style="width:62mm"><use href="#logo" /></svg><span class="cap">Graphite on White / Paper</span></div>
+    <div class="tile dark"><svg class="lg" viewBox="0 0 965 287" style="width:62mm"><use href="#logo" /></svg><span class="cap">White on Graphite</span></div>
+    <div class="tile blue"><svg class="lg" viewBox="0 0 965 287" style="width:62mm"><use href="#logo" /></svg><span class="cap">White on Signal Blue (sparingly)</span></div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:4mm">
+    <div class="dont"><div class="tile paper"><svg class="lg" viewBox="0 0 965 287" style="width:30mm;transform:scaleX(1.45)"><use href="#logo" /></svg></div><p>Don’t stretch or squash</p></div>
+    <div class="dont"><div class="tile paper"><svg class="lg" viewBox="0 0 965 287" style="width:30mm;transform:rotate(-12deg)"><use href="#logo" /></svg></div><p>Don’t rotate</p></div>
+    <div class="dont"><div class="tile paper"><svg viewBox="205 140 965 287" style="width:30mm" fill="none" stroke="#1D1D1F" stroke-width="5"><path d="M295 145A95 95 0 0 0 310.72 334.35Z"/><path d="M302.28 232.65A95 95 0 0 1 318 422Z"/><text x="412" y="342" font-family="Inter, sans-serif" font-weight="600" font-size="110" textLength="753" lengthAdjust="spacingAndGlyphs">YNTHWORKS</text></svg></div><p>Don’t outline</p></div>
+    <div class="dont"><div class="tile paper"><svg viewBox="205 142 203 283" style="height:18mm"><path d="M295 145A95 95 0 0 0 310.72 334.35Z" transform="translate(-40 -20)"/><path d="M302.28 232.65A95 95 0 0 1 318 422Z" transform="translate(40 20)"/></svg></div><p>Don’t pull the halves apart</p></div>
+    <div class="dont"><div class="tile dark"><svg class="lg" viewBox="0 0 965 287" style="width:30mm;color:#6E6E73"><use href="#logo" /></svg></div><p>Don’t use low contrast</p></div>
+    <div class="dont"><div class="tile paper"><svg class="lg" viewBox="0 0 965 287" style="width:30mm;color:#2457D6;filter:drop-shadow(2mm 2mm 1.2mm rgba(29,29,31,.6))"><use href="#logo" /></svg></div><p>No shadows, glows or blue logo on white</p></div>
+  </div>
+  <p class="small" style="margin-top:6mm">Over photography or busy screens, place the logo on a liquid-glass panel (see 08), never directly on the image.</p>
+  <div class="foot"><span>Synthworks Brand Guidelines</span><span>06</span></div>
+</section>
+
+<!-- 7 · COLOUR -->
+<section class="page">
+  <div class="top"><svg class="lg" viewBox="0 0 965 287"><use href="#logo" /></svg><span>05 · Colour palette</span></div>
+  <div class="head" style="margin-bottom:7mm">
+    <div><p class="num">05 — Colour palette</p><h2>Four colours. Nothing else.</h2></div>
+    <p class="lead"><b>The palette is closed.</b> Every tone used anywhere is one of these four, a mix of them, or one of them made transparent.</p>
+  </div>
+  <div class="swatches">
+    <div class="sw" style="background:#1D1D1F;color:#fff">
+      <h3>Graphite</h3><p class="role">Primary · text, dark bands, logo</p>
+      <dl><dt>HEX</dt><dd>#1D1D1F</dd><dt>RGB</dt><dd>29 · 29 · 31</dd><dt>HSL</dt><dd>240° · 3% · 12%</dd><dt>CMYK</dt><dd>6 · 6 · 0 · 88</dd></dl>
+    </div>
+    <div class="sw" style="background:#6E6E73;color:#fff">
+      <h3>Steel</h3><p class="role">Secondary text on light</p>
+      <dl><dt>HEX</dt><dd>#6E6E73</dd><dt>RGB</dt><dd>110 · 110 · 115</dd><dt>HSL</dt><dd>240° · 2% · 44%</dd><dt>CMYK</dt><dd>4 · 4 · 0 · 55</dd></dl>
+    </div>
+    <div class="sw" style="background:#fff;color:#1D1D1F;box-shadow:inset 0 0 0 1px rgba(29,29,31,.14)">
+      <h3>White</h3><p class="role">Primary · light bands, text on dark</p>
+      <dl><dt>HEX</dt><dd>#FFFFFF</dd><dt>RGB</dt><dd>255 · 255 · 255</dd><dt>HSL</dt><dd>0° · 0% · 100%</dd><dt>CMYK</dt><dd>0 · 0 · 0 · 0</dd></dl>
+    </div>
+    <div class="sw" style="background:#2457D6;color:#fff">
+      <h3>Signal Blue</h3><p class="role">Accent · actions, links, highlights</p>
+      <dl><dt>HEX</dt><dd>#2457D6</dd><dt>RGB</dt><dd>36 · 87 · 214</dd><dt>HSL</dt><dd>223° · 71% · 49%</dd><dt>CMYK</dt><dd>83 · 59 · 0 · 16</dd></dl>
+    </div>
+  </div>
+  <div class="ratio">
+    <div style="flex:48;background:#fff;color:#6E6E73">White 48%</div>
+    <div style="flex:36;background:#1D1D1F;color:#fff">Graphite 36%</div>
+    <div style="flex:11;background:#6E6E73;color:#fff">Steel 11%</div>
+    <div style="flex:5;background:#2457D6;color:#fff;padding-left:2mm">5%</div>
+  </div>
+  <p class="small" style="margin-top:3mm">Approximate share of any layout. Signal Blue is precious: one primary action per view, links and small highlights — never large backgrounds behind body text. CMYK values are conversions; proof against a printed swatch before print runs.</p>
+  <div class="foot"><span>Synthworks Brand Guidelines</span><span>07</span></div>
+</section>
+
+<!-- 8 · BLENDS + CONTRAST -->
+<section class="page">
+  <div class="top"><svg class="lg" viewBox="0 0 965 287"><use href="#logo" /></svg><span>06 · Blends and accessibility</span></div>
+  <div class="head" style="margin-bottom:7mm">
+    <div><p class="num">06 — Blends and accessibility</p><h2>Blends, not new colours.</h2></div>
+    <p class="lead"><b>Need a softer tone?</b> Mix two brand colours (OKLab). These are the only blends in use — each one has a single job.</p>
+  </div>
+  <div style="display:grid;grid-template-columns:1.1fr 1fr;gap:10mm">
+    <table>
+      <tr><th>Blend</th><th>Recipe</th><th>Use</th></tr>
+      <tr><td><span class="chip" style="background:#F6F6F6"></span>Paper #F6F6F6</td><td>Graphite 3.5% + White</td><td>Alternate light band</td></tr>
+      <tr><td><span class="chip" style="background:#AFAFB0"></span>Fog #AFAFB0</td><td>White 68% + Graphite</td><td>Secondary text on dark</td></tr>
+      <tr><td><span class="chip" style="background:#8AABEF"></span>Blue Lift #8AABEF</td><td>Blue 52% + White</td><td>Links and accents on dark</td></tr>
+      <tr><td><span class="chip" style="background:#244DB2"></span>Blue Press #244DB2</td><td>Blue 82% + Graphite</td><td>Pressed / hover button</td></tr>
+      <tr><td><span class="chip" style="background:#E8EFFD"></span>Blue Mist #E8EFFD</td><td>Blue 10% + White</td><td>Icon wells, selection</td></tr>
+      <tr><td><span class="chip" style="background:#333435"></span>Graphite 2 #333435</td><td>Graphite 88% + White</td><td>Image placeholders on dark</td></tr>
+    </table>
+    <table>
+      <tr><th>Text on background</th><th>Ratio</th><th>WCAG</th></tr>
+      <tr><td><span class="pair" style="background:#fff;color:#1D1D1F;box-shadow:inset 0 0 0 1px rgba(29,29,31,.14)">Graphite</span> on White</td><td>16.8 : 1</td><td class="pass">AAA</td></tr>
+      <tr><td><span class="pair" style="background:#fff;color:#6E6E73;box-shadow:inset 0 0 0 1px rgba(29,29,31,.14)">Steel</span> on White</td><td>5.1 : 1</td><td class="pass">AA</td></tr>
+      <tr><td><span class="pair" style="background:#fff;color:#2457D6;box-shadow:inset 0 0 0 1px rgba(29,29,31,.14)">Blue</span> on White</td><td>6.2 : 1</td><td class="pass">AA</td></tr>
+      <tr><td><span class="pair" style="background:#2457D6;color:#fff">White</span> on Blue</td><td>6.2 : 1</td><td class="pass">AA</td></tr>
+      <tr><td><span class="pair" style="background:#1D1D1F;color:#AFAFB0">Fog</span> on Graphite</td><td>7.7 : 1</td><td class="pass">AAA</td></tr>
+      <tr><td><span class="pair" style="background:#1D1D1F;color:#8AABEF">Blue Lift</span> on Graphite</td><td>7.3 : 1</td><td class="pass">AAA</td></tr>
+      <tr><td><span class="pair" style="background:#1D1D1F;color:#6E6E73">Steel</span> on Graphite</td><td>3.3 : 1</td><td class="fail">Avoid</td></tr>
+      <tr><td><span class="pair" style="background:#1D1D1F;color:#2457D6">Blue</span> on Graphite</td><td>2.7 : 1</td><td class="fail">Avoid</td></tr>
+    </table>
+  </div>
+  <p class="small" style="margin-top:6mm">Errors and warnings stay inside the palette: a Signal Blue rim and a marker icon, with the message in Graphite — never red.</p>
+  <div class="foot"><span>Synthworks Brand Guidelines</span><span>08</span></div>
+</section>
+
+<!-- 9 · TYPE -->
+<section class="page">
+  <div class="top"><svg class="lg" viewBox="0 0 965 287"><use href="#logo" /></svg><span>07 · Typography</span></div>
+  <div style="display:grid;grid-template-columns:.8fr 1.45fr;gap:12mm;margin-top:12mm" class="grow">
+    <div style="display:flex;flex-direction:column">
+      <p class="num">07 — Typography</p>
+      <p class="type-hero">Aa</p>
+      <h2 style="margin-top:4mm">Inter</h2>
+      <p class="lead" style="margin-top:3mm"><b>One family, optical sizing on.</b> Bold and SemiBold for headlines, Medium for leads, Regular for reading. Tighter tracking as type grows; near zero for body.</p>
+      <p class="small" style="margin-top:auto">Free under the SIL Open Font License · Google Fonts. Fallback: SF Pro, Segoe UI, system sans.</p>
+    </div>
+    <table class="scale">
+      <tr><th>Role</th><th>Sample</th><th>Size / weight / tracking</th></tr>
+      <tr><td>Display</td><td style="font-size:30pt;font-weight:700;letter-spacing:-0.045em;line-height:1">Built for growth.</td><td>48–104 px · Bold · −4.5%</td></tr>
+      <tr><td>Headline</td><td style="font-size:20pt;font-weight:700;letter-spacing:-0.038em;line-height:1.05">Selected work.</td><td>36–64 px · Bold · −3.8%</td></tr>
+      <tr><td>Title</td><td style="font-size:13pt;font-weight:650;letter-spacing:-0.022em">Website Development</td><td>21–26 px · SemiBold · −2.2%</td></tr>
+      <tr><td>Lead</td><td style="font-size:11.5pt;font-weight:500;letter-spacing:-0.02em;color:#6E6E73"><b style="color:#1D1D1F;font-weight:650">Four steps, no surprises.</b> You sign off each one.</td><td>19–24 px · Medium · −2%</td></tr>
+      <tr><td>Body</td><td style="font-size:10pt">Made from scratch for your business.</td><td>17 px · Regular · −1.1% · 1.55</td></tr>
+      <tr><td>Small</td><td style="font-size:8.5pt;color:#6E6E73">2–5 weeks to launch</td><td>14 px · Regular / Medium</td></tr>
+      <tr><td>Wordmark</td><td style="font-size:11pt;font-weight:600;letter-spacing:.08em">YNTHWORKS</td><td>Logo only · never typed</td></tr>
+    </table>
+  </div>
+  <p class="small" style="margin-top:5mm"><b style="color:var(--graphite)">Voice in type:</b> headlines are short fragments that end with a full stop. Leads open with a bold phrase in Graphite, then continue in Steel.</p>
+  <div class="foot"><span>Synthworks Brand Guidelines</span><span>09</span></div>
+</section>
+
+<!-- 10 · GLASS + IMAGERY -->
+<section class="page dark">
+  <div class="top"><svg class="lg" viewBox="0 0 965 287"><use href="#logo" /></svg><span>08 · Liquid glass and imagery</span></div>
+  <div class="head" style="margin-bottom:7mm">
+    <div><p class="num">08 — Liquid glass and imagery</p><h2>Glass floats. Content stays solid.</h2></div>
+    <p class="lead"><b>Liquid glass is the floating layer</b> — navigation, captions, controls and panels over rich backgrounds. It is never stacked on itself and never used for body content.</p>
+  </div>
+  <div style="display:grid;grid-template-columns:1.15fr 1fr;gap:8mm" class="grow">
+    <div class="glass-stage">
+      <span class="bloom a"></span><span class="bloom b"></span>
+      <div class="pill glass"><svg class="lg" viewBox="0 0 965 287"><use href="#logo" /></svg><span>Services</span><span>Work</span><span>Process</span><span class="btn">Discuss your project</span></div>
+    </div>
+    <div style="display:grid;gap:5mm;align-content:start">
+      <ul class="specs" style="--line:rgba(255,255,255,.14)">
+        <li style="border-color:rgba(255,255,255,.14)"><b>Fill</b><span style="color:var(--fog)">White 7% on dark · White 58% on light</span></li>
+        <li style="border-color:rgba(255,255,255,.14)"><b>Backdrop</b><span style="color:var(--fog)">Blur 22 px · saturation 1.7</span></li>
+        <li style="border-color:rgba(255,255,255,.14)"><b>Edge</b><span style="color:var(--fog)">1 px light rim on top, faint ring, soft drop shadow</span></li>
+        <li style="border-color:rgba(255,255,255,.14)"><b>Light</b><span style="color:var(--fog)">Specular follows the pointer; Chromium adds refraction</span></li>
+        <li style="border-color:rgba(255,255,255,.14)"><b>Radii</b><span style="color:var(--fog)">Pill for controls · 22 / 30 / 40 px panels, always concentric</span></li>
+      </ul>
+      <div class="duo">
+        <figure><img src="../assets/work/maybac-cafe.webp" alt=""><figcaption>Client colour — inside its own case</figcaption></figure>
+        <figure class="tone"><img src="../assets/work/maybac-cafe.webp" alt=""><figcaption>Brand duotone — in brand moments</figcaption></figure>
+      </div>
+      <p class="small">Client screenshots keep their own colours in case studies and galleries. Where they sit inside a brand moment (hero, ads, social), they are shown in the brand duotone: greyscale, then a Signal Blue colour wash at 50%.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Synthworks Brand Guidelines</span><span>10</span></div>
+</section>
+
+<!-- 11 · MOTION + UI -->
+<section class="page">
+  <div class="top"><svg class="lg" viewBox="0 0 965 287"><use href="#logo" /></svg><span>09 · Motion and interface</span></div>
+  <div class="head" style="margin-bottom:7mm">
+    <div><p class="num">09 — Motion and interface</p><h2>Quick, calm, interruptible.</h2></div>
+    <p class="lead"><b>Motion explains, it never decorates.</b> Things rise into focus, settle without bouncing, and can always be interrupted. With reduced motion on, it all switches off.</p>
+  </div>
+  <div class="motion-row">
+    <div><b>160 ms</b><p class="small">Hover and colour changes</p></div>
+    <div><b>320 ms</b><p class="small">Controls, menus, small moves</p></div>
+    <div><b>0.9–1.1 s</b><p class="small">Reveals: rise 36 px + blur 8 to 0 px, 80 ms stagger</p></div>
+    <div><b>1 : 1</b><p class="small">Scroll-linked scenes track the scroll exactly</p></div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8mm;margin-top:7mm">
+    <div>
+      <svg class="curve" viewBox="0 0 200 60" preserveAspectRatio="none"><path d="M0 58 C 44 58, 46 2, 200 2" fill="none" stroke="#2457D6" stroke-width="2.4"/><line x1="0" y1="58" x2="200" y2="58" stroke="rgba(29,29,31,.12)"/></svg>
+      <p class="small"><b style="color:var(--graphite)">Default easing</b> · cubic-bezier(.22, 1, .36, 1) — critically damped: fast out, gentle settle, no overshoot. A soft spring is kept for things you push (hover lifts, presses).</p>
+    </div>
+    <div style="display:grid;gap:4mm;align-content:start">
+      <div class="btns"><span class="b primary">Discuss your project</span><span class="b quiet">View our work</span><span class="more">Learn more ›</span></div>
+      <div class="btns" style="background:#1D1D1F;padding:4mm;border-radius:4mm"><span class="b primary">Discuss your project</span><span class="b glassy">View our work</span><span class="more" style="color:#8AABEF">Learn more ›</span></div>
+      <p class="small">One primary action per view, always the solid Signal Blue pill. Secondary actions are glass or outline pills. Links read “Learn more ›”. Press feedback: scale to 96.5% in 90 ms.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Synthworks Brand Guidelines</span><span>11</span></div>
+</section>
+
+<!-- 12 · BACK -->
+<section class="page dark cover">
+  <span class="bloom a"></span><span class="bloom b"></span>
+  <div class="top" style="position:relative"><span>Asset files</span><span>synthwork.vercel.app</span></div>
+  <div style="position:relative;margin-top:14mm;display:grid;grid-template-columns:1fr 1fr;gap:12mm">
+    <ul class="specs" style="--c:1">
+      <li style="border-color:rgba(255,255,255,.14)"><b>assets/logo.svg</b><span style="color:var(--fog)">Lockup · Graphite</span></li>
+      <li style="border-color:rgba(255,255,255,.14)"><b>assets/logo-white.svg</b><span style="color:var(--fog)">Lockup · White</span></li>
+      <li style="border-color:rgba(255,255,255,.14)"><b>assets/logo-mark-dark.svg</b><span style="color:var(--fog)">Mark · Graphite</span></li>
+      <li style="border-color:rgba(255,255,255,.14)"><b>assets/logo-mark.svg</b><span style="color:var(--fog)">Mark · White</span></li>
+      <li style="border-color:rgba(255,255,255,.14)"><b>favicon.svg</b><span style="color:var(--fog)">White mark on a Graphite tile</span></li>
+    </ul>
+    <p class="lead" style="align-self:end">Questions about using the brand? <b>synthworks1303@gmail.com</b></p>
+  </div>
+  <svg class="lg cover-logo" viewBox="0 0 965 287" style="width:72mm"><use href="#logo" /></svg>
+  <div class="cover-meta"><p style="text-align:left">© 2026 Synthworks · Impossible to ignore.</p><p>Version 1.0</p></div>
+</section>
+
+</body>
+</html>
