@@ -17,7 +17,7 @@ SITE = {
     'name': 'Synthworks',
     'url': 'https://synthwork.vercel.app',       # no trailing slash
     'brand_line': 'Impossible to ignore.',
-    'asset_v': '104',                              # bump after changing styles.css or js/main.js
+    'asset_v': '113',                              # bump after changing styles.css or js/main.js
     # Google Search Console: paste the content="..." value of the HTML-tag verification here
     'gsc_verification': '',
     # Vercel Web Analytics: enable it in the Vercel dashboard (Project -> Analytics), then set True

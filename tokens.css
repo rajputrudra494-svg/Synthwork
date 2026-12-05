@@ -1,32 +1,97 @@
 :root {
   --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
-  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
-  --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem); --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
-  --text-section: clamp(2rem, 2.5vw + 1rem, 3.5rem); --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem); --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+  --text-xs: 0.75rem; --text-sm: 0.875rem; --text-md: 1.0625rem; --text-lg: 1.25rem; --text-xl: 1.5rem; --text-2xl: 2rem; --text-3xl: 2.5rem;
+  --text-display-s: clamp(2.5rem, 4vw + 0.75rem, 4.5rem); --text-display: clamp(3rem, 5.2vw + 1rem, 6rem);
+  --text-section: clamp(2.25rem, 3.2vw + 1rem, 4rem); --text-title: clamp(1.25rem, 0.6vw + 1rem, 1.5rem); --text-lead: clamp(1.1875rem, 0.5vw + 1rem, 1.5rem);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  /* motion system (motion-design skill, Premium archetype): one signature ease-out for entrances,
+     ease-in for exits; hover-in faster than hover-out; entrances 16px, staggers capped under 400ms */
+  --dur-press: 80ms; --dur-hover: 90ms; --dur-exit: 160ms; --dur-reveal: 640ms; --stagger: 60ms; --rise: 16px;
   --color-error: var(--color-ink); --color-success: var(--color-accent);
   --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
   --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
 
-  /* Synthworks brand, Studio material. Signal Blue is the one accent and is never re-tinted;
-     the papers, inks and rules are shades of Graphite, Steel and White leaned toward its hue (264). */
-  --color-paper: oklch(97.4% 0.006 264); --color-paper-2: oklch(94.6% 0.009 264); --color-paper-3: oklch(90.8% 0.012 264); --color-paper-hi: oklch(99.3% 0.003 264);
-  --color-ink: oklch(22.5% 0.012 272); --color-ink-2: oklch(35% 0.012 268); --color-muted: oklch(47.5% 0.013 266);
-  --color-rule: oklch(86.5% 0.01 264); --color-rule-strong: var(--color-ink);
-  --color-accent: #2457D6; --color-accent-ink: oklch(99.3% 0.003 264); --color-focus: #2457D6;
-  --color-accent-press: oklch(44% 0.19 264); --color-accent-wash: oklch(93.5% 0.03 264); --color-accent-lift: oklch(74% 0.12 264);
-  --color-dot: color-mix(in oklab, var(--color-ink) 17%, transparent); --color-mark: color-mix(in oklab, var(--color-ink) 70%, transparent);
-  --color-shade: oklch(22.5% 0.012 272 / 0.32);
+  /* One family of blues: four colours, every other tone is a mix of them.
+     Ice Blue #8AB4FF · Deep Navy #0B1A33 · Mist White #EEF3FC · Signal Blue #2457D6 */
+  --ice: #8AB4FF; --navy: #0B1A33; --mist: #EEF3FC; --signal: #2457D6;
 
-  /* the ink band: paper type on Graphite */
-  --color-band: oklch(21% 0.013 272); --color-band-2: oklch(26.5% 0.014 270); --color-band-ink: oklch(96.5% 0.005 264); --color-band-ink-2: oklch(86% 0.008 264);
-  --color-band-muted: oklch(76% 0.012 264); --color-band-rule: oklch(36% 0.013 268);
+  /* light theme: Deep Navy type on Mist White; Signal Blue is the accent (5.5:1 on the ground) */
+  --color-paper: var(--mist);
+  --color-paper-2: color-mix(in oklab, var(--mist) 93%, var(--signal));
+  --color-paper-3: color-mix(in oklab, var(--mist) 86%, var(--signal));
+  --color-paper-hi: color-mix(in oklab, var(--mist) 30%, #FFFFFF);
+  --color-ink: var(--navy);
+  --color-ink-2: color-mix(in oklab, var(--navy) 84%, var(--mist));
+  --color-muted: color-mix(in oklab, var(--navy) 68%, var(--mist));
+  --color-rule: color-mix(in oklab, var(--navy) 15%, var(--mist));
+  --color-rule-strong: var(--color-ink);
+  --color-accent: var(--signal); --color-focus: var(--signal);
+  --color-accent-ink: var(--navy);
+  --color-accent-lift: var(--ice);
+  /* the primary button: Signal Blue with a Mist White label (5.5:1), deepening toward navy on hover */
+  --btn-fill: var(--signal); --btn-ink: var(--mist); --btn-edge: var(--signal);
+  --btn-fill-hover: color-mix(in oklab, var(--signal) 78%, var(--navy));
+  --color-dot: color-mix(in oklab, var(--navy) 15%, transparent); --color-mark: color-mix(in oklab, var(--navy) 62%, transparent);
+  --color-shade: color-mix(in oklab, var(--navy) 34%, transparent);
+  --shadow-ink: var(--navy);
+  /* the original logo files: logo.svg (#1D1D1F) on light grounds, logo-white.svg (#FFFFFF) on dark */
+  --logo-ink: #1D1D1F;
 
-  --font-display: "Hedvig Letters Serif", ui-serif, Georgia, serif; --font-body: "Geist", ui-sans-serif, system-ui, sans-serif;
+  /* the navy band: Mist White type on Deep Navy */
+  --color-band: var(--navy); --color-band-2: color-mix(in oklab, var(--navy) 88%, var(--mist));
+  --color-band-ink: var(--mist); --color-band-ink-2: color-mix(in oklab, var(--mist) 84%, var(--navy));
+  --color-band-muted: color-mix(in oklab, var(--mist) 70%, var(--navy)); --color-band-rule: color-mix(in oklab, var(--mist) 20%, var(--navy));
+  --color-band-accent: var(--ice);
+
+  /* glass and gradient light (light theme); the -dark set is shared by the dark theme and the navy band */
+  --glow-1: color-mix(in oklab, var(--ice) 58%, transparent);
+  --glow-2: color-mix(in oklab, var(--signal) 24%, transparent);
+  --glow-3: color-mix(in oklab, var(--ice) 42%, transparent);
+  --glass-a: color-mix(in oklab, #FFFFFF 72%, transparent); --glass-b: color-mix(in oklab, #FFFFFF 34%, transparent);
+  --glass-line: color-mix(in oklab, #FFFFFF 92%, transparent); --glass-edge-c: color-mix(in oklab, var(--navy) 9%, transparent);
+  --glass-spec: color-mix(in oklab, #FFFFFF 85%, transparent);
+  --glass-a-dark: color-mix(in oklab, var(--ice) 15%, transparent); --glass-b-dark: color-mix(in oklab, var(--ice) 4%, transparent);
+  --glass-line-dark: color-mix(in oklab, var(--mist) 24%, transparent); --glass-edge-dark: color-mix(in oklab, var(--mist) 12%, transparent);
+  --glass-spec-dark: color-mix(in oklab, var(--ice) 38%, transparent);
+  color-scheme: light;
+
+  /* Apple's own face on Apple devices (SF Pro), Inter everywhere else */
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", system-ui, sans-serif;
   --font-outlier: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --radius-card: 3px; --radius-control: 2px; --radius-chrome: 10px; --radius-pill: 3px; --rule-hair: 1px;
+  --radius-card: 22px; --radius-tile: 28px; --radius-control: 12px; --radius-chrome: 18px; --radius-pill: 980px; --rule-hair: 1px;
   --shadow-card: none;
-  --shadow-sheet: 1px 2px 0 color-mix(in oklab, var(--color-ink) 7%, transparent), 10px 18px 36px -14px color-mix(in oklab, var(--color-ink) 30%, transparent);
-  --tracking-display: -0.022em; --display-weight: 400;
+  --shadow-sheet: 1px 2px 0 color-mix(in oklab, var(--shadow-ink) 7%, transparent), 10px 18px 36px -14px color-mix(in oklab, var(--shadow-ink) 30%, transparent);
+  --tracking-display: -0.028em; --display-weight: 600;
+  --shadow-tile: 0 1px 2px color-mix(in oklab, var(--shadow-ink) 6%, transparent), 0 18px 40px -22px color-mix(in oklab, var(--shadow-ink) 28%, transparent);
+  --shadow-tile-hover: 0 2px 4px color-mix(in oklab, var(--shadow-ink) 8%, transparent), 0 26px 50px -22px color-mix(in oklab, var(--shadow-ink) 36%, transparent);
+}
+
+/* dark theme: Mist White type on Deep Navy; Ice Blue is the accent (8.3:1 on the ground) */
+:root[data-scheme="dark"] {
+  --color-paper: var(--navy);
+  --color-paper-2: color-mix(in oklab, var(--navy) 92%, var(--signal));
+  --color-paper-3: color-mix(in oklab, var(--navy) 84%, var(--signal));
+  --color-paper-hi: color-mix(in oklab, var(--navy) 92%, var(--mist));
+  --color-ink: var(--mist);
+  --color-ink-2: color-mix(in oklab, var(--mist) 84%, var(--navy));
+  --color-muted: color-mix(in oklab, var(--mist) 66%, var(--navy));
+  --color-rule: color-mix(in oklab, var(--mist) 17%, var(--navy));
+  --color-accent: var(--ice); --color-focus: var(--ice);
+  --btn-fill: var(--ice); --btn-ink: var(--navy); --btn-edge: var(--ice);
+  --btn-fill-hover: color-mix(in oklab, var(--ice) 72%, var(--mist));
+  --color-dot: color-mix(in oklab, var(--mist) 11%, transparent); --color-mark: color-mix(in oklab, var(--mist) 55%, transparent);
+  --color-shade: color-mix(in oklab, #000 45%, transparent);
+  --shadow-ink: color-mix(in oklab, var(--navy) 40%, #000);
+  --logo-ink: #FFFFFF;
+  /* the band lifts toward Signal Blue instead of going darker */
+  --color-band: color-mix(in oklab, var(--navy) 84%, var(--signal)); --color-band-2: color-mix(in oklab, var(--navy) 74%, var(--signal));
+  --color-band-rule: color-mix(in oklab, var(--mist) 22%, var(--navy));
+  --glow-1: color-mix(in oklab, var(--signal) 48%, transparent);
+  --glow-2: color-mix(in oklab, var(--ice) 16%, transparent);
+  --glow-3: color-mix(in oklab, var(--signal) 34%, transparent);
+  --glass-a: var(--glass-a-dark); --glass-b: var(--glass-b-dark); --glass-line: var(--glass-line-dark);
+  --glass-edge-c: var(--glass-edge-dark); --glass-spec: var(--glass-spec-dark);
+  color-scheme: dark;
 }

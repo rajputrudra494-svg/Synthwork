@@ -4,13 +4,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Synthworks: digital solutions built for business growth</title>
+  <title>Synthworks: websites and digital growth for businesses</title>
   <meta name="description"
-    content="Synthworks builds custom websites, brand creatives and digital solutions that help businesses strengthen their online presence. Discuss your project: the first consultation is free.">
+    content="Synthworks helps businesses grow online with custom websites, SEO, brand creatives and automation. Live work for 13 cafés, restaurants and brands. Book a free consultation.">
   <link rel="canonical" href="https://synthwork.vercel.app/">
-  <meta name="theme-color" content="#F4F6FB">
+  <meta name="theme-color" content="#EEF3FC" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0B1A33" media="(prefers-color-scheme: dark)">
   <meta property="og:site_name" content="Synthworks">
-  <meta property="og:title" content="Synthworks: digital solutions built for business growth">
+  <meta property="og:title" content="Synthworks: websites and digital growth for businesses">
   <meta property="og:description"
     content="Custom websites, brand creatives and digital solutions that help businesses strengthen their online presence.">
   <meta property="og:type" content="website">
@@ -22,16 +23,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- build:fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Hedvig+Letters+Serif:opsz@12..24&family=Geist:wght@400;500&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600&text=YNTHWORKS&display=block" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
 <!-- /build:fonts -->
-  <link rel="stylesheet" href="/styles.css?v=104">
+  <link rel="stylesheet" href="/styles.css?v=113">
 
   <script>
-    // js + motion flags before first paint, so nothing flashes before it animates in
+    // js, motion and theme flags before first paint: nothing flashes before it animates in or changes colour
     (function (d) {
       d.classList.add('js');
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('motion');
+      var t; try { t = localStorage.getItem('sw-theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      d.setAttribute('data-scheme', t);
       // if main.js never runs, show everything anyway
       setTimeout(function () { if (!window.__sw) d.classList.remove('motion'); }, 2500);
     })(document.documentElement);
@@ -57,6 +60,8 @@
     <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></symbol>
     <symbol id="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7" /></symbol>
     <symbol id="chev-l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7" /></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" /></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" /></symbol>
     <symbol id="i-web" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2.5" /><path d="M3 8.5h18M8 21h8M12 18v3" /></symbol>
     <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m20 20-4.8-4.8" /></symbol>
     <symbol id="i-ads" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4a1 1 0 0 0 1 1h3l6 4V5L8 9H5a1 1 0 0 0-1 1Z" /><path d="M18 9a4 4 0 0 1 0 6" /></symbol>
@@ -87,12 +92,14 @@
         <div class="nav-links">
           <a href="#services">Services</a>
           <a href="#work">Work</a>
-          <a href="#why">Why us</a>
-          <a href="#process">Process</a>
-          <a class="nav-contact" href="#contact">Contact</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
         </div>
       </nav>
-      <a class="btn btn-sm header-cta" href="#contact" data-track="cta_header">Discuss your project</a>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch to dark theme" title="Switch theme">
+        <svg class="i i-moon" aria-hidden="true"><use href="#i-moon" /></svg><svg class="i i-sun" aria-hidden="true"><use href="#i-sun" /></svg>
+      </button>
+      <a class="btn btn-sm btn-primary header-cta" href="#contact" data-track="cta_header">Book a free consultation</a>
       <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu">
         <span></span><span></span>
       </button>
@@ -106,12 +113,14 @@
     <section class="hero proof" data-theme="light" aria-labelledby="heroTitle">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <h1 id="heroTitle">Digital solutions built for business growth.</h1>
-          <p class="lead">We build custom websites, brand creatives and digital solutions that help businesses strengthen their online presence.</p>
+          <p class="hero-kicker">Impossible to ignore.</p>
+          <h1 id="heroTitle">Build a stronger digital presence. Win more business.</h1>
+          <p class="lead">We help businesses grow online through thoughtfully crafted websites, creative digital solutions, and technology that moves brands forward.</p>
           <div class="actions">
-            <a class="btn btn-primary" href="#contact" data-track="cta_hero">Discuss your project</a>
-            <a class="btn" href="#work" data-track="cta_hero_work">View our work</a>
+            <a class="btn btn-primary" href="#contact" data-track="cta_hero">Book a free consultation</a>
+            <a class="btn" href="#work" data-track="cta_hero_work">Explore our work</a>
           </div>
+          <p class="hero-proof">13 live websites for cafés, restaurants and local brands in Surat and Mumbai. The first consultation is free.</p>
         </div>
         <figure class="hero-mark">
           <svg class="construct" viewBox="100 36 520 500" role="img" aria-labelledby="markCap">
@@ -147,8 +156,9 @@
         <div class="svc-head">
           <h2 id="servicesTitle">Eight services, one team.</h2>
           <p class="lead">So you do not need five different freelancers, and every piece fits together.</p>
-          <p><a class="link" href="/services/#packages">Compare packages</a></p>
+          <p><a class="link" href="#packages">Compare packages</a></p>
         </div>
+        <div class="panel glass svc-panel">
         <ul class="svc-rows">
 <!-- build:services -->
           <li>
@@ -209,6 +219,7 @@
           </li>
 <!-- /build:services -->
         </ul>
+        </div>
       </div>
     </section>
 
@@ -219,9 +230,9 @@
           <h2 id="workTitle">Selected work.</h2>
           <p class="lead">Four case studies, thirteen live sites. Every one is live: open it on your phone and try it.</p>
         </div>
-        <div class="work-split" data-work>
+        <div class="work-split panel glass" data-work>
           <figure class="work-figure">
-            <div class="work-frame crop">
+            <div class="work-frame">
               <img data-work-img src="/assets/work/maybac-cafe.webp" alt="Home page of the Maybac website" width="1120" height="700" decoding="async">
             </div>
             <figcaption><span><span data-work-cap>Maybac</span>, <a class="link" data-work-live href="https://maybac-cafe.vercel.app/" target="_blank" rel="noopener" data-track="live_site"><span data-work-host>maybac-cafe.vercel.app</span><span class="sr-only"> (live site, opens in a new tab)</span></a></span><span class="ratio">16:10, as built</span></figcaption>
@@ -267,12 +278,28 @@
       </div>
     </section>
 
-    <!-- 4. Why Synthworks: the ink band -->
-    <section class="sec band-ink why" id="why" data-theme="dark" aria-labelledby="whyTitle">
+    <!-- 4. About Synthworks: the navy band -->
+    <section class="sec band-ink why" id="about" data-theme="dark" aria-labelledby="aboutTitle">
       <div class="wrap">
         <div class="split-head">
-          <h2 id="whyTitle">A small studio, on purpose.</h2>
-          <p class="lead">We take on a few projects at a time, so each one gets proper attention.</p>
+          <h2 id="aboutTitle">A small studio, on purpose.</h2>
+          <p class="lead">We take on a few projects at a time, so each one gets proper attention from the person who builds it.</p>
+        </div>
+        <div class="panel glass tenets-panel">
+        <dl class="tenets">
+          <div>
+            <dt>Built around your customers</dt>
+            <dd>We start with what your customers need to find, decide and do, then design around it. Nothing starts from a template.</dd>
+          </div>
+          <div>
+            <dt>Clear before clever</dt>
+            <dd>Every page says what you do, shows the proof and makes the next step obvious: call, book, order or enquire.</dd>
+          </div>
+          <div>
+            <dt>Honest about scope</dt>
+            <dd>A fixed, written quote before work begins, your sign-off at every milestone, and no promises we cannot keep, like guaranteed rankings.</dd>
+          </div>
+        </dl>
         </div>
         <ul class="facts">
           <li><p class="fact-num">13</p><p class="fact-text"><b>Live websites</b> for cafés, restaurants and local brands, most in Surat.</p></li>
@@ -290,37 +317,105 @@
     <section class="sec sec-process" id="process" data-theme="light" aria-labelledby="processTitle">
       <div class="wrap">
         <div class="split-head">
-          <h2 id="processTitle">From first call to launch.</h2>
-          <p class="lead">Four steps, no surprises. You sign off each one before we move on.</p>
+          <h2 id="processTitle">From first call to long after launch.</h2>
+          <p class="lead">Six stages, no surprises. You see and sign off each one before we move on.</p>
         </div>
+        <div class="panel glass steps-panel">
         <ol class="steps">
           <li>
-            <h3>Free consultation</h3>
-            <p>A call about your business, your customers and what the website or campaign needs to do.</p>
+            <h3>Discovery</h3>
+            <p>A free call about your business, your customers and what the project has to achieve. You do not need anything prepared.</p>
           </li>
           <li>
-            <h3>Plan and quote</h3>
-            <p>Scope, timeline, milestones and a fixed price, in writing, before any work begins.</p>
+            <h3>Strategy</h3>
+            <p>We plan the pages, features and content, then send a fixed, written quote with a timeline and milestones.</p>
           </li>
           <li>
-            <h3>Design and build</h3>
-            <p>Made from scratch. You review every milestone with the person doing the work.</p>
+            <h3>Design</h3>
+            <p>A design direction made from scratch for your brand. You review it and sign it off before we build.</p>
           </li>
           <li>
-            <h3>Launch and support</h3>
-            <p>We test every page, link and form, go live, and fix anything that comes up after.</p>
+            <h3>Development</h3>
+            <p>Built mobile-first and fast, with search basics in place. You review progress with the person doing the work.</p>
+          </li>
+          <li>
+            <h3>Launch</h3>
+            <p>We test every page, link and form on phones and desktops, connect your domain and go live.</p>
+          </li>
+          <li>
+            <h3>Ongoing support</h3>
+            <p>A support period for fixes after launch, then an optional monthly plan for updates, security and changes.</p>
           </li>
         </ol>
+        </div>
       </div>
     </section>
 
-    <!-- 6. The close: the enquiry on a sheet, the numbers beside it -->
+    <!-- 6. Packages: four starting points, quoted, never priced up front -->
+<!-- build:packages -->
+    <section class="sec" id="packages" aria-labelledby="packagesTitle">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="packagesTitle">Packages</h2>
+          <div class="sec-side"><p>Four starting points. Each one is shaped to your business and quoted before any work begins.</p></div>
+        </div>
+        <div class="pkgs panel glass">
+          <article class="pkg">
+            <h3>Website Launch</h3>
+            <p class="pkg-meta">Package A, one-time project</p>
+            <p class="pkg-best">Businesses that need a new website, or a replacement for one that is not working.</p>
+            <h4>Includes</h4>
+            <ul class="ticks"><li><svg class="i" aria-hidden="true"><use href="#i-check" /></svg>Custom website design and development</li><li><svg class="i" aria-hidden="true"><use href="#i-check" /></svg>Mobile-responsive on every device</li><li><svg class="i" aria-hidden="true"><use href="#i-check" /></svg>Contact form, click-to-call and WhatsApp</li><li><svg class="i" aria-hidden="true"><use href="#i-check" /></svg>Basic on-page SEO setup</li><li><svg class="i" aria-hidden="true"><use href="#i-check" /></svg>Launch, domain connection and handover</li></ul>
+            <h4>Not included</h4>
+            <ul class="crosses"><li><svg class="i" aria-hidden="true"><use href="#i-x" /></svg>Paid advertising</li><li><svg class="i" aria-hidden="true"><use href="#i-x" /></svg>Ongoing SEO</li><li><svg class="i" aria-hidden="true"><use href="#i-x" /></svg>Domain and hosting fees (billed at cost)</li></ul>
+            <p class="pkg-price">Custom quote, fixed in writing before we start.</p>
+            <a class="btn btn-quiet" href="#contact" data-pick="package-website-launch" data-track="cta_package">Get a quote<span class="sr-only"> for Website Launch</span></a>
+          </article>
+          <article class="pkg">
+            <h3>Search Visibility</h3>
+            <p class="pkg-meta">Package B, project + monthly</p>
+            <p class="pkg-best">Businesses with a website that customers are not finding on Google.</p>
+            <h4>Includes</h4>
+            <ul class="ticks"><li><svg class="i" aria-hidden="true"><use href="#i-check" /></svg>SEO audit</li><li><svg class="i" aria-hidden="true"><use href="#i-check" /></svg>On-page optimisation</li><li><svg class="i" aria-hidden="true"><use href="#i-check" /></svg>Technical SEO recommendations and fixes</li><li><svg class="i" aria-hidden="true"><use href="#i-check" /></svg>Google Search Console setup</li><li><svg class="i" aria-hidden="true"><use href="#i-check" /></svg>Agreed ongoing reporting and optimisation</li></ul>
+            <h4>Not included</h4>
+            <ul class="crosses"><li><svg class="i" aria-hidden="true"><use href="#i-x" /></svg>Website redesign</li><li><svg class="i" aria-hidden="true"><use href="#i-x" /></svg>Paid search or social ads</li><li><svg class="i" aria-hidden="true"><use href="#i-x" /></svg>Content beyond the agreed pages</li></ul>
+            <p class="pkg-price">Custom quote, fixed in writing before we start.</p>
+            <a class="btn btn-quiet" href="#contact" data-pick="package-search-visibility" data-track="cta_package">Get a quote<span class="sr-only"> for Search Visibility</span></a>
+          </article>
+          <article class="pkg">
+            <h3>Creative Support</h3>
+            <p class="pkg-meta">Package C, monthly</p>
+            <p class="pkg-best">Businesses that post on social media every week and want it to look consistent.</p>
+            <h4>Includes</h4>
+            <ul class="ticks"><li><svg class="i" aria-hidden="true"><use href="#i-check" /></svg>Monthly social media banners and creatives</li><li><svg class="i" aria-hidden="true"><use href="#i-check" /></svg>An agreed number of design deliverables</li><li><svg class="i" aria-hidden="true"><use href="#i-check" /></svg>Defined revision limits</li><li><svg class="i" aria-hidden="true"><use href="#i-check" /></svg>A monthly content calendar</li></ul>
+            <h4>Not included</h4>
+            <ul class="crosses"><li><svg class="i" aria-hidden="true"><use href="#i-x" /></svg>Video production (quoted separately)</li><li><svg class="i" aria-hidden="true"><use href="#i-x" /></svg>Printing costs</li><li><svg class="i" aria-hidden="true"><use href="#i-x" /></svg>Ad spend</li></ul>
+            <p class="pkg-price">Custom quote, fixed in writing before we start.</p>
+            <a class="btn btn-quiet" href="#contact" data-pick="package-creative-support" data-track="cta_package">Get a quote<span class="sr-only"> for Creative Support</span></a>
+          </article>
+          <article class="pkg">
+            <h3>Digital Growth</h3>
+            <p class="pkg-meta">Package D, monthly</p>
+            <p class="pkg-best">Businesses ready to grow online month after month, with one team looking after it all.</p>
+            <h4>Includes</h4>
+            <ul class="ticks"><li><svg class="i" aria-hidden="true"><use href="#i-check" /></svg>Ongoing website improvements</li><li><svg class="i" aria-hidden="true"><use href="#i-check" /></svg>Agreed SEO or Meta advertising services</li><li><svg class="i" aria-hidden="true"><use href="#i-check" /></svg>Monthly performance review</li><li><svg class="i" aria-hidden="true"><use href="#i-check" /></svg>Priority support</li></ul>
+            <h4>Not included</h4>
+            <ul class="crosses"><li><svg class="i" aria-hidden="true"><use href="#i-x" /></svg>Advertising spend (paid directly to Meta or Google)</li><li><svg class="i" aria-hidden="true"><use href="#i-x" /></svg>A brand-new website (see Website Launch)</li></ul>
+            <p class="pkg-price">Custom quote, fixed in writing before we start.</p>
+            <a class="btn btn-quiet" href="#contact" data-pick="package-digital-growth" data-track="cta_package">Get a quote<span class="sr-only"> for Digital Growth</span></a>
+          </article>
+        </div>
+        <p class="pkg-note">Every package is quoted after a free consultation, based on the actual workload and complexity. Your quote lists exactly what is included and excluded. Advertising spend is always separate from our management fee unless we agree otherwise in writing.</p>
+      </div>
+    </section>
+<!-- /build:packages -->
+    <!-- 7. The close: the enquiry on a sheet, the numbers beside it -->
     <section class="sec sec-contact" id="contact" data-theme="light" aria-labelledby="contactTitle">
       <div class="wrap contact-grid">
         <div class="contact-head">
           <h2 id="contactTitle">Let’s make you impossible to ignore.</h2>
-          <p class="lead">The first consultation is free. Share a few details and we will reply the way you prefer: call, WhatsApp or email.</p>
-          <div class="contact-side">
+          <p class="lead">Book your free consultation. Share a few details and we will reply the way you prefer: call, WhatsApp or email.</p>
+          <div class="contact-side panel glass">
             <h3>Prefer to talk?</h3>
 <!-- build:contact-side -->
             <dl class="reach">
@@ -346,13 +441,13 @@
 <!-- /build:contact-side -->
           </div>
         </div>
-        <div class="sheet crop">
+        <div class="sheet glass">
 <!-- build:form -->
           <form class="enquiry" id="enquiry" action="mailto:synthworks1303@gmail.com" method="post" enctype="text/plain" novalidate
             data-endpoint="" data-key="" data-email="synthworks1303@gmail.com" data-wa="919426733661">
             <div class="enq-head">
               <h3>Your project</h3>
-              <p>Takes about a minute. Fields marked <span aria-hidden="true">*</span><span class="sr-only">with an asterisk</span> are required.</p>
+              <p>Takes about a minute. Fields marked <span aria-hidden="true">*</span><span class="sr-only">with an asterisk</span> are required, and we need an email or a phone number to reply.</p>
             </div>
             <div class="enq-grid">
               <div class="field">
@@ -365,9 +460,14 @@
                 <input id="f-company" name="company" type="text" autocomplete="organization">
               </div>
               <div class="field">
-                <label for="f-contact">Email or phone <span class="req" aria-hidden="true">*</span></label>
-                <input id="f-contact" name="contact" type="text" required aria-describedby="f-contact-err">
-                <p class="field-err" id="f-contact-err"></p>
+                <label for="f-email">Email</label>
+                <input id="f-email" name="email" type="email" autocomplete="email" spellcheck="false" aria-describedby="f-email-err">
+                <p class="field-err" id="f-email-err"></p>
+              </div>
+              <div class="field">
+                <label for="f-phone">Phone or WhatsApp</label>
+                <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="f-phone-err">
+                <p class="field-err" id="f-phone-err"></p>
               </div>
               <div class="field">
                 <label for="f-service">Service <span class="req" aria-hidden="true">*</span></label>
@@ -378,7 +478,7 @@
                 <label for="f-budget">Estimated budget</label>
                 <select id="f-budget" name="budget"><option value="">Choose a range (optional)</option><option value="under-25k">Under ₹25,000</option><option value="25k-50k">₹25,000 to ₹50,000</option><option value="50k-1l">₹50,000 to ₹1,00,000</option><option value="1l-plus">Above ₹1,00,000</option><option value="monthly">Monthly retainer</option><option value="not-sure">Not sure yet</option></select>
               </div>
-              <fieldset class="field">
+              <fieldset class="field field-full">
                 <legend>Best way to reach you</legend>
                 <div class="radios">
                   <label><input type="radio" name="reach" value="Phone call" checked>Call</label>
@@ -415,7 +515,7 @@
         <div class="footer-brand">
           <p class="footer-tag">Impossible to ignore.</p>
           <p>Custom websites, brand creatives and digital solutions for businesses that want to grow online.</p>
-          <a class="btn btn-primary" href="/contact/" data-track="cta_footer">Discuss your project</a>
+          <a class="btn btn-primary" href="/contact/" data-track="cta_footer">Book a free consultation</a>
         </div>
         <div>
           <h2>Services</h2>
@@ -462,7 +562,7 @@
   </footer>
 <!-- /build:footer -->
 
-  <script src="/js/main.js?v=104" defer></script>
+  <script src="/js/main.js?v=113" defer></script>
 </body>
 
 </html>

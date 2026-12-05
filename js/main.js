@@ -49,10 +49,55 @@ function initWorkFilters() {
     $$('.wl-row').forEach((r) => {
       const on = g === 'all' || r.dataset.group === g;
       r.hidden = !on;
-      if (on) n++;
+      r.classList.remove('rv', 'in');
+      if (!on) return;
+      // the rows that stay or arrive settle in with a short cascade (30ms apart, capped)
+      if (motion) {
+        r.classList.remove('is-entering');
+        r.style.setProperty('--k', Math.min(n, 6));
+        void r.offsetWidth; // restart the animation
+        r.classList.add('is-entering');
+        r.addEventListener('animationend', () => r.classList.remove('is-entering'), { once: true });
+      }
+      n++;
     });
     if (status) status.textContent = `Showing ${n} ${n === 1 ? 'project' : 'projects'}.`;
     track('work_filter', { filter: g });
+  });
+}
+
+/* ==========================================================
+   THEME — light or dark. The head script has already set
+   data-scheme before first paint (saved choice, else the
+   system setting). The button flips it, saves the choice,
+   and follows the system again only if nothing was saved.
+   ========================================================== */
+function initTheme() {
+  const btn = $('#themeBtn');
+  const colors = { light: '#EEF3FC', dark: '#0B1A33' };
+  let saved = null;
+  try { saved = localStorage.getItem('sw-theme'); } catch (e) { /* private mode */ }
+  const apply = (t) => {
+    root.setAttribute('data-scheme', t);
+    $$('meta[name="theme-color"]').forEach((m) => m.setAttribute('content', colors[t]));
+    if (btn) btn.setAttribute('aria-label', t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+  };
+  apply(root.getAttribute('data-scheme') === 'dark' ? 'dark' : 'light');
+  if (saved !== 'light' && saved !== 'dark') {
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => { if (!saved) apply(e.matches ? 'dark' : 'light'); });
+  }
+  if (!btn) return;
+  btn.addEventListener('click', () => {
+    const next = root.getAttribute('data-scheme') === 'dark' ? 'light' : 'dark';
+    saved = next;
+    try { localStorage.setItem('sw-theme', next); } catch (e) { /* still switches for this page */ }
+    if (motion && document.startViewTransition) {
+      root.classList.add('vt-theme');
+      document.startViewTransition(() => apply(next)).finished.finally(() => root.classList.remove('vt-theme'));
+    } else {
+      apply(next);
+    }
+    track('theme_switch', { theme: next });
   });
 }
 
@@ -162,15 +207,19 @@ function initReveal() {
   groups.forEach((sel) => $$(sel).forEach((el) => {
     if (el.classList.contains('rv') || el.getBoundingClientRect().top < vh * 0.92) return; // on screen already: leave it be
     const sibs = [...el.parentElement.children].filter((c) => c.matches(sel));
-    el.style.setProperty('--i', Math.min(sibs.indexOf(el), 8));
+    el.style.setProperty('--i', Math.min(sibs.indexOf(el), 6)); // 6 x 60ms: the cascade stays under 400ms
     el.classList.add('rv');
     items.push(el);
   }));
   const io = new IntersectionObserver((entries) => {
     entries.forEach((en) => {
       if (!en.isIntersecting) return;
-      en.target.classList.add('in');
-      io.unobserve(en.target);
+      const el = en.target;
+      el.classList.add('in');
+      io.unobserve(el);
+      // once it has landed, drop the reveal classes so hover and state transitions use their own timing
+      const i = Number(el.style.getPropertyValue('--i')) || 0;
+      setTimeout(() => { el.classList.remove('rv', 'in'); el.style.removeProperty('--i'); }, 1100 + i * 60);
     });
   }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
   items.forEach((el) => io.observe(el));
@@ -190,6 +239,7 @@ function initWorkIndex() {
   const host = $('[data-work-host]', box);
   const rows = $$('.wi', box);
   if (!img || !rows.length) return;
+  const fig = img.closest('.work-figure') || box;
   rows.forEach((r) => { const pre = new Image(); pre.src = r.dataset.img; });
   let current = rows[0];
   current.classList.add('is-active');
@@ -206,11 +256,15 @@ function initWorkIndex() {
       if (cap) cap.textContent = row.dataset.cap || '';
       if (live && row.dataset.live) live.href = row.dataset.live;
       if (host) host.textContent = row.dataset.host || '';
-      img.classList.remove('is-swapping');
     };
     if (!motion) { swap(); return; }
-    img.classList.add('is-swapping');
-    t = setTimeout(swap, 160);
+    // the old picture leaves (160ms, ease-in), the new one waits until it is decoded, then settles in
+    fig.classList.add('is-swapping');
+    t = setTimeout(() => {
+      swap();
+      const settle = () => { if (current === row) fig.classList.remove('is-swapping'); };
+      (img.decode ? img.decode() : Promise.resolve()).then(settle, settle);
+    }, 160);
   };
   rows.forEach((r) => {
     r.addEventListener('pointerenter', () => show(r));
@@ -238,9 +292,10 @@ function initContact() {
       ta.remove();
     }
     copyBtn.textContent = 'Copied';
+    copyBtn.classList.remove('is-copied'); void copyBtn.offsetWidth; copyBtn.classList.add('is-copied');
     if (status) status.textContent = 'Email address copied.';
     track('email_copy');
-    setTimeout(() => { copyBtn.textContent = 'Copy'; if (status) status.textContent = ''; }, 1800);
+    setTimeout(() => { copyBtn.textContent = 'Copy'; copyBtn.classList.remove('is-copied'); if (status) status.textContent = ''; }, 1800);
   });
 }
 
@@ -275,13 +330,19 @@ function initEnquiry() {
 
   form.addEventListener('input', () => track('form_start'), { once: true });
 
+  // email and phone are each optional, but we need one of them to reply
+  const emailEl = $('#f-email', form);
+  const phoneEl = $('#f-phone', form);
+  const isEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+  const isPhone = (v) => v.replace(/\D/g, '').length >= 8;
   const fields = {
     name: { el: $('#f-name', form), test: (v) => v.length >= 2, msg: 'Please tell us your name.' },
-    contact: {
-      el: $('#f-contact', form),
-      test: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) || v.replace(/\D/g, '').length >= 8,
-      msg: 'Please enter an email address or a phone number we can reach you on.',
+    email: {
+      el: emailEl,
+      test: (v) => (v ? isEmail(v) : !!phoneEl.value.trim()),
+      msg: (v) => (v ? 'Please check the email address, for example name@business.com.' : 'Please give an email address or a phone number so we can reply.'),
     },
+    phone: { el: phoneEl, test: (v) => !v || isPhone(v), msg: 'Please check the phone number. It needs at least 8 digits.' },
     service: { el: select, test: (v) => !!v, msg: 'Please choose a service, or “Not sure yet”.' },
     requirements: { el: $('#f-req', form), test: (v) => v.length >= 10, msg: 'Please add a sentence or two about the project.' },
   };
@@ -290,11 +351,14 @@ function initEnquiry() {
     const err = $(`#${f.el.id}-err`, form);
     f.el.setAttribute('aria-invalid', String(show));
     f.el.closest('.field').classList.toggle('has-error', show);
-    if (err) err.textContent = show ? f.msg : '';
+    if (err) err.textContent = show ? (typeof f.msg === 'function' ? f.msg(f.el.value.trim()) : f.msg) : '';
   };
   Object.values(fields).forEach((f) => {
     f.el.addEventListener('blur', () => { if (f.el.value.trim()) setError(f, !f.test(f.el.value.trim())); });
-    f.el.addEventListener('input', () => { if (f.el.getAttribute('aria-invalid') === 'true' && f.test(f.el.value.trim())) setError(f, false); });
+    f.el.addEventListener('input', () => {
+      // typing a phone number also settles a "give us an email or phone" error, and the other way round
+      Object.values(fields).forEach((g) => { if (g.el.getAttribute('aria-invalid') === 'true' && g.test(g.el.value.trim())) setError(g, false); });
+    });
   });
 
   const label = (sel) => (sel && sel.selectedIndex > 0 ? sel.options[sel.selectedIndex].text : '');
@@ -317,7 +381,8 @@ function initEnquiry() {
     const data = {
       name: val('f-name'),
       company: val('f-company'),
-      contact: val('f-contact'),
+      email: val('f-email'),
+      phone: val('f-phone'),
       service: label(select),
       budget: label($('#f-budget', form)) || 'Not given',
       reach: (form.querySelector('input[name="reach"]:checked') || {}).value || 'Phone call',
@@ -330,7 +395,8 @@ function initEnquiry() {
       '',
       `Name: ${data.name}`,
       data.company ? `Company: ${data.company}` : null,
-      `Email or phone: ${data.contact}`,
+      data.email ? `Email: ${data.email}` : null,
+      data.phone ? `Phone: ${data.phone}` : null,
       `Service: ${data.service}`,
       `Budget: ${data.budget}`,
       `Best way to reach me: ${data.reach}`,
@@ -397,6 +463,7 @@ function initEnquiry() {
 /* ---------------------------------------------------------- */
 window.__sw = true;
 initTracking();
+initTheme();
 initHeader();
 initGlass();
 initReveal();

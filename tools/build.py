@@ -76,6 +76,8 @@ SPRITE = '''<svg width="0" height="0" style="position:absolute" aria-hidden="tru
     <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></symbol>
     <symbol id="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7" /></symbol>
     <symbol id="chev-l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7" /></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" /></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" /></symbol>
     <symbol id="i-web" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2.5" /><path d="M3 8.5h18M8 21h8M12 18v3" /></symbol>
     <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m20 20-4.8-4.8" /></symbol>
     <symbol id="i-ads" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4a1 1 0 0 0 1 1h3l6 4V5L8 9H5a1 1 0 0 0-1 1Z" /><path d="M18 9a4 4 0 0 1 0 6" /></symbol>
@@ -93,22 +95,25 @@ SPRITE = '''<svg width="0" height="0" style="position:absolute" aria-hidden="tru
     </filter>
   </svg>'''
 
-FONTS = 'https://fonts.googleapis.com/css2?family=Hedvig+Letters+Serif:opsz@12..24&family=Geist:wght@400;500&display=swap'
+FONTS = 'https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap'
 # the wordmark's face, subset to the nine letters it sets
 FONT_MARK = 'https://fonts.googleapis.com/css2?family=Inter:wght@600&text=YNTHWORKS&display=block'
-FONT_LINKS = f'''  <link href="{FONTS}" rel="stylesheet">\n  <link href="{FONT_MARK}" rel="stylesheet">'''
+FONT_LINKS = f'''  <link href="{FONTS}" rel="stylesheet">'''
 
 HEAD_SCRIPT = '''<script>
-    // js + motion flags before first paint, so nothing flashes before it animates in
+    // js, motion and theme flags before first paint: nothing flashes before it animates in or changes colour
     (function (d) {
       d.classList.add('js');
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('motion');
+      var t; try { t = localStorage.getItem('sw-theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      d.setAttribute('data-scheme', t);
       // if main.js never runs, show everything anyway
       setTimeout(function () { if (!window.__sw) d.classList.remove('motion'); }, 2500);
     })(document.documentElement);
   </script>'''
 
-PRIMARY_CTA = 'Discuss your project'
+PRIMARY_CTA = 'Book a free consultation'
 
 
 # ==================================================================
@@ -127,7 +132,8 @@ def head(title, description, path, jsonld=(), og_img='maybac-cafe', noindex=Fals
   <title>{e(title)}</title>
   <meta name="description" content="{e(description)}">
   <link rel="canonical" href="{url(path)}">{robots}{gsc}
-  <meta name="theme-color" content="#F4F6FB">
+  <meta name="theme-color" content="#EEF3FC" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0B1A33" media="(prefers-color-scheme: dark)">
   <meta property="og:site_name" content="Synthworks">
   <meta property="og:title" content="{e(title)}">
   <meta property="og:description" content="{e(description)}">
@@ -156,10 +162,10 @@ def analytics():
 
 def header(home=False):
     if home:
-        links = [('#services', 'Services'), ('#work', 'Work'), ('#why', 'Why us'), ('#process', 'Process')]
+        links = [('#services', 'Services'), ('#work', 'Work'), ('#about', 'About'), ('#contact', 'Contact')]
         cta = '#contact'
     else:
-        links = [('/services/', 'Services'), ('/work/', 'Work'), ('/services/#packages', 'Packages'), ('/#process', 'Process')]
+        links = [('/services/', 'Services'), ('/work/', 'Work'), ('/#about', 'About'), ('/contact/', 'Contact')]
         cta = '/contact/'
     nav = '\n'.join(f'          <a href="{h}">{l}</a>' for h, l in links)
     return f'''  <header class="site-header" id="siteHeader">
@@ -170,10 +176,12 @@ def header(home=False):
       <nav class="nav" id="siteNav" aria-label="Primary">
         <div class="nav-links">
 {nav}
-          <a class="nav-contact" href="{cta}">Contact</a>
         </div>
       </nav>
-      <a class="btn btn-sm header-cta" href="{cta}" data-track="cta_header">{PRIMARY_CTA}</a>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch to dark theme" title="Switch theme">
+        <svg class="i i-moon" aria-hidden="true"><use href="#i-moon" /></svg><svg class="i i-sun" aria-hidden="true"><use href="#i-sun" /></svg>
+      </button>
+      <a class="btn btn-sm btn-primary header-cta" href="{cta}" data-track="cta_header">{PRIMARY_CTA}</a>
       <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu">
         <span></span><span></span>
       </button>
@@ -409,7 +417,7 @@ def packages_section(home=True):
     return f'''    <section class="sec" id="packages" aria-labelledby="packagesTitle">
       <div class="wrap">
 {sec_head('packagesTitle', 'Packages', PACKAGES_LEDE)}
-        <div class="pkgs">
+        <div class="pkgs panel glass">
 {packages(home)}
         </div>
         <p class="pkg-note">{e(C.PACKAGES_NOTE)}</p>
@@ -480,7 +488,7 @@ def form(preselect=''):
             data-endpoint="{e(C.FORM['endpoint'])}" data-key="{e(C.FORM['access_key'])}" data-email="{CONTACT['email']}" data-wa="{CONTACT['whatsapp']}">
             <div class="enq-head">
               <h3>Your project</h3>
-              <p>Takes about a minute. Fields marked <span aria-hidden="true">*</span><span class="sr-only">with an asterisk</span> are required.</p>
+              <p>Takes about a minute. Fields marked <span aria-hidden="true">*</span><span class="sr-only">with an asterisk</span> are required, and we need an email or a phone number to reply.</p>
             </div>
             <div class="enq-grid">
               <div class="field">
@@ -493,9 +501,14 @@ def form(preselect=''):
                 <input id="f-company" name="company" type="text" autocomplete="organization">
               </div>
               <div class="field">
-                <label for="f-contact">Email or phone <span class="req" aria-hidden="true">*</span></label>
-                <input id="f-contact" name="contact" type="text" required aria-describedby="f-contact-err">
-                <p class="field-err" id="f-contact-err"></p>
+                <label for="f-email">Email</label>
+                <input id="f-email" name="email" type="email" autocomplete="email" spellcheck="false" aria-describedby="f-email-err">
+                <p class="field-err" id="f-email-err"></p>
+              </div>
+              <div class="field">
+                <label for="f-phone">Phone or WhatsApp</label>
+                <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="f-phone-err">
+                <p class="field-err" id="f-phone-err"></p>
               </div>
               <div class="field">
                 <label for="f-service">Service <span class="req" aria-hidden="true">*</span></label>
@@ -506,7 +519,7 @@ def form(preselect=''):
                 <label for="f-budget">Estimated budget</label>
                 <select id="f-budget" name="budget">{budgets}</select>
               </div>
-              <fieldset class="field">
+              <fieldset class="field field-full">
                 <legend>Best way to reach you</legend>
                 <div class="radios">
                   <label><input type="radio" name="reach" value="Phone call" checked>Call</label>
@@ -586,7 +599,7 @@ def page_hero(crumb_items, h1, lede, actions='', aside='', cls=''):
 def glance(label, rows):
     items = ''.join(f'<div><dt>{e(k)}</dt><dd>{v}</dd></div>' for k, v in rows)
     return f'''
-          <aside class="glance sheet crop" aria-label="{e(label)}">
+          <aside class="glance sheet glass" aria-label="{e(label)}">
             <dl>{items}</dl>
           </aside>'''
 
@@ -780,9 +793,11 @@ def services_hub():
     <section class="sec" aria-labelledby="allTitle">
       <div class="wrap">
         <h2 class="sr-only" id="allTitle">All services</h2>
+        <div class="panel glass svc-panel">
         <ul class="svc-rows">
 {services_list()}
         </ul>
+        </div>
       </div>
     </section>
 
@@ -841,10 +856,10 @@ def contact_page():
 
     <section class="sec sec-tight" id="contact" aria-label="Enquiry form and contact details">
       <div class="wrap contact-grid">
-        <div class="sheet crop">
+        <div class="sheet glass">
 {form()}
         </div>
-        <div class="contact-side">
+        <div class="contact-side panel glass">
           <h2>Prefer to talk?</h2>
 {contact_side()}
         </div>
@@ -867,9 +882,11 @@ def not_found():
     <section class="sec" aria-labelledby="svcTitle">
       <div class="wrap">
         <h2 class="sr-only" id="svcTitle">Our services</h2>
+        <div class="panel glass svc-panel">
         <ul class="svc-rows">
 {services_list()}
         </ul>
+        </div>
       </div>
     </section>'''
     return page(head('Page not found | Synthworks', 'This page could not be found.', '/404.html', noindex=True), main)
@@ -899,6 +916,7 @@ def build_home():
     doc = fill(doc, 'services', services_list())
     doc = fill(doc, 'gallery', gallery())
     doc = fill(doc, 'testimonials', testimonials())
+    doc = fill(doc, 'packages', packages_section(home=True))
     doc = fill(doc, 'form', form())
     doc = fill(doc, 'contact-side', contact_side())
     doc = fill(doc, 'footer', footer())

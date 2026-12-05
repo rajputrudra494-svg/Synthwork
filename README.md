@@ -8,18 +8,19 @@ A static, front-end-only site: plain HTML, CSS and JavaScript with no build step
 
 ## The idea
 
-**Apple-grade calm, in liquid glass.** Big fragment headlines, dark and light bands that alternate, one lead
-sentence per section, and the real client screenshots doing the talking. Glass is the floating layer (nav, captions,
-controls, panels over rich backgrounds); content stays solid.
+**Apple-style calm in one family of blues.** Big centred semibold headlines, generous space, pill buttons, a thin
+frosted bar, and the real client screenshots doing the talking. Light and dark themes, switchable, remembered per visitor.
 
-- **Colour — four, and nothing else:** Graphite `#1D1D1F`, Steel `#6E6E73`, White `#FFFFFF`, Signal Blue
-  `#2457D6`. Every other tone is a `color-mix()` of these (paper band, secondary text on dark, blue on dark) or one of
-  them at lower alpha. Blue is for actions, links and highlights only. Form errors use a blue rim and marker, not red.
-- **Type** — Inter with optical sizing, one limited scale (display, h2, h3, lead, body, small) defined as tokens at
-  the top of `styles.css`. Negative tracking on large sizes, near zero on body.
-- **Liquid glass** — `.glass` draws the material on `::before` (blur + saturation + rim light) and a pointer-following
-  specular on `::after`. In Chromium, `.glass-liquid` also refracts what is behind it through the `#lg-refract` SVG
-  filter in the sprite. Falls back to frosted glass elsewhere, solid with `prefers-reduced-transparency`.
+- **Colour — four blues, and nothing else:** Ice Blue `#8AB4FF`, Deep Navy `#0B1A33`, Mist White `#EEF3FC`, Signal Blue
+  `#2457D6`. Every other tone is a `color-mix()` of these (tokens in `tokens.css`). Light theme: navy on mist, Signal Blue
+  for actions. Dark theme: mist on navy, Ice Blue for actions. The logo keeps its original files' colours (`#1D1D1F` on
+  light grounds, `#FFFFFF` on dark) and is never recoloured.
+- **Theme** — the head script sets `data-scheme` before first paint (saved choice in `localStorage['sw-theme']`, else
+  the system setting), so there is no flash; the moon/sun button in the bar switches it.
+- **Type** — SF Pro on Apple devices, Inter (variable, optical sizes) everywhere else. Semibold display with tight
+  tracking, 17px body.
+- **The bar** — full width, 56px, frosted (`backdrop-filter` blur and saturation) with a hairline under it; solid with
+  `prefers-reduced-transparency`. On small screens the links open as a sheet from the menu button.
 - **Motion** — hero copy rises into focus on load; below the fold, blocks reveal as they enter and section headlines
   wipe up. The hero display settles flat as you scroll (a lid opening), "Impossible to ignore." fills with light, the
   process rail draws itself, gallery cards ease to full size at centre. Cross-page view transitions. All of it is off
@@ -42,7 +43,7 @@ Built to the website audit (clarity, proof, conversion, SEO):
 | `/contact/` | The enquiry form (`?service=seo` pre-selects a service) |
 | `404.html`, `sitemap.xml`, `robots.txt` | Generated |
 
-One primary call to action everywhere: **Discuss your project**.
+One primary call to action everywhere: **Book a free consultation**.
 
 ## How it's built
 
