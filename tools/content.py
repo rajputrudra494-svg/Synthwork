@@ -17,7 +17,7 @@ SITE = {
     'name': 'Synthworks',
     'url': 'https://synthworks.ddns.net',       # no trailing slash (the canonical domain Google indexes)
     'brand_line': 'Impossible to ignore.',
-    'asset_v': '124',                              # bump after changing styles.css or js/main.js
+    'asset_v': '125',                              # bump after changing styles.css or js/main.js
     # Google Search Console: paste the content="..." value of the HTML-tag verification here
     'gsc_verification': '',
     'updated': '2026-12-11',                       # sitemap <lastmod>; set to the date you deploy

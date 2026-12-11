@@ -118,13 +118,13 @@ if __name__ == '__main__':
 
 
 def work_thumbs():
-    """240x150 previews of each live site for the About band's strip (a few KB each)."""
+    """360x225 previews of each live site for the About band's strip (a few KB each)."""
     out = ROOT / 'assets' / 'work' / 'thumbs'
     out.mkdir(exist_ok=True)
     for src in sorted((ROOT / 'assets' / 'work').glob('*.webp')):
         im = Image.open(src).convert('RGB')
         w, h = im.size
-        im = im.crop((0, 0, w, round(w * 10 / 16))).resize((240, 150), Image.LANCZOS)
+        im = im.crop((0, 0, w, round(w * 10 / 16))).resize((360, 225), Image.LANCZOS)
         im.save(out / src.name, 'WEBP', quality=78, method=6)
     print('thumbs', len(list(out.glob('*.webp'))))
 

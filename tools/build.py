@@ -398,9 +398,13 @@ def gallery():
 
 
 def site_strip():
-    """Every live site as a small overlapping preview: the 13 in the About band, made visible."""
-    return '\n'.join(f'              <li><img src="/assets/work/thumbs/{w['img']}.webp" alt="" width="240" height="150" loading="lazy" decoding="async" title="{e(w['title'])}"></li>'
-                     for w in C.WORK)
+    """Every live site as a small browser tile, twice over so the wall can loop without a seam."""
+    def tile(w, dup):
+        hide = ' aria-hidden="true"' if dup else ''
+        return (f'              <li class="site-tile"{hide}><span class="site-shot"><span class="site-bar"><i></i><i></i><i></i></span>'
+                f'<img src="/assets/work/thumbs/{w['img']}.webp" alt="" width="360" height="225" loading="lazy" decoding="async"></span>'
+                f'<span class="site-name">{e(w['title'])}</span></li>')
+    return '\n'.join([tile(w, False) for w in C.WORK] + [tile(w, True) for w in C.WORK])
 
 
 def case_card(c, heading='h3'):
