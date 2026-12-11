@@ -57,6 +57,7 @@ def host(u):
 ARROW = '<svg class="i" aria-hidden="true"><use href="#arrow" /></svg>'
 EXT = '<svg class="i" aria-hidden="true"><use href="#i-ext" /></svg>'
 CHECK = '<svg class="i" aria-hidden="true"><use href="#i-check" /></svg>'
+CHECKC = '<svg class="i" aria-hidden="true"><use href="#i-check-c" /></svg>'
 CROSS = '<svg class="i" aria-hidden="true"><use href="#i-x" /></svg>'
 NEWTAB = '<span class="sr-only"> (opens in a new tab)</span>'
 
@@ -78,14 +79,16 @@ SPRITE = '''<svg width="0" height="0" style="position:absolute" aria-hidden="tru
     <symbol id="chev-l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7" /></symbol>
     <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" /></symbol>
     <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" /></symbol>
-    <symbol id="i-web" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2.5" /><path d="M3 8.5h18M8 21h8M12 18v3" /></symbol>
-    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m20 20-4.8-4.8" /></symbol>
-    <symbol id="i-ads" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4a1 1 0 0 0 1 1h3l6 4V5L8 9H5a1 1 0 0 0-1 1Z" /><path d="M18 9a4 4 0 0 1 0 6" /></symbol>
-    <symbol id="i-design" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 2-2 0-1.6-1.6-2 0-3.4.8-.7 2-.6 3-.6A4 4 0 0 0 21 11a8.4 8.4 0 0 0-9-8Z" /><circle cx="7.5" cy="11" r="1.2" /><circle cx="11" cy="7" r="1.2" /><circle cx="16" cy="8" r="1.2" /></symbol>
-    <symbol id="i-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9Z" /></symbol>
-    <symbol id="i-video" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2.5" /><path d="m16 10.5 5-3v9l-5-3" /></symbol>
-    <symbol id="i-ai" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1" /><circle cx="12" cy="12" r="3" /></symbol>
-    <symbol id="i-care" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.4 3.1 8.2 7.5 9.5 4.4-1.3 7.5-5.1 7.5-9.5V6Z" /><path d="m9 12 2.2 2.2L15.5 10" /></symbol>
+    <!-- service icons: 24px grid, 1.6 stroke, one tinted shape each (designed as a set) -->
+    <symbol id="i-web" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.75" y="4" width="18.5" height="16" rx="3.25" fill="currentColor" fill-opacity=".18" /><path d="M2.75 8.75h18.5" /><circle cx="5.75" cy="6.4" r=".75" fill="currentColor" stroke="none" /><circle cx="8.15" cy="6.4" r=".75" fill="currentColor" stroke="none" /><path d="m9.75 12.25-2.5 2.25 2.5 2.25M14.25 12.25l2.5 2.25-2.5 2.25" /></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.25" fill="currentColor" fill-opacity=".18" /><path d="m15.75 15.75 5 5" stroke-width="2" /><path d="m6.75 12.75 2.5-2.5 2 2 3.25-3.5" /><path d="M12.25 8.75h2.25V11" /></symbol>
+    <symbol id="i-ads" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="13" r="8.25" fill="currentColor" fill-opacity=".18" /><circle cx="11" cy="13" r="4.25" /><circle cx="11" cy="13" r="1.1" fill="currentColor" stroke="none" /><path d="M11 13 19.5 4.5" /><path d="M16.25 4.25h3.5v3.5" /></symbol>
+    <symbol id="i-design" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2" fill="currentColor" fill-opacity=".18" /><circle cx="17" cy="7" r="4" /><path d="M7 13.5 11 20.75H3Z" /><path d="M13 17.25c1.33-2.33 2.67-2.33 4 0s2.67 2.33 4 0" /></symbol>
+    <symbol id="i-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3.25h8l3.25 7L12 21 4.75 10.25Z" fill="currentColor" fill-opacity=".18" /><path d="M12 21v-7.4" /><circle cx="12" cy="11.75" r="1.75" /><path d="M8 3.25h8" stroke-width="2" /></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.75" y="4.25" width="18.5" height="15.5" rx="3.25" fill="currentColor" fill-opacity=".18" /><path d="M10 8.6v5.3a.6.6 0 0 0 .9.52l4.4-2.65a.6.6 0 0 0 0-1.04L10.9 8.08a.6.6 0 0 0-.9.52Z" fill="currentColor" stroke="none" /><path d="M6.25 16.75h11.5" stroke-opacity=".45" /><path d="M6.25 16.75h4.5" /></symbol>
+    <symbol id="i-ai" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.75" y="3.75" width="7.5" height="7.5" rx="2.25" fill="currentColor" fill-opacity=".18" /><rect x="13.75" y="12.75" width="7.5" height="7.5" rx="2.25" /><path d="M6.5 11.25v2.5a2.75 2.75 0 0 0 2.75 2.75h4.5" /><path d="M18 2.75l.95 2.3 2.3.95-2.3.95L18 9.25l-.95-2.3-2.3-.95 2.3-.95Z" fill="currentColor" stroke="none" /></symbol>
+    <symbol id="i-care" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.75 4.75 5.6v5.65c0 4.55 3.05 8.3 7.25 9.75 4.2-1.45 7.25-5.2 7.25-9.75V5.6Z" fill="currentColor" fill-opacity=".18" /><path d="m8.75 12.1 2.3 2.3 4.2-4.5" /></symbol>
+    <symbol id="i-check-c" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.25" fill="currentColor" fill-opacity=".18" stroke="none" /><path d="m8.1 12.3 2.6 2.6L16 9.6" stroke-width="2" /></symbol>
     <filter id="lg-refract" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
       <feTurbulence type="fractalNoise" baseFrequency="0.011 0.016" numOctaves="2" seed="11" result="noise" />
       <feGaussianBlur in="noise" stdDeviation="2.5" result="soft" />
@@ -361,7 +364,7 @@ def services_cards():
         g_label, _ = C.SERVICE_GROUPS[s['group']]
         size = {'website-development': ' svc-item--feature', 'ai-automation': ' svc-item--wide'}.get(s['slug'], '')
         n = 4 if 'feature' in size else 3
-        items = ''.join(f'<li>{CHECK}{e(d)}</li>' for d, _ in s['deliverables'][:n])
+        items = ''.join(f'<li>{CHECKC}{e(d)}</li>' for d, _ in s['deliverables'][:n])
         out.append(f'''          <li class="svc-item{size}" data-group="{s['group']}">
             <a class="svc-card" href="/services/{s['slug']}/">
               <span class="svc-top"><span class="svc-ico"><svg class="i" aria-hidden="true"><use href="#{s['icon']}" /></svg></span><span class="svc-tag">{g_label}</span><span class="svc-no" aria-hidden="true">{i:02d}</span></span>

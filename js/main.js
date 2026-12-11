@@ -11,6 +11,7 @@ const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const root = document.documentElement;
 const motion = root.classList.contains('motion') && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+const scrollDriven = motion && !!(window.CSS && CSS.supports('animation-timeline: view()'));
 
 /* ==========================================================
    ANALYTICS HOOKS — CTA clicks and form events.
@@ -196,6 +197,8 @@ function initGlass() {
    ========================================================== */
 function initReveal() {
   if (!motion || !('IntersectionObserver' in window)) return;
+  // where the browser can tie animation to scroll, these move with the scroll in CSS instead
+  const byScroll = scrollDriven ? ['.svc-item', '.facts > li', '.pkgs > *'] : [];
   const groups = [
     '.split-head', '.sec-head', '.svc-rows > li', '.work-index > li', '.work-figure', '.facts > li', '.steps > li',
     '.contact-grid > *', '.cases > *', '.pkgs > *', '.delivs > li', '.exps > div', '.faq-item',
@@ -204,7 +207,7 @@ function initReveal() {
   ];
   const vh = innerHeight;
   const items = [];
-  groups.forEach((sel) => $$(sel).forEach((el) => {
+  groups.filter((sel) => !byScroll.includes(sel)).forEach((sel) => $$(sel).forEach((el) => {
     if (el.classList.contains('rv') || el.getBoundingClientRect().top < vh * 0.92) return; // on screen already: leave it be
     const sibs = [...el.parentElement.children].filter((c) => c.matches(sel));
     el.style.setProperty('--i', Math.min(sibs.indexOf(el), 6)); // 6 x 60ms: the cascade stays under 400ms
@@ -482,7 +485,7 @@ function initJourney() {
   let raf = 0;
   const update = () => {
     raf = 0;
-    const r = box.getBoundingClientRect();
+    const r = ($('.jr-rail', box) || box).getBoundingClientRect();
     const line = innerHeight * 0.62; // the reading line, a little below the middle
     const p = Math.min(1, Math.max(0, (line - r.top) / r.height));
     box.style.setProperty('--p', p.toFixed(4));
@@ -497,6 +500,42 @@ function initJourney() {
   update();
 }
 
+/* ==========================================================
+   SCROLL: a reading-progress hairline (drawn by CSS) and the
+   About figures counting up the first time they come into view.
+   ========================================================== */
+function initScroll() {
+  if (!motion) return;
+  if (scrollDriven) {
+    const meter = document.createElement('div');
+    meter.className = 'scroll-meter';
+    meter.setAttribute('aria-hidden', 'true');
+    document.body.append(meter);
+  }
+  if (!('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((en) => {
+      if (!en.isIntersecting) return;
+      io.unobserve(en.target);
+      const el = en.target;
+      const end = parseInt(el.textContent, 10);
+      if (Number.isNaN(end)) return;
+      const start = end === 0 ? 9 : 0; // "0 templates" counts down to nothing
+      const t0 = performance.now();
+      const dur = 1100;
+      el.setAttribute('aria-label', String(end));
+      const tick = (t) => {
+        const k = Math.min(1, (t - t0) / dur);
+        el.textContent = String(Math.round(start + (end - start) * (1 - Math.pow(1 - k, 3))));
+        if (k < 1) requestAnimationFrame(tick);
+      };
+      el.textContent = String(start);
+      requestAnimationFrame(tick);
+    });
+  }, { threshold: 0.6 });
+  $$('.fact-num').forEach((n) => io.observe(n));
+}
+
 /* ---------------------------------------------------------- */
 window.__sw = true;
 initTracking();
@@ -506,6 +545,7 @@ initGlass();
 initReveal();
 initWorkIndex();
 initJourney();
+initScroll();
 initWorkFilters();
 initContact();
 initEnquiry();
