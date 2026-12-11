@@ -17,7 +17,7 @@ SITE = {
     'name': 'Synthworks',
     'url': 'https://synthworks.ddns.net',       # no trailing slash (the canonical domain Google indexes)
     'brand_line': 'Impossible to ignore.',
-    'asset_v': '126',                              # bump after changing styles.css or js/main.js
+    'asset_v': '128',                              # bump after changing styles.css or js/main.js
     # Google Search Console: paste the content="..." value of the HTML-tag verification here
     'gsc_verification': '',                       # Google Search Console > HTML tag > the content="..." value
     'bing_verification': '',                      # Bing Webmaster Tools > HTML meta tag > the content="..." value
