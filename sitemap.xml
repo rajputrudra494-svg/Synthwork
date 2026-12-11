@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://synthworks.ddns.net/</loc><lastmod>2026-12-11</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url><loc>https://synthworks.ddns.net/</loc><lastmod>2026-12-11</lastmod><image:image><image:loc>https://synthworks.ddns.net/assets/og-image.png</image:loc></image:image><image:image><image:loc>https://synthworks.ddns.net/assets/work/maybac-cafe.webp</image:loc></image:image><image:image><image:loc>https://synthworks.ddns.net/assets/work/ks-antarvan.webp</image:loc></image:image><image:image><image:loc>https://synthworks.ddns.net/assets/work/the-cakesmith.webp</image:loc></image:image><image:image><image:loc>https://synthworks.ddns.net/assets/work/greenlands.webp</image:loc></image:image></url>
   <url><loc>https://synthworks.ddns.net/services/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://synthworks.ddns.net/services/website-development/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://synthworks.ddns.net/services/seo/</loc><lastmod>2026-12-11</lastmod></url>
@@ -10,10 +10,10 @@
   <url><loc>https://synthworks.ddns.net/services/video-production/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://synthworks.ddns.net/services/ai-automation/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://synthworks.ddns.net/services/website-maintenance/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://synthworks.ddns.net/work/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://synthworks.ddns.net/work/maybac-cafe/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://synthworks.ddns.net/work/ks-antarvan/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://synthworks.ddns.net/work/the-cakesmith/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://synthworks.ddns.net/work/greenlands/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://synthworks.ddns.net/work/</loc><lastmod>2026-12-11</lastmod><image:image><image:loc>https://synthworks.ddns.net/assets/work/engine-cafe.webp</image:loc></image:image><image:image><image:loc>https://synthworks.ddns.net/assets/work/cup2eat.webp</image:loc></image:image><image:image><image:loc>https://synthworks.ddns.net/assets/work/dumb-cafe.webp</image:loc></image:image><image:image><image:loc>https://synthworks.ddns.net/assets/work/maybac-cafe.webp</image:loc></image:image><image:image><image:loc>https://synthworks.ddns.net/assets/work/oscar-pizza.webp</image:loc></image:image><image:image><image:loc>https://synthworks.ddns.net/assets/work/the-cakesmith.webp</image:loc></image:image><image:image><image:loc>https://synthworks.ddns.net/assets/work/sukoon-cafe.webp</image:loc></image:image><image:image><image:loc>https://synthworks.ddns.net/assets/work/cafe-restaurant.webp</image:loc></image:image><image:image><image:loc>https://synthworks.ddns.net/assets/work/ninis-kitchen.webp</image:loc></image:image><image:image><image:loc>https://synthworks.ddns.net/assets/work/greenlands.webp</image:loc></image:image><image:image><image:loc>https://synthworks.ddns.net/assets/work/ks-antarvan.webp</image:loc></image:image><image:image><image:loc>https://synthworks.ddns.net/assets/work/3-story-cafe.webp</image:loc></image:image><image:image><image:loc>https://synthworks.ddns.net/assets/work/cafe-beats-arena.webp</image:loc></image:image></url>
+  <url><loc>https://synthworks.ddns.net/work/maybac-cafe/</loc><lastmod>2026-12-11</lastmod><image:image><image:loc>https://synthworks.ddns.net/assets/work/maybac-cafe.webp</image:loc></image:image></url>
+  <url><loc>https://synthworks.ddns.net/work/ks-antarvan/</loc><lastmod>2026-12-11</lastmod><image:image><image:loc>https://synthworks.ddns.net/assets/work/ks-antarvan.webp</image:loc></image:image></url>
+  <url><loc>https://synthworks.ddns.net/work/the-cakesmith/</loc><lastmod>2026-12-11</lastmod><image:image><image:loc>https://synthworks.ddns.net/assets/work/the-cakesmith.webp</image:loc></image:image></url>
+  <url><loc>https://synthworks.ddns.net/work/greenlands/</loc><lastmod>2026-12-11</lastmod><image:image><image:loc>https://synthworks.ddns.net/assets/work/greenlands.webp</image:loc></image:image></url>
   <url><loc>https://synthworks.ddns.net/contact/</loc><lastmod>2026-12-11</lastmod></url>
 </urlset>

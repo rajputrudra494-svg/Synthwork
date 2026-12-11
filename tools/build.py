@@ -127,8 +127,9 @@ def seo_tags(title, description, path, og_img=None, noindex=False):
     img = url('/assets/og-image.png') if og_img is None else url('/assets/work/' + og_img + '.webp')
     robots = 'noindex, follow' if noindex else 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
     gsc = f'\n  <meta name="google-site-verification" content="{e(SITE["gsc_verification"])}">' if SITE['gsc_verification'] else ''
-    return f'''  <link rel="canonical" href="{url(path)}">
-  <meta name="robots" content="{robots}">{gsc}
+    bing = f'\n  <meta name="msvalidate.01" content="{e(SITE["bing_verification"])}">' if SITE.get('bing_verification') else ''
+    canon = '' if noindex else f'  <link rel="canonical" href="{url(path)}">\n'
+    return f'''{canon}  <meta name="robots" content="{robots}">{gsc}{bing}
   <meta name="author" content="Synthworks">
   <meta property="og:site_name" content="Synthworks">
   <meta property="og:locale" content="en_IN">
@@ -305,7 +306,7 @@ def ld_org():
     """One organisation entity (with a stable @id) that every page can point to: what Google uses for the brand."""
     return {
         '@context': 'https://schema.org', '@type': 'ProfessionalService', '@id': url('/#organization'),
-        'name': 'Synthworks', 'alternateName': ['Synth Works', 'Synthworks Studio'],
+        'name': 'Synthworks', 'alternateName': ['Synth Works', 'Synthwork', 'Synthworks Studio', 'Synthworks Surat'],
         'slogan': SITE['brand_line'], 'url': SITE['url'] + '/',
         'logo': {'@type': 'ImageObject', 'url': url('/assets/icons/icon-512.png'), 'width': 512, 'height': 512},
         'image': url('/assets/og-image.png'),
@@ -322,9 +323,19 @@ def ld_org():
     }
 
 
+def ld_work_list():
+    """The 13 live sites as an ItemList, each credited to the organisation."""
+    return {'@context': 'https://schema.org', '@type': 'ItemList', 'name': 'Websites built by Synthworks',
+            'numberOfItems': len(C.WORK), 'itemListElement': [
+                {'@type': 'ListItem', 'position': i, 'item': {
+                    '@type': 'WebSite', 'name': w['title'], 'url': w['live'],
+                    'image': url(f'/assets/work/{w["img"]}.webp'),
+                    'creator': {'@id': url('/#organization')}}} for i, w in enumerate(C.WORK, 1)]}
+
+
 def ld_site():
     return {'@context': 'https://schema.org', '@type': 'WebSite', '@id': url('/#website'), 'name': 'Synthworks',
-            'alternateName': ['Synth Works', 'synthworks'], 'url': SITE['url'] + '/', 'inLanguage': 'en-IN',
+            'alternateName': ['Synth Works', 'Synthwork', 'synthworks'], 'url': SITE['url'] + '/', 'inLanguage': 'en-IN',
             'publisher': {'@id': url('/#organization')}}
 
 
@@ -863,8 +874,12 @@ def case_page(c):
     ld = [ld_breadcrumbs([('Home', '/'), ('Work', '/work/'), (c['title'], path)]),
           {'@context': 'https://schema.org', '@type': 'CreativeWork', 'name': f'{c["title"]} website', 'url': url(path),
            'about': c['summary'], 'creator': {'@type': 'Organization', '@id': url('/#organization'), 'name': 'Synthworks'},'image': url(f'/assets/work/{c["img"]}.webp')}]
-    title = f'{c["title"]} Website Case Study: {c["sector"]}, {c["location"]} | Synthworks'
-    desc = f'{c["summary"]} See the requirement, the solution and what we built for {c["title"]} in {c["location"]}.'
+    city = c['location'].split(',')[-1].strip()
+    title = f'{c["title"]} Website Case Study, {city} | Synthworks'
+    desc = c['summary']
+    tail = f' A Synthworks case study, {city}.'
+    if len(desc + tail) <= 160:
+        desc += tail
     return page(head(title, desc, path, ld, c['img']), main)
 
 
@@ -897,7 +912,7 @@ def services_hub():
 
 {cta_band()}'''
     ld = [ld_breadcrumbs([('Home', '/'), ('Services', path)]), ld_faq(C.FAQ)]
-    return page(head('Services: Websites, SEO, Meta Ads, Design & Automation | Synthworks',
+    return page(head('Services: Websites, SEO, Ads, Design & Automation | Synthworks',
                      'Website development, SEO, Meta ads, graphic design, branding, video, AI automation and website maintenance, plus clear packages quoted before we start.',
                      path, ld), main)
 
@@ -927,7 +942,7 @@ def work_hub():
 {cta_band('website-development')}'''
     return page(head('Our Work: 13 Live Websites & Case Studies | Synthworks',
                      'Case studies and 13 live websites Synthworks built for cafés, restaurants, bakeries and brands in Surat and Mumbai.',
-                     path, [ld_breadcrumbs([('Home', '/'), ('Work', path)])]), main)
+                     path, [ld_breadcrumbs([('Home', '/'), ('Work', path)]), ld_work_list()]), main)
 
 
 def contact_page():
@@ -981,9 +996,9 @@ def fill(doc, name, body):
     return pat.sub(lambda m: f'{m.group(1)}\n{body}\n{m.group(3)}', doc)
 
 
-HOME_TITLE = 'Synthworks | Website Design, SEO & Branding Studio in Surat, India'
-HOME_DESC = ('Synthworks is a web design and digital studio in Surat, India: custom websites, SEO, Meta ads, branding, '
-             'video and AI automation. 13 live sites for cafés, restaurants and brands. Free consultation.')
+HOME_TITLE = 'Synthworks | Web Design, SEO & Branding Studio in Surat'
+HOME_DESC = ('Synthworks is a web design studio in Surat, India: custom websites, SEO, Meta ads, branding and '
+             'AI automation. 13 live sites built. Free consultation.')
 
 
 def build_home():
@@ -1033,8 +1048,17 @@ def main():
     out.append(write('404.html', not_found()))
 
     paths = ['/', '/services/'] + [f'/services/{s["slug"]}/' for s in C.SERVICES] + ['/work/'] + [f'/work/{c["slug"]}/' for c in C.CASES] + ['/contact/']
-    sm = '\n'.join(f'  <url><loc>{url(p)}</loc><lastmod>{SITE["updated"]}</lastmod></url>' for p in paths)
-    out.append(write('sitemap.xml', f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{sm}\n</urlset>\n'))
+    imgs = {'/': ['/assets/og-image.png'] + [f'/assets/work/{c["img"]}.webp' for c in C.CASES],
+            '/work/': [f'/assets/work/{w["img"]}.webp' for w in C.WORK]}
+    imgs.update({f'/work/{c["slug"]}/': [f'/assets/work/{c["img"]}.webp'] for c in C.CASES})
+
+    def sm_url(p):
+        im = ''.join(f'<image:image><image:loc>{url(i)}</image:loc></image:image>' for i in imgs.get(p, []))
+        return f'  <url><loc>{url(p)}</loc><lastmod>{SITE["updated"]}</lastmod>{im}</url>'
+    sm = '\n'.join(sm_url(p) for p in paths)
+    out.append(write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n'
+                     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
+                     f'{sm}\n</urlset>\n'))
     out.append(write('site.webmanifest', json.dumps({
         'name': 'Synthworks', 'short_name': 'Synthworks', 'description': HOME_DESC, 'start_url': '/', 'display': 'standalone',
         'background_color': '#0B1A33', 'theme_color': '#0B1A33',
