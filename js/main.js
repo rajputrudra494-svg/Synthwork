@@ -520,7 +520,7 @@ function initScroll() {
       const el = en.target;
       const end = parseInt(el.textContent, 10);
       if (Number.isNaN(end)) return;
-      const start = end === 0 ? 9 : 0; // "0 templates" counts down to nothing
+      const start = 0;
       const t0 = performance.now();
       const dur = 1100;
       el.setAttribute('aria-label', String(end));

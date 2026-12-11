@@ -6,7 +6,9 @@ SYNTHWORKS: raster icons and the social share card.
 Writes assets/icons/*.png (favicon, Apple touch icon, PWA icons, the
 512px logo Google uses for the brand) and assets/og-image.png (the
 1200x630 card shown when a link is shared). Needs Pillow; run it only
-when the mark or the tagline changes. The pages themselves never need it.
+when the mark or the tagline changes. Also writes
+assets/work/thumbs/*.webp, the small site previews in the About band;
+run it again after adding a site to WORK. The pages themselves never need it.
 """
 import math
 from pathlib import Path
@@ -113,3 +115,19 @@ def main():
 
 if __name__ == '__main__':
     main()
+
+
+def work_thumbs():
+    """240x150 previews of each live site for the About band's strip (a few KB each)."""
+    out = ROOT / 'assets' / 'work' / 'thumbs'
+    out.mkdir(exist_ok=True)
+    for src in sorted((ROOT / 'assets' / 'work').glob('*.webp')):
+        im = Image.open(src).convert('RGB')
+        w, h = im.size
+        im = im.crop((0, 0, w, round(w * 10 / 16))).resize((240, 150), Image.LANCZOS)
+        im.save(out / src.name, 'WEBP', quality=78, method=6)
+    print('thumbs', len(list(out.glob('*.webp'))))
+
+
+if __name__ == '__main__':
+    work_thumbs()

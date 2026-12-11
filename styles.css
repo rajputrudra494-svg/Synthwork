@@ -1367,3 +1367,65 @@ body::before {
 }
 .fact-num { font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: no-preference) { @supports (animation-timeline: view()) { .js.motion .pkgs > :nth-child(4) { animation-range: entry 24% cover 42%; } } }
+
+/* ---------- 20. about figures: two facts, each shown as well as told ---------- */
+.facts--two { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.facts--two > li { position: relative; overflow: hidden; align-items: stretch; justify-content: space-between; gap: var(--space-xl); }
+.facts--two > li::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(90% 80% at 0% 0%, color-mix(in oklab, var(--color-accent) 16%, transparent), transparent 60%);
+}
+.fact-row { display: flex; align-items: center; gap: var(--space-lg); }
+.facts--two .fact-num {
+  flex: none; font-size: clamp(3.5rem, 5vw + 1rem, 6rem); line-height: 0.9; letter-spacing: -0.05em;
+  background: linear-gradient(160deg, var(--color-ink) 10%, var(--color-accent) 95%); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.facts--two .fact-text { max-width: 30ch; }
+
+/* the thirteen sites, overlapping like a fanned deck across the card; they spread when you point at it */
+.site-strip { --over: clamp(22px, 2.6vw, 38px); list-style: none; padding: 0 var(--over) 10px 0; margin: 0; display: flex; }
+.site-strip li { flex: 1 1 0; min-width: 0; position: relative; transition: transform var(--dur-long) var(--ease-out); }
+.site-strip li:nth-child(even) { transform: translateY(8px); }
+.site-strip img {
+  display: block; width: calc(100% + var(--over)); max-width: none; aspect-ratio: 16 / 10; height: auto; object-fit: cover; object-position: top;
+  border-radius: 10px; box-shadow: 0 0 0 2px var(--color-band, var(--navy)), 0 14px 24px -12px rgb(0 0 0 / 0.7);
+}
+.fact-sites:hover .site-strip li { transform: translateY(-4px); transition-duration: 500ms; }
+.fact-sites:hover .site-strip li:nth-child(even) { transform: translateY(4px); }
+.site-strip li:hover { z-index: 1; transform: translateY(-10px) scale(1.18) !important; transition-duration: var(--dur-short); }
+
+/* one line through every step, the steps evenly spaced along it: the same person the whole way */
+.one-path { list-style: none; padding: 0; margin: 0 0 var(--space-xs); width: 100%; height: calc(var(--space-lg) + 1.4em); position: relative; font-size: var(--text-sm); }
+.one-path::before {
+  content: ""; position: absolute; left: 6px; right: 6px; top: 5px; height: 2px; border-radius: 2px;
+  background: linear-gradient(90deg, var(--color-accent), color-mix(in oklab, var(--color-accent) 55%, transparent));
+}
+.one-path li {
+  position: absolute; top: 0; left: calc(var(--k) * 100% / 3); translate: calc(var(--k) * -100% / 3) 0;
+  padding-top: var(--space-lg); font-weight: 600; white-space: nowrap; color: var(--color-ink); text-align: center;
+}
+.one-path li::before {
+  content: ""; position: absolute; top: 0; left: calc(var(--k) * (100% - 12px) / 3); width: 12px; height: 12px; border-radius: 50%; background: var(--color-accent);
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--color-accent) 22%, transparent);
+}
+.one-path li:nth-child(1) { --k: 0; }
+.one-path li:nth-child(2) { --k: 1.5; translate: -50% 0; }
+.one-path li:nth-child(2)::before { left: calc(50% - 6px); }
+.one-path li:nth-child(3) { --k: 1.5; translate: -50% 0; }
+.one-path li:nth-child(3)::before { left: calc(50% - 6px); }
+.one-path li:nth-child(4) { --k: 3; }
+.one-path li:nth-child(2) { left: 33.333%; }
+.one-path li:nth-child(3) { left: 66.667%; }
+
+@media (max-width: 60rem) {
+  .facts--two { grid-template-columns: minmax(0, 1fr); }
+  .facts--two > li { flex-direction: column; align-items: stretch; }
+}
+@media (max-width: 40rem) {
+  .fact-row { flex-direction: column; align-items: flex-start; gap: var(--space-xs); }
+  .site-strip { --over: 16px; }
+  .one-path { font-size: var(--text-xs); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fact-sites:hover .site-strip li, .site-strip li:hover { transform: none !important; }
+}

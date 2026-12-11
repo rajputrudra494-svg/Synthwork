@@ -397,6 +397,12 @@ def gallery():
             </li>''' for c in C.CASES)
 
 
+def site_strip():
+    """Every live site as a small overlapping preview: the 13 in the About band, made visible."""
+    return '\n'.join(f'              <li><img src="/assets/work/thumbs/{w['img']}.webp" alt="" width="240" height="150" loading="lazy" decoding="async" title="{e(w['title'])}"></li>'
+                     for w in C.WORK)
+
+
 def case_card(c, heading='h3'):
     svcs = ', '.join(e(short(SVC[t])) for t in c['services'])
     return f'''          <article class="case">
@@ -990,6 +996,7 @@ def build_home():
     doc = fill(doc, 'header', header(home=True))
     doc = fill(doc, 'services', services_block())
     doc = fill(doc, 'gallery', gallery())
+    doc = fill(doc, 'sites', site_strip())
     doc = fill(doc, 'testimonials', testimonials())
     doc = fill(doc, 'packages', packages_section(home=True))
     doc = fill(doc, 'form', form())
