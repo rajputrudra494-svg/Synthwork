@@ -1,0 +1,27 @@
+{
+  "name": "Synthworks",
+  "short_name": "Synthworks",
+  "description": "Synthworks is a web design and digital studio in Surat, India: custom websites, SEO, Meta ads, branding, video and AI automation. 13 live sites for caf\u00e9s, restaurants and brands. Free consultation.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B1A33",
+  "theme_color": "#0B1A33",
+  "icons": [
+    {
+      "src": "/assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

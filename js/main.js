@@ -200,7 +200,7 @@ function initReveal() {
     '.split-head', '.sec-head', '.svc-rows > li', '.work-index > li', '.work-figure', '.facts > li', '.steps > li',
     '.contact-grid > *', '.cases > *', '.pkgs > *', '.delivs > li', '.exps > div', '.faq-item',
     '.tl li', '.rels li', '.wl-row', '.two-col > *', '.split > *', '.faq-grid > *', '.cta-grid > *',
-    '.footer-cols > *', '.case-show .shot', '.sec-more',
+    '.footer-cols > *', '.case-show .shot', '.sec-more', '.svc-item', '.svc-cta', '.svc-legend',
   ];
   const vh = innerHeight;
   const items = [];
@@ -318,10 +318,18 @@ function initEnquiry() {
   const errorBox = $('.enq-error', form);
 
   // pre-select from the URL (/contact/?service=seo) or from a "Get a quote" button
+  const syncEngagement = () => {
+    const opt = select && select.options[select.selectedIndex];
+    const eng = opt && opt.dataset.engagement;
+    if (!eng) return;
+    const radio = [...form.querySelectorAll('input[name="engagement"]')].find((r) => r.value === eng);
+    if (radio) radio.checked = true;
+  };
   const pick = (value) => {
     if (!value || !select) return;
-    if ([...select.options].some((o) => o.value === value)) select.value = value;
+    if ([...select.options].some((o) => o.value === value)) { select.value = value; syncEngagement(); }
   };
+  if (select) select.addEventListener('change', syncEngagement);
   pick(new URLSearchParams(location.search).get('service'));
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-pick]');
@@ -384,7 +392,7 @@ function initEnquiry() {
       email: val('f-email'),
       phone: val('f-phone'),
       service: label(select),
-      budget: label($('#f-budget', form)) || 'Not given',
+      engagement: (form.querySelector('input[name="engagement"]:checked') || {}).value || 'Not sure yet',
       reach: (form.querySelector('input[name="reach"]:checked') || {}).value || 'Phone call',
       requirements: val('f-req'),
       page: location.pathname,
@@ -398,7 +406,7 @@ function initEnquiry() {
       data.email ? `Email: ${data.email}` : null,
       data.phone ? `Phone: ${data.phone}` : null,
       `Service: ${data.service}`,
-      `Budget: ${data.budget}`,
+      `One-time or monthly: ${data.engagement}`,
       `Best way to reach me: ${data.reach}`,
       '',
       'Project requirements:',
@@ -426,7 +434,7 @@ function initEnquiry() {
     }
 
     showDone(data, lines, sent);
-    track('form_submit', { service: data.service, budget: data.budget, delivered: sent ? 'endpoint' : 'handoff' });
+    track('form_submit', { service: data.service, engagement: data.engagement, delivered: sent ? 'endpoint' : 'handoff' });
   });
 
   function showDone(data, lines, sent) {
@@ -460,6 +468,35 @@ function initEnquiry() {
   }
 }
 
+/* ==========================================================
+   JOURNEY: the process timeline fills as you read down it and
+   each stage lights up when the line reaches it. Without JS or
+   with reduced motion the line is simply full and every stage
+   is lit.
+   ========================================================== */
+function initJourney() {
+  const box = $('[data-journey]');
+  if (!box || !motion) return;
+  const steps = $$('.jr-step', box);
+  box.classList.add('is-live');
+  let raf = 0;
+  const update = () => {
+    raf = 0;
+    const r = box.getBoundingClientRect();
+    const line = innerHeight * 0.62; // the reading line, a little below the middle
+    const p = Math.min(1, Math.max(0, (line - r.top) / r.height));
+    box.style.setProperty('--p', p.toFixed(4));
+    steps.forEach((s) => {
+      const d = $('.jr-dot', s).getBoundingClientRect();
+      s.classList.toggle('is-on', d.top + d.height / 2 <= line);
+    });
+  };
+  const queue = () => { if (!raf) raf = requestAnimationFrame(update); };
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  update();
+}
+
 /* ---------------------------------------------------------- */
 window.__sw = true;
 initTracking();
@@ -468,6 +505,7 @@ initHeader();
 initGlass();
 initReveal();
 initWorkIndex();
+initJourney();
 initWorkFilters();
 initContact();
 initEnquiry();

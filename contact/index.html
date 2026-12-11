@@ -6,22 +6,32 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Contact Synthworks: Book a Free Consultation</title>
   <meta name="description" content="Tell us about your project: website, SEO, Meta ads, design, branding, video or automation. Free consultation by call, WhatsApp or email.">
-  <link rel="canonical" href="https://synthwork.vercel.app/contact/">
-  <meta name="theme-color" content="#EEF3FC" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0B1A33" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://synthworks.ddns.net/contact/">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="author" content="Synthworks">
   <meta property="og:site_name" content="Synthworks">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:type" content="website">
   <meta property="og:title" content="Contact Synthworks: Book a Free Consultation">
   <meta property="og:description" content="Tell us about your project: website, SEO, Meta ads, design, branding, video or automation. Free consultation by call, WhatsApp or email.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://synthwork.vercel.app/contact/">
-  <meta property="og:image" content="https://synthwork.vercel.app/assets/work/maybac-cafe.webp">
+  <meta property="og:url" content="https://synthworks.ddns.net/contact/">
+  <meta property="og:image" content="https://synthworks.ddns.net/assets/og-image.png">
+  <meta property="og:image:alt" content="Synthworks: websites and digital growth for businesses">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Contact Synthworks: Book a Free Consultation">
+  <meta name="twitter:description" content="Tell us about your project: website, SEO, Meta ads, design, branding, video or automation. Free consultation by call, WhatsApp or email.">
+  <meta name="twitter:image" content="https://synthworks.ddns.net/assets/og-image.png">
+  <meta name="theme-color" content="#EEF3FC" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0B1A33" media="(prefers-color-scheme: dark)">
 
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=113">
+  <link rel="stylesheet" href="/styles.css?v=120">
 
   <script>
     // js, motion and theme flags before first paint: nothing flashes before it animates in or changes colour
@@ -35,7 +45,7 @@
       setTimeout(function () { if (!window.__sw) d.classList.remove('motion'); }, 2500);
     })(document.documentElement);
   </script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://synthwork.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "Contact", "item": "https://synthwork.vercel.app/contact/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://synthworks.ddns.net/"}, {"@type": "ListItem", "position": 2, "name": "Contact", "item": "https://synthworks.ddns.net/contact/"}]}</script>
 </head>
 
 <body id="top">
@@ -138,15 +148,19 @@
                 <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="f-phone-err">
                 <p class="field-err" id="f-phone-err"></p>
               </div>
-              <div class="field">
+              <div class="field field-full">
                 <label for="f-service">Service <span class="req" aria-hidden="true">*</span></label>
-                <select id="f-service" name="service" required aria-describedby="f-service-err"><option value="">Choose a service</option><optgroup label="Services"><option value="website-development">Website Development</option><option value="seo">Search Engine Optimisation (SEO)</option><option value="meta-ads">Meta Ads Management</option><option value="graphic-design">Graphic Design &amp; Social Media Creatives</option><option value="branding">Branding</option><option value="video-production">Video Production</option><option value="ai-automation">AI Automation</option><option value="website-maintenance">Website Maintenance</option></optgroup><optgroup label="Packages"><option value="package-website-launch">Package A: Website Launch</option><option value="package-search-visibility">Package B: Search Visibility</option><option value="package-creative-support">Package C: Creative Support</option><option value="package-digital-growth">Package D: Digital Growth</option></optgroup><option value="not-sure">Not sure yet, help me choose</option></select>
+                <select id="f-service" name="service" required aria-describedby="f-service-err"><option value="">Choose a service</option><optgroup label="Services"><option value="website-development">Website Development</option><option value="seo">Search Engine Optimisation (SEO)</option><option value="meta-ads">Meta Ads Management</option><option value="graphic-design">Graphic Design &amp; Social Media Creatives</option><option value="branding">Branding</option><option value="video-production">Video Production</option><option value="ai-automation">AI Automation</option><option value="website-maintenance">Website Maintenance</option></optgroup><optgroup label="Packages"><option value="package-website-launch" data-engagement="One-time project">Package A: Website Launch</option><option value="package-search-visibility">Package B: Search Visibility</option><option value="package-creative-support" data-engagement="Monthly plan">Package C: Creative Support</option><option value="package-digital-growth" data-engagement="Monthly plan">Package D: Digital Growth</option></optgroup><option value="not-sure">Not sure yet, help me choose</option></select>
                 <p class="field-err" id="f-service-err"></p>
               </div>
-              <div class="field">
-                <label for="f-budget">Estimated budget</label>
-                <select id="f-budget" name="budget"><option value="">Choose a range (optional)</option><option value="under-25k">Under ₹25,000</option><option value="25k-50k">₹25,000 to ₹50,000</option><option value="50k-1l">₹50,000 to ₹1,00,000</option><option value="1l-plus">Above ₹1,00,000</option><option value="monthly">Monthly retainer</option><option value="not-sure">Not sure yet</option></select>
-              </div>
+              <fieldset class="field field-full">
+                <legend>One-time or monthly?</legend>
+                <div class="choices">
+                  <label class="choice"><input type="radio" name="engagement" value="One-time project"><span><b>One-time project</b><small>A website, brand, campaign or video with a clear finish line.</small></span></label>
+                  <label class="choice"><input type="radio" name="engagement" value="Monthly plan"><span><b>Monthly plan</b><small>Ongoing SEO, ads, creatives or website care, billed monthly.</small></span></label>
+                  <label class="choice"><input type="radio" name="engagement" value="Not sure yet" checked><span><b>Not sure yet</b><small>Tell us the goal and we will recommend the right setup.</small></span></label>
+                </div>
+              </fieldset>
               <fieldset class="field field-full">
                 <legend>Best way to reach you</legend>
                 <div class="radios">
@@ -207,7 +221,7 @@
         <div class="faq">
           <details class="faq-item">
             <summary>How much does a website cost?<svg class="i" aria-hidden="true"><use href="#i-plus" /></svg></summary>
-            <p>It depends on the number of pages, the features you need (bookings, menus, ordering) and how much content we create. After a free consultation you get a fixed, written quote, and if you share your budget in the enquiry form, we will suggest what fits it.</p>
+            <p>It depends on the number of pages, the features you need (bookings, menus, ordering) and how much content we create. After a free consultation you get a fixed, written quote, and if you tell us whether you want a one-time project or a monthly plan, we will suggest what fits.</p>
           </details>
           <details class="faq-item">
             <summary>How long does it take?<svg class="i" aria-hidden="true"><use href="#i-plus" /></svg></summary>
@@ -282,7 +296,7 @@
     </div>
   </footer>
 
-  <script src="/js/main.js?v=113" defer></script>
+  <script src="/js/main.js?v=120" defer></script>
 </body>
 
 </html>

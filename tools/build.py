@@ -119,9 +119,35 @@ PRIMARY_CTA = 'Book a free consultation'
 # ==================================================================
 # Shared chrome
 # ==================================================================
-def head(title, description, path, jsonld=(), og_img='maybac-cafe', noindex=False):
+def seo_tags(title, description, path, og_img=None, noindex=False):
+    """Canonical, robots, Open Graph and Twitter tags: shared by every page, the home page included."""
+    img = url('/assets/og-image.png') if og_img is None else url('/assets/work/' + og_img + '.webp')
+    robots = 'noindex, follow' if noindex else 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
     gsc = f'\n  <meta name="google-site-verification" content="{e(SITE["gsc_verification"])}">' if SITE['gsc_verification'] else ''
-    robots = '\n  <meta name="robots" content="noindex">' if noindex else ''
+    return f'''  <link rel="canonical" href="{url(path)}">
+  <meta name="robots" content="{robots}">{gsc}
+  <meta name="author" content="Synthworks">
+  <meta property="og:site_name" content="Synthworks">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{e(title)}">
+  <meta property="og:description" content="{e(description)}">
+  <meta property="og:url" content="{url(path)}">
+  <meta property="og:image" content="{img}">
+  <meta property="og:image:alt" content="Synthworks: websites and digital growth for businesses">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{e(title)}">
+  <meta name="twitter:description" content="{e(description)}">
+  <meta name="twitter:image" content="{img}">'''
+
+
+ICON_LINKS = '''  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">'''
+
+
+def head(title, description, path, jsonld=(), og_img=None, noindex=False):
     ld = ''.join(f'\n  <script type="application/ld+json">{json.dumps(j, ensure_ascii=False)}</script>' for j in jsonld)
     return f'''<!DOCTYPE html>
 <html lang="en-IN">
@@ -131,18 +157,11 @@ def head(title, description, path, jsonld=(), og_img='maybac-cafe', noindex=Fals
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>{e(title)}</title>
   <meta name="description" content="{e(description)}">
-  <link rel="canonical" href="{url(path)}">{robots}{gsc}
+{seo_tags(title, description, path, og_img, noindex)}
   <meta name="theme-color" content="#EEF3FC" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0B1A33" media="(prefers-color-scheme: dark)">
-  <meta property="og:site_name" content="Synthworks">
-  <meta property="og:title" content="{e(title)}">
-  <meta property="og:description" content="{e(description)}">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="{url(path)}">
-  <meta property="og:image" content="{url('/assets/work/' + og_img + '.webp')}">
-  <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+{ICON_LINKS}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 {FONT_LINKS}
@@ -280,15 +299,30 @@ def ld_faq(faq):
 
 
 def ld_org():
+    """One organisation entity (with a stable @id) that every page can point to: what Google uses for the brand."""
     return {
-        '@context': 'https://schema.org', '@type': 'ProfessionalService',
-        'name': 'Synthworks', 'url': SITE['url'] + '/', 'logo': url('/favicon.svg'), 'image': url('/assets/work/maybac-cafe.webp'),
-        'description': 'Synthworks helps businesses grow online through custom website development, SEO, brand creatives and tailored digital solutions.',
-        'email': CONTACT['email'], 'telephone': PHONE1, 'areaServed': {'@type': 'Country', 'name': 'India'},
+        '@context': 'https://schema.org', '@type': 'ProfessionalService', '@id': url('/#organization'),
+        'name': 'Synthworks', 'alternateName': ['Synth Works', 'Synthworks Studio'],
+        'slogan': SITE['brand_line'], 'url': SITE['url'] + '/',
+        'logo': {'@type': 'ImageObject', 'url': url('/assets/icons/icon-512.png'), 'width': 512, 'height': 512},
+        'image': url('/assets/og-image.png'),
+        'description': 'Synthworks is a web design and digital studio in Surat, India. We build custom websites and help businesses grow online with SEO, Meta ads, branding, graphic design, video and AI automation.',
+        'email': CONTACT['email'], 'telephone': PHONE1,
+        'address': {'@type': 'PostalAddress', 'addressLocality': SITE['city'], 'addressRegion': SITE['region'], 'addressCountry': SITE['country']},
+        'areaServed': [{'@type': 'City', 'name': 'Surat'}, {'@type': 'City', 'name': 'Mumbai'}, {'@type': 'Country', 'name': 'India'}],
+        'founder': {'@type': 'Person', 'name': 'Rudra'},
+        'knowsAbout': ['Web design', 'Website development', 'Search engine optimisation', 'Meta advertising', 'Branding', 'Graphic design', 'Video production', 'AI automation'],
+        'contactPoint': {'@type': 'ContactPoint', 'contactType': 'sales', 'telephone': PHONE1, 'email': CONTACT['email'], 'areaServed': 'IN'},
         'sameAs': [CONTACT['github']],
         'hasOfferCatalog': {'@type': 'OfferCatalog', 'name': 'Services', 'itemListElement': [
             {'@type': 'Offer', 'itemOffered': {'@type': 'Service', 'name': s['name'], 'url': url(f'/services/{s["slug"]}/')}} for s in C.SERVICES]},
     }
+
+
+def ld_site():
+    return {'@context': 'https://schema.org', '@type': 'WebSite', '@id': url('/#website'), 'name': 'Synthworks',
+            'alternateName': ['Synth Works', 'synthworks'], 'url': SITE['url'] + '/', 'inLanguage': 'en-IN',
+            'publisher': {'@id': url('/#organization')}}
 
 
 def sec_head(hid, title, lede='', extra=''):
@@ -307,15 +341,45 @@ def sec_head(hid, title, lede='', extra=''):
 CHEV = '<svg class="i" aria-hidden="true"><use href="#chev" /></svg>'
 
 
-def services_list():
-    """Services as an index of rows: the name in the display face, its line, how long it takes."""
-    return '\n'.join(f'''          <li>
-            <a class="svc-row" href="/services/{s['slug']}/">
-              <span class="svc-name">{e(short(s))}</span>
-              <span class="svc-line">{e(s['short'])}</span>
-              <span class="svc-time">{e(s['glance_time'])}</span>
+def svc_visual(s):
+    """The two big cards carry a picture of what the service makes."""
+    if s['slug'] == 'website-development':
+        imgs = ''.join(f'<img src="/assets/work/{c}.webp" alt="" width="1120" height="700" loading="lazy" decoding="async">'
+                       for c in ('the-cakesmith', 'ks-antarvan', 'maybac-cafe'))
+        return f'\n              <span class="svc-shots" aria-hidden="true">{imgs}</span>'
+    if s['slug'] == 'ai-automation':
+        nodes = [('New enquiry', 'Form, WhatsApp or email'), ('AI sorts it', 'and drafts a reply'), ('You approve', 'in one tap')]
+        flow = '<span class="svc-flow-line"></span>'.join(f'<span class="svc-node"><b>{a}</b><small>{b}</small></span>' for a, b in nodes)
+        return f'\n              <span class="svc-flow" aria-hidden="true">{flow}</span>'
+    return ''
+
+
+def services_cards():
+    """Services as a bento of cards: icon, group, what it is, what you get. Two wide cards carry a picture."""
+    out = []
+    for i, s in enumerate(C.SERVICES, 1):
+        g_label, _ = C.SERVICE_GROUPS[s['group']]
+        size = {'website-development': ' svc-item--feature', 'ai-automation': ' svc-item--wide'}.get(s['slug'], '')
+        n = 4 if 'feature' in size else 3
+        items = ''.join(f'<li>{CHECK}{e(d)}</li>' for d, _ in s['deliverables'][:n])
+        out.append(f'''          <li class="svc-item{size}" data-group="{s['group']}">
+            <a class="svc-card" href="/services/{s['slug']}/">
+              <span class="svc-top"><span class="svc-ico"><svg class="i" aria-hidden="true"><use href="#{s['icon']}" /></svg></span><span class="svc-tag">{g_label}</span><span class="svc-no" aria-hidden="true">{i:02d}</span></span>
+              <h3 class="svc-title">{e(short(s))}</h3>
+              <span class="svc-desc">{e(s['short'])}</span>
+              <ul class="svc-list">{items}</ul>{svc_visual(s)}
+              <span class="svc-more">Explore<span class="sr-only"> {e(short(s))}</span>{ARROW}</span>
             </a>
-          </li>''' for s in C.SERVICES)
+          </li>''')
+    return '\n'.join(out)
+
+
+def services_block():
+    legend = ''.join(f'<li data-group="{k}"><b>{l}</b><span>{e(d)}</span></li>' for k, (l, d) in C.SERVICE_GROUPS.items())
+    return f'''        <ul class="svc-legend" aria-label="How the services fit together">{legend}</ul>
+        <ul class="svc-bento">
+{services_cards()}
+        </ul>'''
 
 
 def gallery():
@@ -477,13 +541,20 @@ def faq_section(items, title='Common questions', sid='faq'):
     </section>'''
 
 
+def eng_attr(p):
+    return f' data-engagement="{e(p["engagement"])}"' if p.get('engagement') else ''
+
+
 def form(preselect=''):
     opts = ['<option value="">Choose a service</option>', '<optgroup label="Services">']
     opts += [f'<option value="{s["slug"]}"{" selected" if s["slug"] == preselect else ""}>{e(s["name"])}</option>' for s in C.SERVICES]
     opts += ['</optgroup>', '<optgroup label="Packages">']
-    opts += [f'<option value="{p["pick"]}"{" selected" if p["pick"] == preselect else ""}>Package {p["letter"]}: {e(p["name"])}</option>' for p in C.PACKAGES]
+    opts += [f'<option value="{p["pick"]}"{" selected" if p["pick"] == preselect else ""}{eng_attr(p)}>Package {p["letter"]}: {e(p["name"])}</option>' for p in C.PACKAGES]
     opts += ['</optgroup>', '<option value="not-sure">Not sure yet, help me choose</option>']
-    budgets = ''.join(f'<option value="{v}">{e(l)}</option>' for v, l in C.BUDGETS)
+    last = len(C.ENGAGEMENTS) - 1
+    engage = ''.join(f'''
+                  <label class="choice"><input type="radio" name="engagement" value="{e(v)}"{' checked' if i == last else ''}><span><b>{e(l)}</b><small>{e(d)}</small></span></label>'''
+                     for i, (v, l, d) in enumerate(C.ENGAGEMENTS))
     return f'''          <form class="enquiry" id="enquiry" action="mailto:{CONTACT['email']}" method="post" enctype="text/plain" novalidate
             data-endpoint="{e(C.FORM['endpoint'])}" data-key="{e(C.FORM['access_key'])}" data-email="{CONTACT['email']}" data-wa="{CONTACT['whatsapp']}">
             <div class="enq-head">
@@ -510,15 +581,16 @@ def form(preselect=''):
                 <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="f-phone-err">
                 <p class="field-err" id="f-phone-err"></p>
               </div>
-              <div class="field">
+              <div class="field field-full">
                 <label for="f-service">Service <span class="req" aria-hidden="true">*</span></label>
                 <select id="f-service" name="service" required aria-describedby="f-service-err">{''.join(opts)}</select>
                 <p class="field-err" id="f-service-err"></p>
               </div>
-              <div class="field">
-                <label for="f-budget">Estimated budget</label>
-                <select id="f-budget" name="budget">{budgets}</select>
-              </div>
+              <fieldset class="field field-full">
+                <legend>One-time or monthly?</legend>
+                <div class="choices">{engage}
+                </div>
+              </fieldset>
               <fieldset class="field field-full">
                 <legend>Best way to reach you</legend>
                 <div class="radios">
@@ -702,7 +774,7 @@ def service_page(s):
     ld = [
         {'@context': 'https://schema.org', '@type': 'Service', 'name': s['name'], 'serviceType': s['name'], 'description': s['description'],
          'url': url(path), 'areaServed': {'@type': 'Country', 'name': 'India'},
-         'provider': {'@type': 'ProfessionalService', 'name': 'Synthworks', 'url': SITE['url'] + '/'}},
+         'provider': {'@type': 'ProfessionalService', '@id': url('/#organization'), 'name': 'Synthworks', 'url': SITE['url'] + '/'}},
         ld_breadcrumbs([('Home', '/'), ('Services', '/services/'), (short(s), path)]),
         ld_faq(s['faq']),
     ]
@@ -777,7 +849,7 @@ def case_page(c):
 {cta_band('website-development')}'''
     ld = [ld_breadcrumbs([('Home', '/'), ('Work', '/work/'), (c['title'], path)]),
           {'@context': 'https://schema.org', '@type': 'CreativeWork', 'name': f'{c["title"]} website', 'url': url(path),
-           'about': c['summary'], 'creator': {'@type': 'Organization', 'name': 'Synthworks'}, 'image': url(f'/assets/work/{c["img"]}.webp')}]
+           'about': c['summary'], 'creator': {'@type': 'Organization', '@id': url('/#organization'), 'name': 'Synthworks'},'image': url(f'/assets/work/{c["img"]}.webp')}]
     title = f'{c["title"]} Website Case Study: {c["sector"]}, {c["location"]} | Synthworks'
     desc = f'{c["summary"]} See the requirement, the solution and what we built for {c["title"]} in {c["location"]}.'
     return page(head(title, desc, path, ld, c['img']), main)
@@ -793,11 +865,7 @@ def services_hub():
     <section class="sec" aria-labelledby="allTitle">
       <div class="wrap">
         <h2 class="sr-only" id="allTitle">All services</h2>
-        <div class="panel glass svc-panel">
-        <ul class="svc-rows">
-{services_list()}
-        </ul>
-        </div>
+{services_block()}
       </div>
     </section>
 
@@ -882,11 +950,9 @@ def not_found():
     <section class="sec" aria-labelledby="svcTitle">
       <div class="wrap">
         <h2 class="sr-only" id="svcTitle">Our services</h2>
-        <div class="panel glass svc-panel">
-        <ul class="svc-rows">
-{services_list()}
+        <ul class="svc-bento">
+{services_cards()}
         </ul>
-        </div>
       </div>
     </section>'''
     return page(head('Page not found | Synthworks', 'This page could not be found.', '/404.html', noindex=True), main)
@@ -902,18 +968,24 @@ def fill(doc, name, body):
     return pat.sub(lambda m: f'{m.group(1)}\n{body}\n{m.group(3)}', doc)
 
 
+HOME_TITLE = 'Synthworks | Website Design, SEO & Branding Studio in Surat, India'
+HOME_DESC = ('Synthworks is a web design and digital studio in Surat, India: custom websites, SEO, Meta ads, branding, '
+             'video and AI automation. 13 live sites for cafés, restaurants and brands. Free consultation.')
+
+
 def build_home():
     p = ROOT / 'index.html'
     doc = p.read_text(encoding='utf-8')
     # no FAQPage schema here: the home page no longer shows the FAQ (it lives on /services/ and /contact/)
-    ld = ''.join(f'\n  <script type="application/ld+json">{json.dumps(j, ensure_ascii=False)}</script>' for j in (
-        ld_org(), {'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'Synthworks', 'url': SITE['url'] + '/'}))
-    gsc = f'\n  <meta name="google-site-verification" content="{e(SITE["gsc_verification"])}">' if SITE['gsc_verification'] else ''
-    doc = fill(doc, 'meta', (gsc + analytics() + ld).strip('\n'))
+    ld = ''.join(f'\n  <script type="application/ld+json">{json.dumps(j, ensure_ascii=False)}</script>' for j in (ld_org(), ld_site()))
+    doc = fill(doc, 'seo', seo_tags(HOME_TITLE, HOME_DESC, '/') + '\n' + ICON_LINKS)
+    doc = re.sub(r'<title>.*?</title>', lambda m: f'<title>{e(HOME_TITLE)}</title>', doc, count=1, flags=re.S)
+    doc = re.sub(r'(<meta name="description"\s+content=")[^"]*(">)', lambda m: m.group(1) + e(HOME_DESC) + m.group(2), doc, count=1)
+    doc = fill(doc, 'meta', (analytics() + ld).strip('\n'))
     doc = fill(doc, 'fonts', FONT_LINKS)
     doc = fill(doc, 'sprite', '  ' + SPRITE)
     doc = fill(doc, 'header', header(home=True))
-    doc = fill(doc, 'services', services_list())
+    doc = fill(doc, 'services', services_block())
     doc = fill(doc, 'gallery', gallery())
     doc = fill(doc, 'testimonials', testimonials())
     doc = fill(doc, 'packages', packages_section(home=True))
@@ -947,8 +1019,15 @@ def main():
     out.append(write('404.html', not_found()))
 
     paths = ['/', '/services/'] + [f'/services/{s["slug"]}/' for s in C.SERVICES] + ['/work/'] + [f'/work/{c["slug"]}/' for c in C.CASES] + ['/contact/']
-    sm = '\n'.join(f'  <url><loc>{url(p)}</loc></url>' for p in paths)
+    sm = '\n'.join(f'  <url><loc>{url(p)}</loc><lastmod>{SITE["updated"]}</lastmod></url>' for p in paths)
     out.append(write('sitemap.xml', f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{sm}\n</urlset>\n'))
+    out.append(write('site.webmanifest', json.dumps({
+        'name': 'Synthworks', 'short_name': 'Synthworks', 'description': HOME_DESC, 'start_url': '/', 'display': 'standalone',
+        'background_color': '#0B1A33', 'theme_color': '#0B1A33',
+        'icons': [{'src': '/assets/icons/icon-192.png', 'sizes': '192x192', 'type': 'image/png'},
+                  {'src': '/assets/icons/icon-512.png', 'sizes': '512x512', 'type': 'image/png'},
+                  {'src': '/assets/icons/icon-maskable-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'}],
+    }, indent=2) + '\n'))
     out.append(write('robots.txt', f'User-agent: *\nAllow: /\n\nSitemap: {url("/sitemap.xml")}\n'))
     print('Built:\n  ' + '\n  '.join(out))
 

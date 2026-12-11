@@ -15,11 +15,13 @@ Rules we keep (from the website audit):
 
 SITE = {
     'name': 'Synthworks',
-    'url': 'https://synthwork.vercel.app',       # no trailing slash
+    'url': 'https://synthworks.ddns.net',       # no trailing slash (the canonical domain Google indexes)
     'brand_line': 'Impossible to ignore.',
-    'asset_v': '113',                              # bump after changing styles.css or js/main.js
+    'asset_v': '120',                              # bump after changing styles.css or js/main.js
     # Google Search Console: paste the content="..." value of the HTML-tag verification here
     'gsc_verification': '',
+    'updated': '2026-12-11',                       # sitemap <lastmod>; set to the date you deploy
+    'city': 'Surat', 'region': 'Gujarat', 'country': 'IN',
     # Vercel Web Analytics: enable it in the Vercel dashboard (Project -> Analytics), then set True
     'vercel_analytics': False,
 }
@@ -44,15 +46,19 @@ FORM = {
     'access_key': '',    # Web3Forms access key (leave empty for Formspree)
 }
 
-BUDGETS = [
-    ('', 'Choose a range (optional)'),
-    ('under-25k', 'Under ₹25,000'),
-    ('25k-50k', '₹25,000 to ₹50,000'),
-    ('50k-1l', '₹50,000 to ₹1,00,000'),
-    ('1l-plus', 'Above ₹1,00,000'),
-    ('monthly', 'Monthly retainer'),
-    ('not-sure', 'Not sure yet'),
+# the "project type" choice on the enquiry form (replaces the old budget ranges)
+ENGAGEMENTS = [
+    ('One-time project', 'One-time project', 'A website, brand, campaign or video with a clear finish line.'),
+    ('Monthly plan', 'Monthly plan', 'Ongoing SEO, ads, creatives or website care, billed monthly.'),
+    ('Not sure yet', 'Not sure yet', 'Tell us the goal and we will recommend the right setup.'),
 ]
+
+# the three ways services are grouped on the home page and /services/
+SERVICE_GROUPS = {
+    'build': ('Build', 'The website and the systems behind it'),
+    'grow': ('Grow', 'Getting found and getting chosen'),
+    'create': ('Create', 'The brand, the visuals and the content'),
+}
 
 # ------------------------------------------------------------------
 # SERVICES — one page each at /services/<slug>/
@@ -63,6 +69,7 @@ BUDGETS = [
 SERVICES = [
     {
         'slug': 'website-development',
+        'group': 'build',
         'glance_time': '2 to 5 weeks to launch',
         'name': 'Website Development',
         'icon': 'i-web',
@@ -113,6 +120,7 @@ SERVICES = [
     },
     {
         'slug': 'seo',
+        'group': 'grow',
         'glance_time': 'Audit in 1 to 2 weeks, then monthly',
         'name': 'Search Engine Optimisation (SEO)',
         'short_name': 'SEO',
@@ -161,6 +169,7 @@ SERVICES = [
     },
     {
         'slug': 'meta-ads',
+        'group': 'grow',
         'glance_time': 'Live in 1 to 2 weeks, then monthly',
         'name': 'Meta Ads Management',
         'icon': 'i-ads',
@@ -209,6 +218,7 @@ SERVICES = [
     },
     {
         'slug': 'graphic-design',
+        'group': 'create',
         'glance_time': 'First designs within a week',
         'name': 'Graphic Design & Social Media Creatives',
         'short_name': 'Graphic Design',
@@ -258,6 +268,7 @@ SERVICES = [
     },
     {
         'slug': 'branding',
+        'group': 'create',
         'glance_time': '3 to 4 weeks',
         'name': 'Branding',
         'icon': 'i-brand',
@@ -306,6 +317,7 @@ SERVICES = [
     },
     {
         'slug': 'video-production',
+        'group': 'create',
         'glance_time': 'First edit within a few days',
         'name': 'Video Production',
         'icon': 'i-video',
@@ -354,6 +366,7 @@ SERVICES = [
     },
     {
         'slug': 'ai-automation',
+        'group': 'build',
         'glance_time': 'Days to a few weeks',
         'name': 'AI Automation',
         'icon': 'i-ai',
@@ -402,6 +415,7 @@ SERVICES = [
     },
     {
         'slug': 'website-maintenance',
+        'group': 'build',
         'glance_time': 'Set up in 1 to 2 weeks, then monthly',
         'name': 'Website Maintenance',
         'icon': 'i-care',
@@ -454,7 +468,7 @@ SERVICES = [
 # ------------------------------------------------------------------
 PACKAGES = [
     {
-        'letter': 'A', 'pick': 'package-website-launch', 'name': 'Website Launch', 'fill': 'frost', 'billing': 'One-time project',
+        'letter': 'A', 'pick': 'package-website-launch', 'name': 'Website Launch', 'fill': 'frost', 'billing': 'One-time project', 'engagement': 'One-time project',
         'best_for': 'Businesses that need a new website, or a replacement for one that is not working.',
         'includes': ['Custom website design and development', 'Mobile-responsive on every device', 'Contact form, click-to-call and WhatsApp', 'Basic on-page SEO setup', 'Launch, domain connection and handover'],
         'excludes': ['Paid advertising', 'Ongoing SEO', 'Domain and hosting fees (billed at cost)'],
@@ -468,14 +482,14 @@ PACKAGES = [
         'service': 'seo',
     },
     {
-        'letter': 'C', 'pick': 'package-creative-support', 'name': 'Creative Support', 'fill': 'sky', 'billing': 'Monthly',
+        'letter': 'C', 'pick': 'package-creative-support', 'name': 'Creative Support', 'fill': 'sky', 'billing': 'Monthly', 'engagement': 'Monthly plan',
         'best_for': 'Businesses that post on social media every week and want it to look consistent.',
         'includes': ['Monthly social media banners and creatives', 'An agreed number of design deliverables', 'Defined revision limits', 'A monthly content calendar'],
         'excludes': ['Video production (quoted separately)', 'Printing costs', 'Ad spend'],
         'service': 'graphic-design',
     },
     {
-        'letter': 'D', 'pick': 'package-digital-growth', 'name': 'Digital Growth', 'fill': 'deep', 'billing': 'Monthly',
+        'letter': 'D', 'pick': 'package-digital-growth', 'name': 'Digital Growth', 'fill': 'deep', 'billing': 'Monthly', 'engagement': 'Monthly plan',
         'best_for': 'Businesses ready to grow online month after month, with one team looking after it all.',
         'includes': ['Ongoing website improvements', 'Agreed SEO or Meta advertising services', 'Monthly performance review', 'Priority support'],
         'excludes': ['Advertising spend (paid directly to Meta or Google)', 'A brand-new website (see Website Launch)'],
@@ -644,7 +658,7 @@ TESTIMONIALS = []
 # FAQ — real questions customers ask before they enquire
 # ------------------------------------------------------------------
 FAQ = [
-    ('How much does a website cost?', 'It depends on the number of pages, the features you need (bookings, menus, ordering) and how much content we create. After a free consultation you get a fixed, written quote, and if you share your budget in the enquiry form, we will suggest what fits it.'),
+    ('How much does a website cost?', 'It depends on the number of pages, the features you need (bookings, menus, ordering) and how much content we create. After a free consultation you get a fixed, written quote, and if you tell us whether you want a one-time project or a monthly plan, we will suggest what fits.'),
     ('How long does it take?', 'Most small-business websites take 2 to 5 weeks from an approved plan to launch. Branding, SEO and automation projects have their own timelines, shown on each service page and confirmed in your quote.'),
     ('Do you use templates?', 'No. Every website and design is made from scratch for your business. That is why our sites do not look like everyone else’s.'),
     ('Will my website work on phones?', 'Yes. We design mobile-first and test every site on phones, tablets and desktops before launch.'),

@@ -37,6 +37,10 @@
   --shadow-ink: var(--navy);
   /* the original logo files: logo.svg (#1D1D1F) on light grounds, logo-white.svg (#FFFFFF) on dark */
   --logo-ink: #1D1D1F;
+  /* the three service groups, told apart by depth of blue */
+  --g-build: var(--signal);
+  --g-grow: color-mix(in oklab, var(--signal) 62%, var(--ice));
+  --g-create: color-mix(in oklab, var(--signal) 70%, var(--navy));
 
   /* the navy band: Mist White type on Deep Navy */
   --color-band: var(--navy); --color-band-2: color-mix(in oklab, var(--navy) 88%, var(--mist));
@@ -85,6 +89,9 @@
   --color-shade: color-mix(in oklab, #000 45%, transparent);
   --shadow-ink: color-mix(in oklab, var(--navy) 40%, #000);
   --logo-ink: #FFFFFF;
+  --g-build: var(--ice);
+  --g-grow: color-mix(in oklab, var(--ice) 55%, var(--mist));
+  --g-create: color-mix(in oklab, var(--ice) 70%, var(--signal));
   /* the band lifts toward Signal Blue instead of going darker */
   --color-band: color-mix(in oklab, var(--navy) 84%, var(--signal)); --color-band-2: color-mix(in oklab, var(--navy) 74%, var(--signal));
   --color-band-rule: color-mix(in oklab, var(--mist) 22%, var(--navy));

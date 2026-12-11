@@ -2,7 +2,7 @@
 
 Portfolio site for Synthworks — websites, design, video and AI automation.
 
-Live: https://synthwork.vercel.app/
+Live: https://synthworks.ddns.net/ (canonical; also served at https://synthwork.vercel.app/)
 
 A static, front-end-only site: plain HTML, CSS and JavaScript with no build step and no backend.
 
@@ -73,12 +73,18 @@ and commit the output. No dependencies beyond Python 3.
   access key at web3forms.com (or a Formspree form) and fill in `FORM` in `tools/content.py`, then rebuild.
 - **Phone, WhatsApp, email:** `CONTACT` in `tools/content.py` (also `tel:` in the hand-written parts of `index.html`).
 - **Google Search Console:** paste the HTML-tag verification code into `SITE['gsc_verification']`, rebuild, deploy, verify,
-  then submit `https://synthwork.vercel.app/sitemap.xml`. If the site moves to its own domain, change `SITE['url']`.
+  then submit `https://synthworks.ddns.net/sitemap.xml`. If the site moves to its own domain, change `SITE['url']` and rebuild:
+  every canonical, Open Graph tag, sitemap entry and structured-data URL follows it.
 - **Analytics:** turn on Web Analytics in the Vercel dashboard and set `SITE['vercel_analytics'] = True`. CTA clicks
   (`data-track`), form starts, invalid attempts and submissions are sent as events (and to `window.dataLayer` if you
   add Google Tag Manager).
 - **Colours, type and glass:** tokens are at the top of `styles.css`. Sections pick a theme with `t-light`, `t-paper` or `t-dark`.
 - **After changing CSS or JS**, bump `SITE['asset_v']` in `tools/content.py` and rebuild (it updates every `?v=`).
+- **Enquiry form:** instead of a budget, visitors choose *One-time project*, *Monthly plan* or *Not sure yet* (`ENGAGEMENTS` in
+  `tools/content.py`). A package's "Get a quote" button pre-selects the matching answer.
+- **Services** are grouped Build / Grow / Create (`SERVICE_GROUPS`, and `'group'` on each service) and shown as a bento of cards.
+- **Icons and the share image:** `python tools/make_icons.py` (needs Pillow) writes `assets/icons/*.png` and
+  `assets/og-image.png`. Run it only when the mark or tagline changes.
 
 ## Files
 
